@@ -8,7 +8,7 @@ from apps.fleet.permissions import BaseGroupPermission
 
 class InspectionPermission(BaseGroupPermission):
 
-    def _get_allowed_groups(self, request):
+    def _get_allowed_groups(self, request, view):
         if request.method in SAFE_METHODS:
             return [UserGroup.INSPECTOR,UserGroup.SUPERVISOR,UserGroup.FLEET_MANAGER,]
 
@@ -20,27 +20,12 @@ class InspectionPermission(BaseGroupPermission):
 
         return []
 
-    def has_permission(self, request, view):
-        if not request.user.is_authenticated:
-            return False
-
-        allowed_groups = self._get_allowed_groups(request)
-        return self._has_any_group(request,allowed_groups,)
-
 
 # -- InspectionConfigurationPermission
 class InspectionConfigurationPermission(BaseGroupPermission):
 
-    def _get_allowed_groups(self, request):
+    def _get_allowed_groups(self, request, view):
         if request.method in SAFE_METHODS:
             return [UserGroup.INSPECTOR,UserGroup.SUPERVISOR,UserGroup.FLEET_MANAGER,UserGroup.MANAGER]
 
         return [UserGroup.SUPERVISOR,]
-
-    def has_permission(self, request, view):
-        if not request.user.is_authenticated:
-            return False
-
-        allowed_groups = self._get_allowed_groups(request)
-        return self._has_any_group(request,allowed_groups,)
-    

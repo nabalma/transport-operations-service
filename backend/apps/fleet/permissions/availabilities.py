@@ -5,7 +5,7 @@ from apps.fleet.constants import UserGroup
 
 class VehicleAvailabilityEvaluationPermission(BaseGroupPermission):
 
-    def _get_allowed_groups(self, request):
+    def _get_allowed_groups(self, request, view):
         if request.method in SAFE_METHODS:
             return [
                 UserGroup.SUPERVISOR,
@@ -20,25 +20,13 @@ class VehicleAvailabilityEvaluationPermission(BaseGroupPermission):
         ]
 
 
-    def has_permission(self, request, view):
-        if not request.user.is_authenticated:
-            return False
-
-        allowed_groups = self._get_allowed_groups(request)
-
-        return self._has_any_group(
-            request,
-            allowed_groups,
-        )
-
-
 
 
 
 
 class VehicleAvailabilityEvaluationReasonPermission(BaseGroupPermission):
 
-    def _get_allowed_groups(self, request):
+    def _get_allowed_groups(self, request, view):
         if request.method in SAFE_METHODS:
             return [
                 UserGroup.SUPERVISOR,
@@ -51,15 +39,3 @@ class VehicleAvailabilityEvaluationReasonPermission(BaseGroupPermission):
             UserGroup.FLEET_MANAGER,
             UserGroup.INSPECTOR,
         ]
-
-
-    def has_permission(self, request, view):
-        if not request.user.is_authenticated:
-            return False
-
-        allowed_groups = self._get_allowed_groups(request)
-
-        return self._has_any_group(
-            request,
-            allowed_groups,
-        )

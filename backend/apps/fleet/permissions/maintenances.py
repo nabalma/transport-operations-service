@@ -6,7 +6,7 @@ from apps.fleet.constants import UserGroup
 # -- MaintenancePolicyPermission
 class MaintenancePolicyPermission(BaseGroupPermission):
 
-    def _get_allowed_groups(self, request):
+    def _get_allowed_groups(self, request, view):
         if request.method in SAFE_METHODS:
             return [
                 UserGroup.SUPERVISOR,
@@ -20,21 +20,9 @@ class MaintenancePolicyPermission(BaseGroupPermission):
             UserGroup.MANAGER,
         ]
 
-    def has_permission(self, request, view):
-        if not request.user.is_authenticated:
-            return False
-
-        allowed_groups = self._get_allowed_groups(request)
-
-        return self._has_any_group(
-            request,
-            allowed_groups,
-        )
-
-
 class MaintenanceWorkOrderPermission(BaseGroupPermission):
 
-    def _get_allowed_groups(self, request):
+    def _get_allowed_groups(self, request, view):
         if request.method in SAFE_METHODS:
             return [
                 UserGroup.SUPERVISOR,
@@ -46,14 +34,3 @@ class MaintenanceWorkOrderPermission(BaseGroupPermission):
         return [
             UserGroup.FLEET_MANAGER,
         ]
-
-    def has_permission(self, request, view):
-        if not request.user.is_authenticated:
-            return False
-
-        allowed_groups = self._get_allowed_groups(request)
-
-        return self._has_any_group(
-            request,
-            allowed_groups,
-        )

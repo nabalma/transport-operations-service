@@ -7,7 +7,7 @@ from apps.fleet.constants import DefectCreationSource, UserGroup
 # -- SubmitDefectReleaseRequestPermission
 class SubmitDefectReleaseRequestPermission(BaseGroupPermission):
 
-    def _get_allowed_groups(self, request):
+    def _get_allowed_groups(self, request, view):
         if request.method in SAFE_METHODS:
             return [
                 UserGroup.MANAGER,
@@ -20,22 +20,12 @@ class SubmitDefectReleaseRequestPermission(BaseGroupPermission):
             UserGroup.FLEET_MANAGER,
         ]
 
-    def has_permission(self, request, view):
-        if not request.user.is_authenticated:
-            return False
-
-        allowed_groups = self._get_allowed_groups(request)
-
-        return self._has_any_group(
-            request,
-            allowed_groups,
-        )
 
 
 # -- GenerateWorkOrderPermission
 class GenerateWorkOrderPermission(BaseGroupPermission):
 
-    def _get_allowed_groups(self, request):
+    def _get_allowed_groups(self, request, view):
         if request.method in SAFE_METHODS:
             return [
                 UserGroup.MANAGER,
@@ -48,22 +38,12 @@ class GenerateWorkOrderPermission(BaseGroupPermission):
             UserGroup.FLEET_MANAGER,
         ]
 
-    def has_permission(self, request, view):
-        if not request.user.is_authenticated:
-            return False
-
-        allowed_groups = self._get_allowed_groups(request)
-
-        return self._has_any_group(
-            request,
-            allowed_groups,
-        )
 
 
 
 class ValidateDefectReleaseRequestPermission(BaseGroupPermission):
 
-    def _get_allowed_groups(self, request):
+    def _get_allowed_groups(self, request, view):
         if request.method in SAFE_METHODS:
             return [
                 UserGroup.MANAGER,
@@ -77,16 +57,6 @@ class ValidateDefectReleaseRequestPermission(BaseGroupPermission):
                 UserGroup.SUPERVISOR,
         ]
 
-    def has_permission(self, request, view):
-        if not request.user.is_authenticated:
-            return False
-
-        allowed_groups = self._get_allowed_groups(request)
-
-        return self._has_any_group(
-            request,
-            allowed_groups,
-        )
 
     def has_object_permission(
         self,
@@ -121,7 +91,7 @@ class ValidateDefectReleaseRequestPermission(BaseGroupPermission):
 
 class DefectReleaseRequestPermission(BaseGroupPermission):
 
-    def _get_allowed_groups(self, request):
+    def _get_allowed_groups(self, request, view):
         if request.method in SAFE_METHODS:
             return [
                 UserGroup.MANAGER,
@@ -134,24 +104,13 @@ class DefectReleaseRequestPermission(BaseGroupPermission):
             UserGroup.INSPECTOR,
         ]
 
-    def has_permission(self, request, view):
-        if not request.user.is_authenticated:
-            return False
-
-        allowed_groups = self._get_allowed_groups(request)
-
-        return self._has_any_group(
-            request,
-            allowed_groups,
-        )
-    
 
 
 
 # -- DefectPermission
 class DefectPermission(BaseGroupPermission):
 
-    def _get_allowed_groups(self, request):
+    def _get_allowed_groups(self, request, view):
         if request.method in SAFE_METHODS:
             return [
                 UserGroup.MANAGER,
@@ -163,16 +122,4 @@ class DefectPermission(BaseGroupPermission):
         return [
             UserGroup.FLEET_MANAGER,
         ]
-
-    def has_permission(self, request, view):
-        if not request.user.is_authenticated:
-            return False
-
-        allowed_groups = self._get_allowed_groups(request)
-
-        return self._has_any_group(
-            request,
-            allowed_groups,
-        )
-
 
