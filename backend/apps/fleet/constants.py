@@ -399,3 +399,7 @@ class InspectionScoringPolicyStatus(models.TextChoices):
     DRAFT = "DRAFT", "Draft"
     ACTIVE = "ACTIVE", "Active"
     RETIRED = "RETIRED", "Retired"
+
+
+# Maximum de preuves actives par objet métier.
+MAX_ACTIVE_EVIDENCES_PER_OWNER = 3
