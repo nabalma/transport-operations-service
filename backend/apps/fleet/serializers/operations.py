@@ -114,17 +114,24 @@ class ReturnToServiceCreateInputSerializer(
 class ReturnToServiceSerializer(serializers.ModelSerializer):
     class Meta:
         model = ReturnToService
-        fields = "__all__"
-        read_only_fields = [
+        fields = (
             "id",
+            "vehicle",
+            "downtime",
+            "source_type",
+            "source_id",
+            "proposed_by_system",
+            "decision",
+            "decided_by",
+            "decided_at",
+            "comment",
+            "evidence_url",
             "created_at",
             "created_by",
             "updated_at",
             "updated_by",
-            "is_deleted",
-            "deleted_at",
-            "deleted_by",
-        ]
+        )
+        read_only_fields = fields
 
 
 class ReturnToServiceApproveInputSerializer(
