@@ -379,20 +379,6 @@ class EvidenceOwnerType(models.TextChoices):
     RETURN_TO_SERVICE = "RETURN_TO_SERVICE", "Return to service"
     AVAILABILITY_EVALUATION = "AVAILABILITY_EVALUATION", "Availability evaluation"
 
-# -------------------------------------------------------------------
-# EvidenceType
-# Type de preuve conservée.
-# -------------------------------------------------------------------
-class EvidenceType(models.TextChoices):
-    FILE = "FILE", "File"
-    PHOTO = "PHOTO", "Photo"
-    SIGNATURE = "SIGNATURE", "Signature"
-    COMMENT = "COMMENT", "Comment"
-    SYSTEM_RECORD = "SYSTEM_RECORD", "System record"
-
-
-
-
 
 
 # ---------------------------------------------

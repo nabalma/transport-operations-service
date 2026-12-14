@@ -4,7 +4,7 @@ from django.db import models
 
 
 from .base import TimeStampedSoftDeletableModel
-from apps.fleet.constants import EvidenceOwnerType, EvidenceType
+from apps.fleet.constants import EvidenceOwnerType
 
 # -------------------------------------------------------------------
 # 23-Evidence
@@ -21,8 +21,8 @@ class Evidence(TimeStampedSoftDeletableModel):
     # Identifiant de l’objet propriétaire.
     owner_id = models.UUIDField()
 
-    # Type de preuve.
-    evidence_type = models.CharField(max_length=30, choices=EvidenceType.choices)
+    # title(Type de preuve).
+    title = models.CharField(max_length=150)
 
     # Fichier ou photo si applicable.
     file_url = models.URLField(blank=True, null=True)
@@ -32,5 +32,5 @@ class Evidence(TimeStampedSoftDeletableModel):
 
 
     def __str__(self):
-        return f"{self.owner_type} - {self.evidence_type}"
+        return f"{self.owner_type} - {self.title}"
     
