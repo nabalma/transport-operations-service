@@ -11,3 +11,14 @@ def vehicle_document_upload_path(instance, filename):
         f"{instance.document_type.lower()}/"
         f"{instance.id}{extension}"
     )
+
+
+def evidence_upload_path(instance, filename):
+    extension = Path(filename).suffix.lower()
+
+    return (
+        f"fleet/evidences/"
+        f"{instance.owner_type.lower()}/"
+        f"{instance.owner_id}/"
+        f"{instance.id}{extension}"
+    )

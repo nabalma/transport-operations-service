@@ -10,7 +10,8 @@ class EvidenceSummarySerializer(serializers.ModelSerializer):
         fields = [
             "owner_type",
             "title",
-            "file_url",
+            "file",
+            "original_filename",
         ]
 
 
@@ -32,4 +33,5 @@ class EvidenceSerializer(serializers.ModelSerializer):
             "is_deleted",
             "deleted_at",
             "deleted_by",
+            "original_filename",
         ]
