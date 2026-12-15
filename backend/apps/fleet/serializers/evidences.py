@@ -12,3 +12,11 @@ class EvidenceSummarySerializer(serializers.ModelSerializer):
             "file",
             "original_filename",
         ]
+
+
+# Formulaire d'ajout de pièces justificatives.
+class EvidenceUploadSerializer(serializers.Serializer):
+    evidences = serializers.FileField(
+        required=True,
+        write_only=True,
+    )

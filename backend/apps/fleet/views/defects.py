@@ -16,6 +16,7 @@ from rest_framework.decorators import action
 
 from apps.fleet.services.evidences import create_evidences
 from django.core.exceptions import ValidationError as DjangoValidationError
+from apps.fleet.serializers.evidences import EvidenceUploadSerializer
 from apps.fleet.serializers.defects import DefectCreateSerializer
 
 
@@ -152,6 +153,50 @@ class DefectViewSet(AuditUserMixin,SoftDeleteMixin,EvidenceMixin,ModelViewSet,):
                 "Défaut enregistré, mais une erreur de stockage "
                 "a empêché l'enregistrement des preuves."
             )
+
+    # Ajouter des preuves à un défaut existant.
+    @action(detail=True, methods=["post"], url_path="add-evidences",serializer_class=EvidenceUploadSerializer,)
+    def add_evidences(self, request, pk=None):
+        # Récupérer le défaut concerné.
+        defect = self.get_object()
+
+        # Récupérer les fichiers justificatifs.
+        evidences = self._get_evidences_from_request()
+
+        # Vérifier qu'au moins un fichier a été fourni.
+        if not evidences:
+            return Response(
+                {"detail": "Veuillez joindre au moins un fichier."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        # Enregistrer les preuves rattachées au défaut.
+        try:
+            create_evidences(
+                owner=defect,
+                evidences=evidences,
+                created_by=request.user,
+            )
+        except DjangoValidationError as exc:
+            return Response(
+                {"detail": exc.messages},
+                status=status.HTTP_400_BAD_REQUEST, )
+        except OSError:
+            return Response(
+                {"detail": "Erreur lors de l'enregistrement des fichiers."},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            )
+
+        # Retourner le défaut avec ses preuves actualisées.
+        serializer = DefectSerializer(
+            defect,
+            context=self.get_serializer_context(),
+        )
+
+        return Response(
+            serializer.data,
+            status=status.HTTP_200_OK,
+        )
 
 
 
