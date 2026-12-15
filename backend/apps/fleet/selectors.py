@@ -1,5 +1,5 @@
 from apps.fleet.constants import VehicleMembershipStatus
-from apps.fleet.models import Defect, Inspection, InspectionCriterion,Vehicle, VehicleAvailabilityEvaluation, VehicleMembershipRequest
+from apps.fleet.models import Defect, Inspection, InspectionCriterion,Vehicle, VehicleAvailabilityEvaluation, VehicleMembershipRequest,Evidence
 from rest_framework.exceptions import ValidationError
 from django.db.models import QuerySet
 
@@ -150,4 +150,20 @@ def list_vehicle_availability_evaluations(
         .filter(is_deleted=False)
         .select_related("vehicle")
         .prefetch_related("evaluation_reasons")
+    )
+
+
+#====================
+#     EVIDENCES
+#====================
+
+# -----------------------------------------------
+# Récupère les preuves actives rattachées à un objet métier.
+# -----------------------------------------------
+
+def list_active_evidences(*, owner_type, owner_id):
+    return Evidence.objects.filter(
+        owner_type=owner_type,
+        owner_id=owner_id,
+        is_deleted=False,
     )

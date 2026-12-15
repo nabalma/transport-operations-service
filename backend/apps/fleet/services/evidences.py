@@ -3,6 +3,7 @@ from django.db import transaction
 
 from apps.fleet import models
 from apps.fleet.constants import EvidenceOwnerType, MAX_ACTIVE_EVIDENCES_PER_OWNER
+from apps.fleet.selectors import list_active_evidences
 
 # Correspondance entre les modèles métier et les types de rattachement des preuves.
 EVIDENCE_OWNER_TYPES = {
@@ -50,10 +51,9 @@ def _lock_evidence_owner(owner):
 
 # Compte les preuves actives rattachées à un objet métier.
 def _count_active_evidences(owner_type, owner_id):
-    return models.Evidence.objects.filter(
+    return list_active_evidences(
         owner_type=owner_type,
         owner_id=owner_id,
-        is_deleted=False,
     ).count()
 
 
