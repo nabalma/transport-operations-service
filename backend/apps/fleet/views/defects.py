@@ -8,7 +8,7 @@ from rest_framework.response import Response
 from apps.fleet.services import submit_defect_release_request, validate_defect_release_request
 
 from .mixins import AuditUserMixin, SoftDeleteMixin,EvidenceMixin
-from apps.fleet.selectors import list_defects_with_source_and_resolution
+from apps.fleet.selectors import list_defects_with_source_and_resolution, list_active_evidences
 from rest_framework.viewsets import ModelViewSet,ReadOnlyModelViewSet
 from apps.fleet.models import DefectReleaseValidation,DefectReleaseRequest
 from apps.fleet.serializers import DefectReleaseValidationSerializer, DefectSerializer,DefectReleaseRequestSubmitSerializer,DefectReleaseRequestSerializer,DefectReleaseValidationInputSerializer
@@ -18,6 +18,11 @@ from apps.fleet.services.evidences import create_evidences
 from django.core.exceptions import ValidationError as DjangoValidationError
 from apps.fleet.serializers.evidences import EvidenceUploadSerializer
 from apps.fleet.serializers.defects import DefectCreateSerializer
+
+
+from shared.downloads import download_file
+from apps.fleet.constants import EvidenceOwnerType
+from rest_framework.generics import get_object_or_404
 
 
 class DefectViewSet(AuditUserMixin,SoftDeleteMixin,EvidenceMixin,ModelViewSet,):
@@ -197,6 +202,31 @@ class DefectViewSet(AuditUserMixin,SoftDeleteMixin,EvidenceMixin,ModelViewSet,):
             serializer.data,
             status=status.HTTP_200_OK,
         )
+
+    # Télécharger une preuve rattachée à un défaut.
+    @action(
+        detail=True,
+        methods=["get"],
+        url_path=r"evidences/(?P<evidence_id>[^/.]+)/download",
+    )
+    def download_evidence(self, request, pk=None, evidence_id=None):
+        defect = self.get_object()
+        # Récupérer les preuves actives du défaut.
+        evidences = list_active_evidences(
+            owner_type=EvidenceOwnerType.DEFECT,
+            owner_id=defect.pk,
+        )
+
+        # Vérifier que la preuve demandée appartient à ce défaut.
+        evidence = get_object_or_404(evidences, pk=evidence_id)
+        # Transmettre le fichier avec son nom original.
+        return download_file(
+            file=evidence.file,
+            original_filename=evidence.original_filename,
+        )
+
+
+
 
 
 

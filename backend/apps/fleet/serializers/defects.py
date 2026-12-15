@@ -48,7 +48,10 @@ class DefectSerializer(serializers.ModelSerializer):
         return EvidenceSummarySerializer(
             evidences,
             many=True,
-            context=self.context,
+            context={
+            **self.context,
+            "download_route": "defect-download-evidence",
+            },
         ).data
 
     class Meta:
