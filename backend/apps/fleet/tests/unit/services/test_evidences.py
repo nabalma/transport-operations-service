@@ -1,5 +1,3 @@
-from datetime import date
-
 import pytest
 
 from django.core.exceptions import ValidationError
@@ -24,32 +22,6 @@ pytestmark = pytest.mark.django_db
 def temporary_media(settings, tmp_path):
     settings.MEDIA_ROOT = tmp_path
     return tmp_path
-
-
-# Créer un utilisateur de test.
-@pytest.fixture
-def user(django_user_model):
-    return django_user_model.objects.create_user(
-        username="nabalma"
-    )
-
-
-# Créer un véhicule de test.
-@pytest.fixture
-def vehicle():
-    carrier = models.Carrier.objects.create(
-        name="Test Carrier"
-    )
-
-    return models.Vehicle.objects.create(
-        carrier=carrier,
-        tractor_registration="TEST-001",
-        tanker_registration="TEST-002",
-        tractor_manufacture_year=2020,
-        tanker_manufacture_year=2021,
-        vehicle_coupling_start_date=date(2024, 1, 1),
-    )
-
 
 # Créer une immobilisation servant d'objet de rattachement.
 @pytest.fixture
