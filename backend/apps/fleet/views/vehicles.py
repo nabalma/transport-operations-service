@@ -20,6 +20,7 @@ from django_filters.rest_framework import DjangoFilterBackend
 from apps.fleet.models import  TankerCompartment, VehicleAgePolicyConfiguration, VehicleDocument, VehicleMembership
 from apps.fleet.serializers import TankerCompartmentSerializer, VehicleAgePolicyConfigurationSerializer,VehicleDocumentSerializer, VehicleMembershipRequestSerializer, VehicleMembershipSerializer, VehicleSerializer
 
+from shared.downloads import download_file
 
 
 class VehicleAgePolicyConfigurationViewSet(AuditUserMixin,ModelViewSet,):
@@ -239,3 +240,13 @@ class VehicleDocumentViewSet(AuditUserMixin,SoftDeleteMixin,ModelViewSet,):
     queryset = VehicleDocument.objects.filter(is_deleted=False)
     serializer_class = VehicleDocumentSerializer
     permission_classes=[VehiclePermission]
+
+    # Télécharger le fichier justificatif du véhicule.
+    @action(detail=True, methods=["get"], url_path="download")
+    def download(self, request, pk=None):
+        document = self.get_object()
+
+        return download_file(
+            file=document.file,
+            original_filename=document.original_filename,
+        )

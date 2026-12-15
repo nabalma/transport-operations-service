@@ -1,6 +1,7 @@
 from rest_framework import serializers
 from apps.fleet.models import VehicleAgePolicyConfiguration,Vehicle,TankerCompartment,VehicleMembership,VehicleDocument,VehicleMembershipRequest
 from .carriers import CarrierSummarySerializer
+from rest_framework.reverse import reverse
 
 
 
@@ -146,6 +147,19 @@ class VehicleMembershipRequestSerializer(serializers.ModelSerializer):
 
 # -- VehicleDocument
 class VehicleDocumentSerializer(serializers.ModelSerializer):
+
+    # Remplacer l'URL directe par une URL de téléchargement protégée.
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+
+        if instance.file:
+            data["file"] = reverse(
+                "vehicle-document-download",
+                kwargs={"pk": instance.pk},
+                request=self.context.get("request"),
+            )
+
+        return data
     class Meta:
         model = VehicleDocument
         fields = "__all__"
