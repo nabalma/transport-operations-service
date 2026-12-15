@@ -67,7 +67,6 @@ def owner(vehicle):
 # Préparer une preuve fictive.
 def make_evidence(filename="preuve.pdf"):
     return {
-        "title": "Justificatif",
         "file": SimpleUploadedFile(
             filename,
             b"Contenu fictif du fichier",
@@ -108,7 +107,6 @@ def test_create_one_evidence(owner, user):
 
     assert evidence.owner_type == EvidenceOwnerType.DOWNTIME
     assert evidence.owner_id == owner.pk
-    assert evidence.title == "Justificatif"
     assert evidence.original_filename == "preuve.pdf"
     assert evidence.created_by == user
     assert evidence.updated_by == user
@@ -178,23 +176,6 @@ def test_reject_evidence_without_file(owner, user):
         )
 
     assert models.Evidence.objects.count() == 0
-
-
-# 7. Refuser une preuve sans titre valide.
-@pytest.mark.parametrize("title", ["", "   ", None])
-def test_reject_evidence_without_title(owner, user, title):
-    evidence = make_evidence()
-    evidence["title"] = title
-
-    with pytest.raises(ValidationError, match="titre"):
-        create_evidences(
-            owner=owner,
-            evidences=[evidence],
-            created_by=user,
-        )
-
-    assert models.Evidence.objects.count() == 0
-
 
 # 8. Refuser un objet supprimé logiquement.
 def test_reject_evidence_for_deleted_owner(owner, user):

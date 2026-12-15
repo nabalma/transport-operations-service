@@ -98,22 +98,16 @@ def create_evidences(*, owner, evidences, created_by):
 
             for evidence in evidences:
                 file = evidence.get("file")
-                title = evidence.get("title")
                 description = evidence.get("description")
 
                 # Vérifier la présence du fichier justificatif.
                 if not file:
                     raise ValidationError("Le fichier justificatif est obligatoire.")
 
-                # Vérifier la présence du titre.
-                if not title or not title.strip():
-                    raise ValidationError("Le titre de la preuve est obligatoire.")
-
                 # Préparer la preuve sans encore l'enregistrer.
                 evidence_instance = models.Evidence(
                     owner_type=owner_type,
                     owner_id=owner_id,
-                    title=title.strip(),
                     file=file,
                     original_filename=file.name,
                     description=description,

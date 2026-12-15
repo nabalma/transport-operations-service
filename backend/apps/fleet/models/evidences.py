@@ -23,9 +23,6 @@ class Evidence(TimeStampedSoftDeletableModel):
     # Identifiant de l’objet propriétaire.
     owner_id = models.UUIDField()
 
-    # title(Type de preuve).
-    title = models.CharField(max_length=150)
-
   # Fichier justificatif obligatoire.
     file = models.FileField(upload_to=evidence_upload_path,max_length=500,)
 
@@ -36,5 +33,5 @@ class Evidence(TimeStampedSoftDeletableModel):
     original_filename = models.CharField(max_length=255)
 
     def __str__(self):
-        return f"{self.owner_type} - {self.title}"
+      return f"{self.owner_type} - {self.original_filename}"
     

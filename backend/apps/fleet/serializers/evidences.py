@@ -9,7 +9,6 @@ class EvidenceSummarySerializer(serializers.ModelSerializer):
         model = Evidence
         fields = [
             "owner_type",
-            "title",
             "file",
             "original_filename",
         ]
