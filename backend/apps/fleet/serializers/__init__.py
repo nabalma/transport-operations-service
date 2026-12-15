@@ -33,7 +33,6 @@ from .maintenances import (
 
 
 from .evidences import (
-    EvidenceSerializer,
     EvidenceSummarySerializer,
 )
 from .inspections import (
@@ -100,7 +99,6 @@ __all__ = [
     "DowntimeSerializer",  
     "DowntimeCauseSerializer",
     "DowntimeCreateInputSerializer",
-    "EvidenceSerializer",
     "EvidenceSummarySerializer",
     "GenerateInspectionSheetInputSerializer",
     "InspectionChapterSerializer",
