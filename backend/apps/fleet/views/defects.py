@@ -7,20 +7,31 @@ from rest_framework import status
 from rest_framework.response import Response
 from apps.fleet.services import submit_defect_release_request, validate_defect_release_request
 
-from .mixins import AuditUserMixin, SoftDeleteMixin
+from .mixins import AuditUserMixin, SoftDeleteMixin,EvidenceMixin
 from apps.fleet.selectors import list_defects_with_source_and_resolution
 from rest_framework.viewsets import ModelViewSet,ReadOnlyModelViewSet
 from apps.fleet.models import DefectReleaseValidation,DefectReleaseRequest
 from apps.fleet.serializers import DefectReleaseValidationSerializer, DefectSerializer,DefectReleaseRequestSubmitSerializer,DefectReleaseRequestSerializer,DefectReleaseValidationInputSerializer
 from rest_framework.decorators import action
 
+from apps.fleet.services.evidences import create_evidences
+from django.core.exceptions import ValidationError as DjangoValidationError
+from apps.fleet.serializers.defects import DefectCreateSerializer
 
-class DefectViewSet(AuditUserMixin,SoftDeleteMixin,ModelViewSet,):
+
+class DefectViewSet(AuditUserMixin,SoftDeleteMixin,EvidenceMixin,ModelViewSet,):
     queryset = list_defects_with_source_and_resolution()
     serializer_class = DefectSerializer
     permission_classes = [DefectPermission]
 
-        # submit_release_request
+    # Utiliser un serializer spécifique pour la création du défaut.
+    def get_serializer_class(self):
+        if self.action == "create":
+            return DefectCreateSerializer
+
+        return super().get_serializer_class()
+
+    # submit_release_request
     # Soumet une demande de levée pour le défaut sélectionné.
     @action(
         detail=True,
@@ -104,6 +115,43 @@ class DefectViewSet(AuditUserMixin,SoftDeleteMixin,ModelViewSet,):
             output_serializer.data,
             status=status.HTTP_201_CREATED,
         )
+
+    def create(self, request, *args, **kwargs):
+        self.evidence_warning = None
+        response = super().create(request, *args, **kwargs)
+
+        # Ajouter un avertissement si les preuves n'ont pas été enregistrées.
+        if self.evidence_warning:
+            response.data["warning"] = self.evidence_warning
+        return response
+
+    def perform_create(self, serializer):
+        # Récupérer les fichiers justificatifs du formulaire.
+        evidences = self._get_evidences_from_request()
+
+        # Enregistrer le défaut avec les informations d'audit.
+        super().perform_create(serializer)
+
+        # Récupérer le défaut qui vient d'être créé.
+        defect = serializer.instance
+
+        # Enregistrer les preuves rattachées au défaut.
+        try:
+            create_evidences(
+                owner=defect,
+                evidences=evidences,
+                created_by=self.request.user,
+            )
+        except DjangoValidationError:
+            self.evidence_warning = (
+                "Défaut enregistré, mais les preuves ont été refusées."
+            )
+
+        except OSError:
+            self.evidence_warning = (
+                "Défaut enregistré, mais une erreur de stockage "
+                "a empêché l'enregistrement des preuves."
+            )
 
 
 

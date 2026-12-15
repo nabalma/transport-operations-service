@@ -67,6 +67,28 @@ class DefectSerializer(serializers.ModelSerializer):
         ]
 
 
+# Formulaire de création d'un défaut avec preuve facultative.
+class DefectCreateSerializer(DefectSerializer):
+
+    evidences = serializers.FileField(
+        required=False,
+        write_only=True,
+    )
+
+    def create(self, validated_data):
+        # Les preuves sont enregistrées séparément par le service Evidence.
+        validated_data.pop("evidences", None)
+        return super().create(validated_data)
+
+        # Retourner le défaut créé avec ses preuves.
+    def to_representation(self, instance):
+        return DefectSerializer(
+            instance,
+            context=self.context,
+        ).data
+
+
+
 # -- DefectReleaseValidation
 class DefectReleaseValidationSerializer(serializers.ModelSerializer):
     class Meta:

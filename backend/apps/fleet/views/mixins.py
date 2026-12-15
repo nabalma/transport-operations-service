@@ -46,3 +46,20 @@ class SoftDeleteMixin:
         )
 
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+# -------------------------------------------------------------------
+# EvidenceMixin
+# Prépare les fichiers justificatifs reçus depuis un formulaire métier.
+# -------------------------------------------------------------------
+class EvidenceMixin:
+
+    def _get_evidences_from_request(self):
+        files = self.request.FILES.getlist("evidences")
+
+        evidences = []
+
+        for file in files:
+            evidences.append({"file": file})
+
+        return evidences
