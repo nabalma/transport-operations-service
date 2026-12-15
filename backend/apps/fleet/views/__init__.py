@@ -14,7 +14,6 @@ from .maintenances import (
     MaintenanceWorkOrderViewSet,
     MaintenanceScheduleViewSet,
 )
-from .evidences import EvidenceViewSet
 from .inspections import (
     InspectionChapterViewSet,
     InspectionCriterionResultViewSet,
@@ -50,7 +49,6 @@ __all__ = [
     "DefectViewSet",
     "DowntimeViewSet",
     "DowntimeCauseViewSet",
-    "EvidenceViewSet",
     "InspectionChapterViewSet",
     "InspectionCriterionResultViewSet",
     "InspectionCriterionViewSet",
