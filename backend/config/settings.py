@@ -44,6 +44,7 @@ INSTALLED_APPS = [
         # Third-party apps
     "rest_framework",
     "django_filters",
+    "drf_spectacular",
 
     # Local apps
     "apps.fleet",
@@ -149,4 +150,5 @@ REST_FRAMEWORK = {
      "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.IsAuthenticated",
     ],
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
 }
