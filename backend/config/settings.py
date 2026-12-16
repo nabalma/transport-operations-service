@@ -59,6 +59,7 @@ INSTALLED_APPS = [
     "apps.documents",
     "apps.compliance",
     "apps.audit",
+    "apps.accounts",
 ]
 
 MIDDLEWARE = [
