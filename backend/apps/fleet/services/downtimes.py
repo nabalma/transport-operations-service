@@ -87,7 +87,7 @@ def _ensure_downtime_accepts_causes(
             }
         )
 
-    if downtime.status != DowntimeStatus.ACTIVE:
+    if downtime.status != DowntimeStatus.OPEN:
         raise ValidationError(
             {
                 "status": (
@@ -112,7 +112,7 @@ def _vehicle_has_active_downtime(
 
     return Downtime.objects.filter(
         vehicle=vehicle,
-        status=DowntimeStatus.ACTIVE,
+        status=DowntimeStatus.OPEN,
         end_date__isnull=True,
         is_deleted=False,
     ).exists()
@@ -160,7 +160,7 @@ def get_active_downtime(
         Downtime.objects
         .filter(
             vehicle=vehicle,
-            status=DowntimeStatus.ACTIVE,
+            status=DowntimeStatus.OPEN,
             end_date__isnull=True,
             is_deleted=False,
         )
@@ -348,7 +348,7 @@ def create_manual_downtime(
 
     downtime = Downtime(
         vehicle=vehicle,
-        status=DowntimeStatus.ACTIVE,
+        status=DowntimeStatus.OPEN,
         start_date=start_date or timezone.now(),
         end_date=None,
         created_by=user,
@@ -397,7 +397,7 @@ def _get_or_create_active_downtime(
 
     downtime = Downtime(
         vehicle=vehicle,
-        status=DowntimeStatus.ACTIVE,
+        status=DowntimeStatus.OPEN,
         start_date=timezone.now(),
         end_date=None,
         created_by=user,
@@ -536,7 +536,7 @@ def _ensure_downtime_cause_can_be_resolved(
             }
         )
 
-    if cause.downtime.status != DowntimeStatus.ACTIVE:
+    if cause.downtime.status != DowntimeStatus.OPEN:
         raise ValidationError(
             {
                 "downtime": (
@@ -702,7 +702,7 @@ def ensure_downtime_accepts_return_to_service(
             }
         )
 
-    if downtime.status != DowntimeStatus.ACTIVE:
+    if downtime.status != DowntimeStatus.OPEN:
         raise ValidationError(
             {
                 "downtime": (

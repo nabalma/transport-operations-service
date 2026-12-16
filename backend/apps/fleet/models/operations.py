@@ -42,7 +42,7 @@ class Downtime(TimeStampedSoftDeletableModel):
     status = models.CharField(
         max_length=20,
         choices=DowntimeStatus.choices,
-        default=DowntimeStatus.ACTIVE,
+        default=DowntimeStatus.OPEN,
     )
 
     class Meta:
@@ -50,11 +50,11 @@ class Downtime(TimeStampedSoftDeletableModel):
             models.UniqueConstraint(
                 fields=("vehicle",),
                 condition=models.Q(
-                    status=DowntimeStatus.ACTIVE,
+                    status=DowntimeStatus.OPEN,
                     end_date__isnull=True,
                     is_deleted=False,
                 ),
-                name="unique_active_downtime_per_vehicle",
+                name="unique_open_downtime_per_vehicle",
             ),
         ]
 

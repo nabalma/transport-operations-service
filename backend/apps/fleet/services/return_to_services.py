@@ -200,7 +200,7 @@ def _end_downtime(
     et renseigne sa date de fin.
     """
 
-    downtime.status = DowntimeStatus.ENDED
+    downtime.status = DowntimeStatus.CLOSED
     downtime.end_date = timezone.now()
     downtime.updated_by = user
 

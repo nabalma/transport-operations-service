@@ -311,8 +311,8 @@ class DowntimeSourceType(models.TextChoices):
 # Statut d’une immobilisation.
 # -------------------------------------------------------------------
 class DowntimeStatus(models.TextChoices):
-    ACTIVE = "ACTIVE", "Active"
-    ENDED = "ENDED", "Ended"
+    OPEN = "OPEN", "Open"
+    CLOSED = "CLOSED", "Closed"
 
 
 # -------------------------------------------------------------------
