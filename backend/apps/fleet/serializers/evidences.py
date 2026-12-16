@@ -8,7 +8,7 @@ from rest_framework.reverse import reverse
 class EvidenceSummarySerializer(serializers.ModelSerializer):
     file = serializers.SerializerMethodField()
     # Générer l'URL protégée de téléchargement de la preuve.
-    def get_file(self, obj):
+    def get_file(self, obj) -> str | None:
         download_route = self.context.get("download_route")
 
         if not download_route or not obj.file:
