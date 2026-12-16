@@ -4,6 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "generate-api": "..\\backend\\.venv\\Scripts\\python.exe ../backend/manage.py spectacular --file ../backend/schema.yaml --validate --fail-on-warn && npx --yes openapi-typescript@7.13.0 ../backend/schema.yaml -o src/app/api/schema.d.ts",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
