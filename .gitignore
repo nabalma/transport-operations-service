@@ -28,6 +28,9 @@ backend/.pytest_cache/
 backend/.coverage
 backend/htmlcov/
 
+# Schéma OpenAPI généré automatiquement
+backend/schema.yaml
+
 
 # ============================================================
 # FRONTEND - JavaScript / TypeScript
