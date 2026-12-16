@@ -1,3 +1,10 @@
-from django.shortcuts import render
+from rest_framework.generics import RetrieveAPIView
+from .serializers import CurrentUserSerializer
 
-# Create your views here.
+
+
+# Retourner les informations de l'utilisateur connecté.
+class CurrentUserView(RetrieveAPIView):
+    serializer_class = CurrentUserSerializer
+    def get_object(self):
+        return self.request.user
