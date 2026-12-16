@@ -24,6 +24,8 @@ from shared.downloads import download_file
 from apps.fleet.constants import EvidenceOwnerType
 from rest_framework.generics import get_object_or_404
 
+from django.urls.converters import UUIDConverter
+
 
 class DefectViewSet(AuditUserMixin,SoftDeleteMixin,EvidenceMixin,ModelViewSet,):
     queryset = list_defects_with_source_and_resolution()
@@ -207,7 +209,7 @@ class DefectViewSet(AuditUserMixin,SoftDeleteMixin,EvidenceMixin,ModelViewSet,):
     @action(
         detail=True,
         methods=["get"],
-        url_path=r"evidences/(?P<evidence_id>[^/.]+)/download",
+        url_path=rf"evidences/(?P<evidence_id>{UUIDConverter.regex})/download",
     )
     def download_evidence(self, request, pk=None, evidence_id=None):
         defect = self.get_object()
