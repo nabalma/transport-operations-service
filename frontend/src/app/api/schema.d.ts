@@ -4,6 +4,22 @@
  */
 
 export interface paths {
+    "/api/auth/me/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["auth_me_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/fleet/carriers/": {
         parameters: {
             query?: never;
@@ -11,9 +27,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["carriers_list"];
+        get: operations["fleet_carriers_list"];
         put?: never;
-        post: operations["carriers_create"];
+        post: operations["fleet_carriers_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -27,13 +43,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["carriers_retrieve"];
-        put: operations["carriers_update"];
+        get: operations["fleet_carriers_retrieve"];
+        put: operations["fleet_carriers_update"];
         post?: never;
-        delete: operations["carriers_destroy"];
+        delete: operations["fleet_carriers_destroy"];
         options?: never;
         head?: never;
-        patch: operations["carriers_partial_update"];
+        patch: operations["fleet_carriers_partial_update"];
         trace?: never;
     };
     "/api/fleet/defect-release-requests/": {
@@ -44,7 +60,7 @@ export interface paths {
             cookie?: never;
         };
         /** @description Permet de consulter la liste et le détail des demandes de levée. */
-        get: operations["defect_release_requests_list"];
+        get: operations["fleet_defect_release_requests_list"];
         put?: never;
         post?: never;
         delete?: never;
@@ -61,7 +77,7 @@ export interface paths {
             cookie?: never;
         };
         /** @description Permet de consulter la liste et le détail des demandes de levée. */
-        get: operations["defect_release_requests_retrieve"];
+        get: operations["fleet_defect_release_requests_retrieve"];
         put?: never;
         post?: never;
         delete?: never;
@@ -80,7 +96,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** @description Valide la demande de levée sélectionnée. */
-        post: operations["defect_release_requests_validate_create"];
+        post: operations["fleet_defect_release_requests_validate_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -94,9 +110,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["defects_list"];
+        get: operations["fleet_defects_list"];
         put?: never;
-        post: operations["defects_create"];
+        post: operations["fleet_defects_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -110,13 +126,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["defects_retrieve"];
-        put: operations["defects_update"];
+        get: operations["fleet_defects_retrieve"];
+        put: operations["fleet_defects_update"];
         post?: never;
-        delete: operations["defects_destroy"];
+        delete: operations["fleet_defects_destroy"];
         options?: never;
         head?: never;
-        patch: operations["defects_partial_update"];
+        patch: operations["fleet_defects_partial_update"];
         trace?: never;
     };
     "/api/fleet/defects/{id}/add-evidences/": {
@@ -128,7 +144,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["defects_add_evidences_create"];
+        post: operations["fleet_defects_add_evidences_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -142,7 +158,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["defects_evidences_download_retrieve"];
+        get: operations["fleet_defects_evidences_download_retrieve"];
         put?: never;
         post?: never;
         delete?: never;
@@ -161,7 +177,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** @description Génère un ordre de travail correctif depuis un défaut. */
-        post: operations["defects_generate_work_order_create"];
+        post: operations["fleet_defects_generate_work_order_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -178,7 +194,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** @description Valide les données reçues et soumet le défaut pour validation. */
-        post: operations["defects_submit_release_request_create"];
+        post: operations["fleet_defects_submit_release_request_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -193,10 +209,10 @@ export interface paths {
             cookie?: never;
         };
         /** @description API des causes d’immobilisation. */
-        get: operations["downtime_causes_list"];
+        get: operations["fleet_downtime_causes_list"];
         put?: never;
         /** @description API des causes d’immobilisation. */
-        post: operations["downtime_causes_create"];
+        post: operations["fleet_downtime_causes_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -211,16 +227,16 @@ export interface paths {
             cookie?: never;
         };
         /** @description API des causes d’immobilisation. */
-        get: operations["downtime_causes_retrieve"];
+        get: operations["fleet_downtime_causes_retrieve"];
         /** @description API des causes d’immobilisation. */
-        put: operations["downtime_causes_update"];
+        put: operations["fleet_downtime_causes_update"];
         post?: never;
         /** @description API des causes d’immobilisation. */
-        delete: operations["downtime_causes_destroy"];
+        delete: operations["fleet_downtime_causes_destroy"];
         options?: never;
         head?: never;
         /** @description API des causes d’immobilisation. */
-        patch: operations["downtime_causes_partial_update"];
+        patch: operations["fleet_downtime_causes_partial_update"];
         trace?: never;
     };
     "/api/fleet/downtime-causes/{id}/resolve/": {
@@ -233,7 +249,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** @description Marque cette cause d’immobilisation comme résolue. */
-        post: operations["downtime_causes_resolve_create"];
+        post: operations["fleet_downtime_causes_resolve_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -248,10 +264,10 @@ export interface paths {
             cookie?: never;
         };
         /** @description API des immobilisations de véhicules. */
-        get: operations["downtimes_list"];
+        get: operations["fleet_downtimes_list"];
         put?: never;
         /** @description API des immobilisations de véhicules. */
-        post: operations["downtimes_create"];
+        post: operations["fleet_downtimes_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -266,16 +282,16 @@ export interface paths {
             cookie?: never;
         };
         /** @description API des immobilisations de véhicules. */
-        get: operations["downtimes_retrieve"];
+        get: operations["fleet_downtimes_retrieve"];
         /** @description API des immobilisations de véhicules. */
-        put: operations["downtimes_update"];
+        put: operations["fleet_downtimes_update"];
         post?: never;
         /** @description API des immobilisations de véhicules. */
-        delete: operations["downtimes_destroy"];
+        delete: operations["fleet_downtimes_destroy"];
         options?: never;
         head?: never;
         /** @description API des immobilisations de véhicules. */
-        patch: operations["downtimes_partial_update"];
+        patch: operations["fleet_downtimes_partial_update"];
         trace?: never;
     };
     "/api/fleet/downtimes/{id}/return-to-service/": {
@@ -291,7 +307,7 @@ export interface paths {
          * @description Crée une demande de remise en service
          *     pour cette immobilisation.
          */
-        post: operations["downtimes_return_to_service_create"];
+        post: operations["fleet_downtimes_return_to_service_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -308,7 +324,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** @description API des immobilisations de véhicules. */
-        post: operations["downtimes_manual_create"];
+        post: operations["fleet_downtimes_manual_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -322,9 +338,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["inspection_chapters_list"];
+        get: operations["fleet_inspection_chapters_list"];
         put?: never;
-        post: operations["inspection_chapters_create"];
+        post: operations["fleet_inspection_chapters_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -338,13 +354,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["inspection_chapters_retrieve"];
-        put: operations["inspection_chapters_update"];
+        get: operations["fleet_inspection_chapters_retrieve"];
+        put: operations["fleet_inspection_chapters_update"];
         post?: never;
-        delete: operations["inspection_chapters_destroy"];
+        delete: operations["fleet_inspection_chapters_destroy"];
         options?: never;
         head?: never;
-        patch: operations["inspection_chapters_partial_update"];
+        patch: operations["fleet_inspection_chapters_partial_update"];
         trace?: never;
     };
     "/api/fleet/inspection-criteria/": {
@@ -354,9 +370,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["inspection_criteria_list"];
+        get: operations["fleet_inspection_criteria_list"];
         put?: never;
-        post: operations["inspection_criteria_create"];
+        post: operations["fleet_inspection_criteria_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -370,13 +386,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["inspection_criteria_retrieve"];
-        put: operations["inspection_criteria_update"];
+        get: operations["fleet_inspection_criteria_retrieve"];
+        put: operations["fleet_inspection_criteria_update"];
         post?: never;
-        delete: operations["inspection_criteria_destroy"];
+        delete: operations["fleet_inspection_criteria_destroy"];
         options?: never;
         head?: never;
-        patch: operations["inspection_criteria_partial_update"];
+        patch: operations["fleet_inspection_criteria_partial_update"];
         trace?: never;
     };
     "/api/fleet/inspection-criterion-results/": {
@@ -386,7 +402,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["inspection_criterion_results_list"];
+        get: operations["fleet_inspection_criterion_results_list"];
         put?: never;
         post?: never;
         delete?: never;
@@ -402,7 +418,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["inspection_criterion_results_retrieve"];
+        get: operations["fleet_inspection_criterion_results_retrieve"];
         put?: never;
         post?: never;
         delete?: never;
@@ -418,9 +434,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["inspection_scoring_policies_list"];
+        get: operations["fleet_inspection_scoring_policies_list"];
         put?: never;
-        post: operations["inspection_scoring_policies_create"];
+        post: operations["fleet_inspection_scoring_policies_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -434,13 +450,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["inspection_scoring_policies_retrieve"];
-        put: operations["inspection_scoring_policies_update"];
+        get: operations["fleet_inspection_scoring_policies_retrieve"];
+        put: operations["fleet_inspection_scoring_policies_update"];
         post?: never;
-        delete: operations["inspection_scoring_policies_destroy"];
+        delete: operations["fleet_inspection_scoring_policies_destroy"];
         options?: never;
         head?: never;
-        patch: operations["inspection_scoring_policies_partial_update"];
+        patch: operations["fleet_inspection_scoring_policies_partial_update"];
         trace?: never;
     };
     "/api/fleet/inspection-scoring-policies/{id}/activate/": {
@@ -453,7 +469,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** @description Activate the selected scoring policy. */
-        post: operations["inspection_scoring_policies_activate_create"];
+        post: operations["fleet_inspection_scoring_policies_activate_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -467,9 +483,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["inspection_sections_list"];
+        get: operations["fleet_inspection_sections_list"];
         put?: never;
-        post: operations["inspection_sections_create"];
+        post: operations["fleet_inspection_sections_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -483,13 +499,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["inspection_sections_retrieve"];
-        put: operations["inspection_sections_update"];
+        get: operations["fleet_inspection_sections_retrieve"];
+        put: operations["fleet_inspection_sections_update"];
         post?: never;
-        delete: operations["inspection_sections_destroy"];
+        delete: operations["fleet_inspection_sections_destroy"];
         options?: never;
         head?: never;
-        patch: operations["inspection_sections_partial_update"];
+        patch: operations["fleet_inspection_sections_partial_update"];
         trace?: never;
     };
     "/api/fleet/inspection-versions/": {
@@ -499,9 +515,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["inspection_versions_list"];
+        get: operations["fleet_inspection_versions_list"];
         put?: never;
-        post: operations["inspection_versions_create"];
+        post: operations["fleet_inspection_versions_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -515,13 +531,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["inspection_versions_retrieve"];
-        put: operations["inspection_versions_update"];
+        get: operations["fleet_inspection_versions_retrieve"];
+        put: operations["fleet_inspection_versions_update"];
         post?: never;
-        delete: operations["inspection_versions_destroy"];
+        delete: operations["fleet_inspection_versions_destroy"];
         options?: never;
         head?: never;
-        patch: operations["inspection_versions_partial_update"];
+        patch: operations["fleet_inspection_versions_partial_update"];
         trace?: never;
     };
     "/api/fleet/inspections/": {
@@ -531,7 +547,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["inspections_list"];
+        get: operations["fleet_inspections_list"];
         put?: never;
         post?: never;
         delete?: never;
@@ -547,7 +563,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["inspections_retrieve"];
+        get: operations["fleet_inspections_retrieve"];
         put?: never;
         post?: never;
         delete?: never;
@@ -566,7 +582,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** @description Cancel the selected inspection. */
-        post: operations["inspections_cancel_create"];
+        post: operations["fleet_inspections_cancel_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -583,7 +599,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** @description Complete an inspection and return the updated inspection. */
-        post: operations["inspections_complete_create"];
+        post: operations["fleet_inspections_complete_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -600,7 +616,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** @description Record the result of one criterion for an inspection. */
-        post: operations["inspections_record_criterion_result_create"];
+        post: operations["fleet_inspections_record_criterion_result_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -618,7 +634,7 @@ export interface paths {
          * @description Construit et retourne une fiche d’inspection vierge.
          *     Le contexte est lu depuis les paramètres de l’URL.
          */
-        get: operations["inspections_blank_sheet_retrieve"];
+        get: operations["fleet_inspections_blank_sheet_retrieve"];
         put?: never;
         post?: never;
         delete?: never;
@@ -641,7 +657,7 @@ export interface paths {
          *     The selected vehicle and inspection context are provided by the client.
          *     The authenticated user is automatically assigned as the inspector.
          */
-        post: operations["inspections_start_inspection_create"];
+        post: operations["fleet_inspections_start_inspection_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -656,10 +672,10 @@ export interface paths {
             cookie?: never;
         };
         /** @description API CRUD du catalogue des composants de maintenance. */
-        get: operations["maintenance_components_list"];
+        get: operations["fleet_maintenance_components_list"];
         put?: never;
         /** @description API CRUD du catalogue des composants de maintenance. */
-        post: operations["maintenance_components_create"];
+        post: operations["fleet_maintenance_components_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -674,16 +690,16 @@ export interface paths {
             cookie?: never;
         };
         /** @description API CRUD du catalogue des composants de maintenance. */
-        get: operations["maintenance_components_retrieve"];
+        get: operations["fleet_maintenance_components_retrieve"];
         /** @description API CRUD du catalogue des composants de maintenance. */
-        put: operations["maintenance_components_update"];
+        put: operations["fleet_maintenance_components_update"];
         post?: never;
         /** @description API CRUD du catalogue des composants de maintenance. */
-        delete: operations["maintenance_components_destroy"];
+        delete: operations["fleet_maintenance_components_destroy"];
         options?: never;
         head?: never;
         /** @description API CRUD du catalogue des composants de maintenance. */
-        patch: operations["maintenance_components_partial_update"];
+        patch: operations["fleet_maintenance_components_partial_update"];
         trace?: never;
     };
     "/api/fleet/maintenance-policies/": {
@@ -694,10 +710,10 @@ export interface paths {
             cookie?: never;
         };
         /** @description Expose les opérations CRUD des politiques de maintenance. */
-        get: operations["maintenance_policies_list"];
+        get: operations["fleet_maintenance_policies_list"];
         put?: never;
         /** @description Expose les opérations CRUD des politiques de maintenance. */
-        post: operations["maintenance_policies_create"];
+        post: operations["fleet_maintenance_policies_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -712,16 +728,16 @@ export interface paths {
             cookie?: never;
         };
         /** @description Expose les opérations CRUD des politiques de maintenance. */
-        get: operations["maintenance_policies_retrieve"];
+        get: operations["fleet_maintenance_policies_retrieve"];
         /** @description Expose les opérations CRUD des politiques de maintenance. */
-        put: operations["maintenance_policies_update"];
+        put: operations["fleet_maintenance_policies_update"];
         post?: never;
         /** @description Expose les opérations CRUD des politiques de maintenance. */
-        delete: operations["maintenance_policies_destroy"];
+        delete: operations["fleet_maintenance_policies_destroy"];
         options?: never;
         head?: never;
         /** @description Expose les opérations CRUD des politiques de maintenance. */
-        patch: operations["maintenance_policies_partial_update"];
+        patch: operations["fleet_maintenance_policies_partial_update"];
         trace?: never;
     };
     "/api/fleet/maintenance-schedules/": {
@@ -732,10 +748,10 @@ export interface paths {
             cookie?: never;
         };
         /** @description API des planifications de maintenance préventive. */
-        get: operations["maintenance_schedules_list"];
+        get: operations["fleet_maintenance_schedules_list"];
         put?: never;
         /** @description API des planifications de maintenance préventive. */
-        post: operations["maintenance_schedules_create"];
+        post: operations["fleet_maintenance_schedules_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -750,16 +766,16 @@ export interface paths {
             cookie?: never;
         };
         /** @description API des planifications de maintenance préventive. */
-        get: operations["maintenance_schedules_retrieve"];
+        get: operations["fleet_maintenance_schedules_retrieve"];
         /** @description API des planifications de maintenance préventive. */
-        put: operations["maintenance_schedules_update"];
+        put: operations["fleet_maintenance_schedules_update"];
         post?: never;
         /** @description API des planifications de maintenance préventive. */
-        delete: operations["maintenance_schedules_destroy"];
+        delete: operations["fleet_maintenance_schedules_destroy"];
         options?: never;
         head?: never;
         /** @description API des planifications de maintenance préventive. */
-        patch: operations["maintenance_schedules_partial_update"];
+        patch: operations["fleet_maintenance_schedules_partial_update"];
         trace?: never;
     };
     "/api/fleet/maintenance-schedules/{id}/cancel/": {
@@ -772,7 +788,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** @description Annule une planification de maintenance active. */
-        post: operations["maintenance_schedules_cancel_create"];
+        post: operations["fleet_maintenance_schedules_cancel_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -789,7 +805,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** @description Déclare une planification de maintenance comme réalisée. */
-        post: operations["maintenance_schedules_fulfill_create"];
+        post: operations["fleet_maintenance_schedules_fulfill_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -806,7 +822,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** @description Génère un ordre de travail préventif depuis une planification. */
-        post: operations["maintenance_schedules_generate_work_order_create"];
+        post: operations["fleet_maintenance_schedules_generate_work_order_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -821,10 +837,10 @@ export interface paths {
             cookie?: never;
         };
         /** @description API CRUD des interventions appartenant aux ordres de travail. */
-        get: operations["maintenance_work_order_items_list"];
+        get: operations["fleet_maintenance_work_order_items_list"];
         put?: never;
         /** @description API CRUD des interventions appartenant aux ordres de travail. */
-        post: operations["maintenance_work_order_items_create"];
+        post: operations["fleet_maintenance_work_order_items_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -839,16 +855,16 @@ export interface paths {
             cookie?: never;
         };
         /** @description API CRUD des interventions appartenant aux ordres de travail. */
-        get: operations["maintenance_work_order_items_retrieve"];
+        get: operations["fleet_maintenance_work_order_items_retrieve"];
         /** @description API CRUD des interventions appartenant aux ordres de travail. */
-        put: operations["maintenance_work_order_items_update"];
+        put: operations["fleet_maintenance_work_order_items_update"];
         post?: never;
         /** @description API CRUD des interventions appartenant aux ordres de travail. */
-        delete: operations["maintenance_work_order_items_destroy"];
+        delete: operations["fleet_maintenance_work_order_items_destroy"];
         options?: never;
         head?: never;
         /** @description API CRUD des interventions appartenant aux ordres de travail. */
-        patch: operations["maintenance_work_order_items_partial_update"];
+        patch: operations["fleet_maintenance_work_order_items_partial_update"];
         trace?: never;
     };
     "/api/fleet/maintenance-work-orders/": {
@@ -859,10 +875,10 @@ export interface paths {
             cookie?: never;
         };
         /** @description API des ordres de travail de maintenance. */
-        get: operations["maintenance_work_orders_list"];
+        get: operations["fleet_maintenance_work_orders_list"];
         put?: never;
         /** @description API des ordres de travail de maintenance. */
-        post: operations["maintenance_work_orders_create"];
+        post: operations["fleet_maintenance_work_orders_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -877,16 +893,16 @@ export interface paths {
             cookie?: never;
         };
         /** @description API des ordres de travail de maintenance. */
-        get: operations["maintenance_work_orders_retrieve"];
+        get: operations["fleet_maintenance_work_orders_retrieve"];
         /** @description API des ordres de travail de maintenance. */
-        put: operations["maintenance_work_orders_update"];
+        put: operations["fleet_maintenance_work_orders_update"];
         post?: never;
         /** @description API des ordres de travail de maintenance. */
-        delete: operations["maintenance_work_orders_destroy"];
+        delete: operations["fleet_maintenance_work_orders_destroy"];
         options?: never;
         head?: never;
         /** @description API des ordres de travail de maintenance. */
-        patch: operations["maintenance_work_orders_partial_update"];
+        patch: operations["fleet_maintenance_work_orders_partial_update"];
         trace?: never;
     };
     "/api/fleet/maintenance-work-orders/{id}/cancel/": {
@@ -899,7 +915,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** @description Annule un ordre de travail. */
-        post: operations["maintenance_work_orders_cancel_create"];
+        post: operations["fleet_maintenance_work_orders_cancel_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -916,7 +932,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** @description Déclare un ordre de travail comme terminé. */
-        post: operations["maintenance_work_orders_complete_create"];
+        post: operations["fleet_maintenance_work_orders_complete_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -933,7 +949,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** @description Ajoute une intervention à un ordre de travail donné. */
-        post: operations["maintenance_work_orders_items_create"];
+        post: operations["fleet_maintenance_work_orders_items_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -947,7 +963,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["return_to_services_list"];
+        get: operations["fleet_return_to_services_list"];
         put?: never;
         post?: never;
         delete?: never;
@@ -963,7 +979,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["return_to_services_retrieve"];
+        get: operations["fleet_return_to_services_retrieve"];
         put?: never;
         post?: never;
         delete?: never;
@@ -982,7 +998,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** @description Approuve une demande de remise en service. */
-        post: operations["return_to_services_approve_create"];
+        post: operations["fleet_return_to_services_approve_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -999,7 +1015,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** @description Rejette une demande de remise en service. */
-        post: operations["return_to_services_reject_create"];
+        post: operations["fleet_return_to_services_reject_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1013,9 +1029,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["tanker_compartments_list"];
+        get: operations["fleet_tanker_compartments_list"];
         put?: never;
-        post: operations["tanker_compartments_create"];
+        post: operations["fleet_tanker_compartments_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1029,13 +1045,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["tanker_compartments_retrieve"];
-        put: operations["tanker_compartments_update"];
+        get: operations["fleet_tanker_compartments_retrieve"];
+        put: operations["fleet_tanker_compartments_update"];
         post?: never;
-        delete: operations["tanker_compartments_destroy"];
+        delete: operations["fleet_tanker_compartments_destroy"];
         options?: never;
         head?: never;
-        patch: operations["tanker_compartments_partial_update"];
+        patch: operations["fleet_tanker_compartments_partial_update"];
         trace?: never;
     };
     "/api/fleet/vehicle-age-policy-configurations/": {
@@ -1045,9 +1061,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["vehicle_age_policy_configurations_list"];
+        get: operations["fleet_vehicle_age_policy_configurations_list"];
         put?: never;
-        post: operations["vehicle_age_policy_configurations_create"];
+        post: operations["fleet_vehicle_age_policy_configurations_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1061,13 +1077,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["vehicle_age_policy_configurations_retrieve"];
-        put: operations["vehicle_age_policy_configurations_update"];
+        get: operations["fleet_vehicle_age_policy_configurations_retrieve"];
+        put: operations["fleet_vehicle_age_policy_configurations_update"];
         post?: never;
-        delete: operations["vehicle_age_policy_configurations_destroy"];
+        delete: operations["fleet_vehicle_age_policy_configurations_destroy"];
         options?: never;
         head?: never;
-        patch: operations["vehicle_age_policy_configurations_partial_update"];
+        patch: operations["fleet_vehicle_age_policy_configurations_partial_update"];
         trace?: never;
     };
     "/api/fleet/vehicle-availability-evaluation-reasons/": {
@@ -1077,7 +1093,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["vehicle_availability_evaluation_reasons_list"];
+        get: operations["fleet_vehicle_availability_evaluation_reasons_list"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1093,7 +1109,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["vehicle_availability_evaluation_reasons_retrieve"];
+        get: operations["fleet_vehicle_availability_evaluation_reasons_retrieve"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1109,7 +1125,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["vehicle_availability_evaluations_list"];
+        get: operations["fleet_vehicle_availability_evaluations_list"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1125,7 +1141,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["vehicle_availability_evaluations_retrieve"];
+        get: operations["fleet_vehicle_availability_evaluations_retrieve"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1147,7 +1163,7 @@ export interface paths {
          * @description Confirme ou modifie le résultat final
          *     d’une évaluation de disponibilité.
          */
-        post: operations["vehicle_availability_evaluations_validate_create"];
+        post: operations["fleet_vehicle_availability_evaluations_validate_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1161,9 +1177,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["vehicle_documents_list"];
+        get: operations["fleet_vehicle_documents_list"];
         put?: never;
-        post: operations["vehicle_documents_create"];
+        post: operations["fleet_vehicle_documents_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1177,13 +1193,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["vehicle_documents_retrieve"];
-        put: operations["vehicle_documents_update"];
+        get: operations["fleet_vehicle_documents_retrieve"];
+        put: operations["fleet_vehicle_documents_update"];
         post?: never;
-        delete: operations["vehicle_documents_destroy"];
+        delete: operations["fleet_vehicle_documents_destroy"];
         options?: never;
         head?: never;
-        patch: operations["vehicle_documents_partial_update"];
+        patch: operations["fleet_vehicle_documents_partial_update"];
         trace?: never;
     };
     "/api/fleet/vehicle-documents/{id}/download/": {
@@ -1193,7 +1209,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["vehicle_documents_download_retrieve"];
+        get: operations["fleet_vehicle_documents_download_retrieve"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1209,9 +1225,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["vehicle_membership_requests_list"];
+        get: operations["fleet_vehicle_membership_requests_list"];
         put?: never;
-        post: operations["vehicle_membership_requests_create"];
+        post: operations["fleet_vehicle_membership_requests_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1225,13 +1241,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["vehicle_membership_requests_retrieve"];
-        put: operations["vehicle_membership_requests_update"];
+        get: operations["fleet_vehicle_membership_requests_retrieve"];
+        put: operations["fleet_vehicle_membership_requests_update"];
         post?: never;
-        delete: operations["vehicle_membership_requests_destroy"];
+        delete: operations["fleet_vehicle_membership_requests_destroy"];
         options?: never;
         head?: never;
-        patch: operations["vehicle_membership_requests_partial_update"];
+        patch: operations["fleet_vehicle_membership_requests_partial_update"];
         trace?: never;
     };
     "/api/fleet/vehicle-membership-requests/{id}/approve/": {
@@ -1243,7 +1259,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["vehicle_membership_requests_approve_create"];
+        post: operations["fleet_vehicle_membership_requests_approve_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1259,7 +1275,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["vehicle_membership_requests_cancel_create"];
+        post: operations["fleet_vehicle_membership_requests_cancel_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1275,7 +1291,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["vehicle_membership_requests_reject_create"];
+        post: operations["fleet_vehicle_membership_requests_reject_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1291,7 +1307,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["vehicle_membership_requests_submit_create"];
+        post: operations["fleet_vehicle_membership_requests_submit_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1305,9 +1321,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["vehicle_memberships_list"];
+        get: operations["fleet_vehicle_memberships_list"];
         put?: never;
-        post: operations["vehicle_memberships_create"];
+        post: operations["fleet_vehicle_memberships_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1321,13 +1337,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["vehicle_memberships_retrieve"];
-        put: operations["vehicle_memberships_update"];
+        get: operations["fleet_vehicle_memberships_retrieve"];
+        put: operations["fleet_vehicle_memberships_update"];
         post?: never;
-        delete: operations["vehicle_memberships_destroy"];
+        delete: operations["fleet_vehicle_memberships_destroy"];
         options?: never;
         head?: never;
-        patch: operations["vehicle_memberships_partial_update"];
+        patch: operations["fleet_vehicle_memberships_partial_update"];
         trace?: never;
     };
     "/api/fleet/vehicles/": {
@@ -1337,9 +1353,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["vehicles_list"];
+        get: operations["fleet_vehicles_list"];
         put?: never;
-        post: operations["vehicles_create"];
+        post: operations["fleet_vehicles_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1353,10 +1369,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["vehicles_retrieve"];
+        get: operations["fleet_vehicles_retrieve"];
         put?: never;
         post?: never;
-        delete: operations["vehicles_destroy"];
+        delete: operations["fleet_vehicles_destroy"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1372,7 +1388,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** @description Crée une immobilisation manuelle pour ce véhicule. */
-        post: operations["vehicles_downtimes_manual_create"];
+        post: operations["fleet_vehicles_downtimes_manual_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1392,7 +1408,7 @@ export interface paths {
          * @description Calcule et enregistre une nouvelle évaluation
          *     de disponibilité pour ce véhicule.
          */
-        post: operations["vehicles_evaluate_availability_create"];
+        post: operations["fleet_vehicles_evaluate_availability_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1406,7 +1422,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["vehicles_in_fleet_retrieve"];
+        get: operations["fleet_vehicles_in_fleet_retrieve"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1472,6 +1488,15 @@ export interface components {
          * @enum {string}
          */
         CreationSourceEnum: "SYSTEM" | "USER";
+        CurrentUser: {
+            readonly id: number;
+            /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
+            readonly username: string;
+            readonly first_name: string;
+            readonly last_name: string;
+            readonly groups: string[];
+            readonly modules: string[];
+        };
         Defect: {
             /** Format: uuid */
             readonly id: string;
@@ -2858,7 +2883,26 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
-    carriers_list: {
+    auth_me_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CurrentUser"];
+                };
+            };
+        };
+    };
+    fleet_carriers_list: {
         parameters: {
             query?: never;
             header?: never;
@@ -2877,7 +2921,7 @@ export interface operations {
             };
         };
     };
-    carriers_create: {
+    fleet_carriers_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -2902,7 +2946,7 @@ export interface operations {
             };
         };
     };
-    carriers_retrieve: {
+    fleet_carriers_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -2924,7 +2968,7 @@ export interface operations {
             };
         };
     };
-    carriers_update: {
+    fleet_carriers_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -2952,7 +2996,7 @@ export interface operations {
             };
         };
     };
-    carriers_destroy: {
+    fleet_carriers_destroy: {
         parameters: {
             query?: never;
             header?: never;
@@ -2973,7 +3017,7 @@ export interface operations {
             };
         };
     };
-    carriers_partial_update: {
+    fleet_carriers_partial_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -3001,7 +3045,7 @@ export interface operations {
             };
         };
     };
-    defect_release_requests_list: {
+    fleet_defect_release_requests_list: {
         parameters: {
             query?: never;
             header?: never;
@@ -3020,7 +3064,7 @@ export interface operations {
             };
         };
     };
-    defect_release_requests_retrieve: {
+    fleet_defect_release_requests_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -3042,7 +3086,7 @@ export interface operations {
             };
         };
     };
-    defect_release_requests_validate_create: {
+    fleet_defect_release_requests_validate_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -3070,7 +3114,7 @@ export interface operations {
             };
         };
     };
-    defects_list: {
+    fleet_defects_list: {
         parameters: {
             query?: never;
             header?: never;
@@ -3089,7 +3133,7 @@ export interface operations {
             };
         };
     };
-    defects_create: {
+    fleet_defects_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -3114,7 +3158,7 @@ export interface operations {
             };
         };
     };
-    defects_retrieve: {
+    fleet_defects_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -3136,7 +3180,7 @@ export interface operations {
             };
         };
     };
-    defects_update: {
+    fleet_defects_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -3164,7 +3208,7 @@ export interface operations {
             };
         };
     };
-    defects_destroy: {
+    fleet_defects_destroy: {
         parameters: {
             query?: never;
             header?: never;
@@ -3185,7 +3229,7 @@ export interface operations {
             };
         };
     };
-    defects_partial_update: {
+    fleet_defects_partial_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -3213,7 +3257,7 @@ export interface operations {
             };
         };
     };
-    defects_add_evidences_create: {
+    fleet_defects_add_evidences_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -3241,7 +3285,7 @@ export interface operations {
             };
         };
     };
-    defects_evidences_download_retrieve: {
+    fleet_defects_evidences_download_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -3264,7 +3308,7 @@ export interface operations {
             };
         };
     };
-    defects_generate_work_order_create: {
+    fleet_defects_generate_work_order_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -3292,7 +3336,7 @@ export interface operations {
             };
         };
     };
-    defects_submit_release_request_create: {
+    fleet_defects_submit_release_request_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -3320,7 +3364,7 @@ export interface operations {
             };
         };
     };
-    downtime_causes_list: {
+    fleet_downtime_causes_list: {
         parameters: {
             query?: never;
             header?: never;
@@ -3339,7 +3383,7 @@ export interface operations {
             };
         };
     };
-    downtime_causes_create: {
+    fleet_downtime_causes_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -3364,7 +3408,7 @@ export interface operations {
             };
         };
     };
-    downtime_causes_retrieve: {
+    fleet_downtime_causes_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -3386,7 +3430,7 @@ export interface operations {
             };
         };
     };
-    downtime_causes_update: {
+    fleet_downtime_causes_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -3414,7 +3458,7 @@ export interface operations {
             };
         };
     };
-    downtime_causes_destroy: {
+    fleet_downtime_causes_destroy: {
         parameters: {
             query?: never;
             header?: never;
@@ -3435,7 +3479,7 @@ export interface operations {
             };
         };
     };
-    downtime_causes_partial_update: {
+    fleet_downtime_causes_partial_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -3463,7 +3507,7 @@ export interface operations {
             };
         };
     };
-    downtime_causes_resolve_create: {
+    fleet_downtime_causes_resolve_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -3491,7 +3535,7 @@ export interface operations {
             };
         };
     };
-    downtimes_list: {
+    fleet_downtimes_list: {
         parameters: {
             query?: never;
             header?: never;
@@ -3510,7 +3554,7 @@ export interface operations {
             };
         };
     };
-    downtimes_create: {
+    fleet_downtimes_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -3535,7 +3579,7 @@ export interface operations {
             };
         };
     };
-    downtimes_retrieve: {
+    fleet_downtimes_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -3557,7 +3601,7 @@ export interface operations {
             };
         };
     };
-    downtimes_update: {
+    fleet_downtimes_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -3585,7 +3629,7 @@ export interface operations {
             };
         };
     };
-    downtimes_destroy: {
+    fleet_downtimes_destroy: {
         parameters: {
             query?: never;
             header?: never;
@@ -3606,7 +3650,7 @@ export interface operations {
             };
         };
     };
-    downtimes_partial_update: {
+    fleet_downtimes_partial_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -3634,7 +3678,7 @@ export interface operations {
             };
         };
     };
-    downtimes_return_to_service_create: {
+    fleet_downtimes_return_to_service_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -3662,7 +3706,7 @@ export interface operations {
             };
         };
     };
-    downtimes_manual_create: {
+    fleet_downtimes_manual_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -3687,7 +3731,7 @@ export interface operations {
             };
         };
     };
-    inspection_chapters_list: {
+    fleet_inspection_chapters_list: {
         parameters: {
             query?: never;
             header?: never;
@@ -3706,7 +3750,7 @@ export interface operations {
             };
         };
     };
-    inspection_chapters_create: {
+    fleet_inspection_chapters_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -3731,7 +3775,7 @@ export interface operations {
             };
         };
     };
-    inspection_chapters_retrieve: {
+    fleet_inspection_chapters_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -3753,7 +3797,7 @@ export interface operations {
             };
         };
     };
-    inspection_chapters_update: {
+    fleet_inspection_chapters_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -3781,7 +3825,7 @@ export interface operations {
             };
         };
     };
-    inspection_chapters_destroy: {
+    fleet_inspection_chapters_destroy: {
         parameters: {
             query?: never;
             header?: never;
@@ -3802,7 +3846,7 @@ export interface operations {
             };
         };
     };
-    inspection_chapters_partial_update: {
+    fleet_inspection_chapters_partial_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -3830,7 +3874,7 @@ export interface operations {
             };
         };
     };
-    inspection_criteria_list: {
+    fleet_inspection_criteria_list: {
         parameters: {
             query?: never;
             header?: never;
@@ -3849,7 +3893,7 @@ export interface operations {
             };
         };
     };
-    inspection_criteria_create: {
+    fleet_inspection_criteria_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -3874,7 +3918,7 @@ export interface operations {
             };
         };
     };
-    inspection_criteria_retrieve: {
+    fleet_inspection_criteria_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -3896,7 +3940,7 @@ export interface operations {
             };
         };
     };
-    inspection_criteria_update: {
+    fleet_inspection_criteria_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -3924,7 +3968,7 @@ export interface operations {
             };
         };
     };
-    inspection_criteria_destroy: {
+    fleet_inspection_criteria_destroy: {
         parameters: {
             query?: never;
             header?: never;
@@ -3945,7 +3989,7 @@ export interface operations {
             };
         };
     };
-    inspection_criteria_partial_update: {
+    fleet_inspection_criteria_partial_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -3973,7 +4017,7 @@ export interface operations {
             };
         };
     };
-    inspection_criterion_results_list: {
+    fleet_inspection_criterion_results_list: {
         parameters: {
             query?: never;
             header?: never;
@@ -3992,7 +4036,7 @@ export interface operations {
             };
         };
     };
-    inspection_criterion_results_retrieve: {
+    fleet_inspection_criterion_results_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -4014,7 +4058,7 @@ export interface operations {
             };
         };
     };
-    inspection_scoring_policies_list: {
+    fleet_inspection_scoring_policies_list: {
         parameters: {
             query?: never;
             header?: never;
@@ -4033,7 +4077,7 @@ export interface operations {
             };
         };
     };
-    inspection_scoring_policies_create: {
+    fleet_inspection_scoring_policies_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -4058,7 +4102,7 @@ export interface operations {
             };
         };
     };
-    inspection_scoring_policies_retrieve: {
+    fleet_inspection_scoring_policies_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -4080,7 +4124,7 @@ export interface operations {
             };
         };
     };
-    inspection_scoring_policies_update: {
+    fleet_inspection_scoring_policies_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -4108,7 +4152,7 @@ export interface operations {
             };
         };
     };
-    inspection_scoring_policies_destroy: {
+    fleet_inspection_scoring_policies_destroy: {
         parameters: {
             query?: never;
             header?: never;
@@ -4129,7 +4173,7 @@ export interface operations {
             };
         };
     };
-    inspection_scoring_policies_partial_update: {
+    fleet_inspection_scoring_policies_partial_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -4157,7 +4201,7 @@ export interface operations {
             };
         };
     };
-    inspection_scoring_policies_activate_create: {
+    fleet_inspection_scoring_policies_activate_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -4185,7 +4229,7 @@ export interface operations {
             };
         };
     };
-    inspection_sections_list: {
+    fleet_inspection_sections_list: {
         parameters: {
             query?: never;
             header?: never;
@@ -4204,7 +4248,7 @@ export interface operations {
             };
         };
     };
-    inspection_sections_create: {
+    fleet_inspection_sections_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -4229,7 +4273,7 @@ export interface operations {
             };
         };
     };
-    inspection_sections_retrieve: {
+    fleet_inspection_sections_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -4251,7 +4295,7 @@ export interface operations {
             };
         };
     };
-    inspection_sections_update: {
+    fleet_inspection_sections_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -4279,7 +4323,7 @@ export interface operations {
             };
         };
     };
-    inspection_sections_destroy: {
+    fleet_inspection_sections_destroy: {
         parameters: {
             query?: never;
             header?: never;
@@ -4300,7 +4344,7 @@ export interface operations {
             };
         };
     };
-    inspection_sections_partial_update: {
+    fleet_inspection_sections_partial_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -4328,7 +4372,7 @@ export interface operations {
             };
         };
     };
-    inspection_versions_list: {
+    fleet_inspection_versions_list: {
         parameters: {
             query?: never;
             header?: never;
@@ -4347,7 +4391,7 @@ export interface operations {
             };
         };
     };
-    inspection_versions_create: {
+    fleet_inspection_versions_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -4372,7 +4416,7 @@ export interface operations {
             };
         };
     };
-    inspection_versions_retrieve: {
+    fleet_inspection_versions_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -4394,7 +4438,7 @@ export interface operations {
             };
         };
     };
-    inspection_versions_update: {
+    fleet_inspection_versions_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -4422,7 +4466,7 @@ export interface operations {
             };
         };
     };
-    inspection_versions_destroy: {
+    fleet_inspection_versions_destroy: {
         parameters: {
             query?: never;
             header?: never;
@@ -4443,7 +4487,7 @@ export interface operations {
             };
         };
     };
-    inspection_versions_partial_update: {
+    fleet_inspection_versions_partial_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -4471,7 +4515,7 @@ export interface operations {
             };
         };
     };
-    inspections_list: {
+    fleet_inspections_list: {
         parameters: {
             query?: never;
             header?: never;
@@ -4490,7 +4534,7 @@ export interface operations {
             };
         };
     };
-    inspections_retrieve: {
+    fleet_inspections_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -4512,7 +4556,7 @@ export interface operations {
             };
         };
     };
-    inspections_cancel_create: {
+    fleet_inspections_cancel_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -4540,7 +4584,7 @@ export interface operations {
             };
         };
     };
-    inspections_complete_create: {
+    fleet_inspections_complete_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -4568,7 +4612,7 @@ export interface operations {
             };
         };
     };
-    inspections_record_criterion_result_create: {
+    fleet_inspections_record_criterion_result_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -4596,7 +4640,7 @@ export interface operations {
             };
         };
     };
-    inspections_blank_sheet_retrieve: {
+    fleet_inspections_blank_sheet_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -4615,7 +4659,7 @@ export interface operations {
             };
         };
     };
-    inspections_start_inspection_create: {
+    fleet_inspections_start_inspection_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -4640,7 +4684,7 @@ export interface operations {
             };
         };
     };
-    maintenance_components_list: {
+    fleet_maintenance_components_list: {
         parameters: {
             query?: never;
             header?: never;
@@ -4659,7 +4703,7 @@ export interface operations {
             };
         };
     };
-    maintenance_components_create: {
+    fleet_maintenance_components_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -4684,7 +4728,7 @@ export interface operations {
             };
         };
     };
-    maintenance_components_retrieve: {
+    fleet_maintenance_components_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -4706,7 +4750,7 @@ export interface operations {
             };
         };
     };
-    maintenance_components_update: {
+    fleet_maintenance_components_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -4734,7 +4778,7 @@ export interface operations {
             };
         };
     };
-    maintenance_components_destroy: {
+    fleet_maintenance_components_destroy: {
         parameters: {
             query?: never;
             header?: never;
@@ -4755,7 +4799,7 @@ export interface operations {
             };
         };
     };
-    maintenance_components_partial_update: {
+    fleet_maintenance_components_partial_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -4783,7 +4827,7 @@ export interface operations {
             };
         };
     };
-    maintenance_policies_list: {
+    fleet_maintenance_policies_list: {
         parameters: {
             query?: never;
             header?: never;
@@ -4802,7 +4846,7 @@ export interface operations {
             };
         };
     };
-    maintenance_policies_create: {
+    fleet_maintenance_policies_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -4827,7 +4871,7 @@ export interface operations {
             };
         };
     };
-    maintenance_policies_retrieve: {
+    fleet_maintenance_policies_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -4849,7 +4893,7 @@ export interface operations {
             };
         };
     };
-    maintenance_policies_update: {
+    fleet_maintenance_policies_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -4877,7 +4921,7 @@ export interface operations {
             };
         };
     };
-    maintenance_policies_destroy: {
+    fleet_maintenance_policies_destroy: {
         parameters: {
             query?: never;
             header?: never;
@@ -4898,7 +4942,7 @@ export interface operations {
             };
         };
     };
-    maintenance_policies_partial_update: {
+    fleet_maintenance_policies_partial_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -4926,7 +4970,7 @@ export interface operations {
             };
         };
     };
-    maintenance_schedules_list: {
+    fleet_maintenance_schedules_list: {
         parameters: {
             query?: never;
             header?: never;
@@ -4945,7 +4989,7 @@ export interface operations {
             };
         };
     };
-    maintenance_schedules_create: {
+    fleet_maintenance_schedules_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -4970,7 +5014,7 @@ export interface operations {
             };
         };
     };
-    maintenance_schedules_retrieve: {
+    fleet_maintenance_schedules_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -4992,7 +5036,7 @@ export interface operations {
             };
         };
     };
-    maintenance_schedules_update: {
+    fleet_maintenance_schedules_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -5020,7 +5064,7 @@ export interface operations {
             };
         };
     };
-    maintenance_schedules_destroy: {
+    fleet_maintenance_schedules_destroy: {
         parameters: {
             query?: never;
             header?: never;
@@ -5041,7 +5085,7 @@ export interface operations {
             };
         };
     };
-    maintenance_schedules_partial_update: {
+    fleet_maintenance_schedules_partial_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -5069,7 +5113,7 @@ export interface operations {
             };
         };
     };
-    maintenance_schedules_cancel_create: {
+    fleet_maintenance_schedules_cancel_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -5097,7 +5141,7 @@ export interface operations {
             };
         };
     };
-    maintenance_schedules_fulfill_create: {
+    fleet_maintenance_schedules_fulfill_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -5125,7 +5169,7 @@ export interface operations {
             };
         };
     };
-    maintenance_schedules_generate_work_order_create: {
+    fleet_maintenance_schedules_generate_work_order_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -5153,7 +5197,7 @@ export interface operations {
             };
         };
     };
-    maintenance_work_order_items_list: {
+    fleet_maintenance_work_order_items_list: {
         parameters: {
             query?: never;
             header?: never;
@@ -5172,7 +5216,7 @@ export interface operations {
             };
         };
     };
-    maintenance_work_order_items_create: {
+    fleet_maintenance_work_order_items_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -5197,7 +5241,7 @@ export interface operations {
             };
         };
     };
-    maintenance_work_order_items_retrieve: {
+    fleet_maintenance_work_order_items_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -5219,7 +5263,7 @@ export interface operations {
             };
         };
     };
-    maintenance_work_order_items_update: {
+    fleet_maintenance_work_order_items_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -5247,7 +5291,7 @@ export interface operations {
             };
         };
     };
-    maintenance_work_order_items_destroy: {
+    fleet_maintenance_work_order_items_destroy: {
         parameters: {
             query?: never;
             header?: never;
@@ -5268,7 +5312,7 @@ export interface operations {
             };
         };
     };
-    maintenance_work_order_items_partial_update: {
+    fleet_maintenance_work_order_items_partial_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -5296,7 +5340,7 @@ export interface operations {
             };
         };
     };
-    maintenance_work_orders_list: {
+    fleet_maintenance_work_orders_list: {
         parameters: {
             query?: never;
             header?: never;
@@ -5315,7 +5359,7 @@ export interface operations {
             };
         };
     };
-    maintenance_work_orders_create: {
+    fleet_maintenance_work_orders_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -5340,7 +5384,7 @@ export interface operations {
             };
         };
     };
-    maintenance_work_orders_retrieve: {
+    fleet_maintenance_work_orders_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -5362,7 +5406,7 @@ export interface operations {
             };
         };
     };
-    maintenance_work_orders_update: {
+    fleet_maintenance_work_orders_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -5390,7 +5434,7 @@ export interface operations {
             };
         };
     };
-    maintenance_work_orders_destroy: {
+    fleet_maintenance_work_orders_destroy: {
         parameters: {
             query?: never;
             header?: never;
@@ -5411,7 +5455,7 @@ export interface operations {
             };
         };
     };
-    maintenance_work_orders_partial_update: {
+    fleet_maintenance_work_orders_partial_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -5439,7 +5483,7 @@ export interface operations {
             };
         };
     };
-    maintenance_work_orders_cancel_create: {
+    fleet_maintenance_work_orders_cancel_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -5467,7 +5511,7 @@ export interface operations {
             };
         };
     };
-    maintenance_work_orders_complete_create: {
+    fleet_maintenance_work_orders_complete_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -5495,7 +5539,7 @@ export interface operations {
             };
         };
     };
-    maintenance_work_orders_items_create: {
+    fleet_maintenance_work_orders_items_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -5523,7 +5567,7 @@ export interface operations {
             };
         };
     };
-    return_to_services_list: {
+    fleet_return_to_services_list: {
         parameters: {
             query?: never;
             header?: never;
@@ -5542,7 +5586,7 @@ export interface operations {
             };
         };
     };
-    return_to_services_retrieve: {
+    fleet_return_to_services_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -5564,7 +5608,7 @@ export interface operations {
             };
         };
     };
-    return_to_services_approve_create: {
+    fleet_return_to_services_approve_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -5592,7 +5636,7 @@ export interface operations {
             };
         };
     };
-    return_to_services_reject_create: {
+    fleet_return_to_services_reject_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -5620,7 +5664,7 @@ export interface operations {
             };
         };
     };
-    tanker_compartments_list: {
+    fleet_tanker_compartments_list: {
         parameters: {
             query?: never;
             header?: never;
@@ -5639,7 +5683,7 @@ export interface operations {
             };
         };
     };
-    tanker_compartments_create: {
+    fleet_tanker_compartments_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -5664,7 +5708,7 @@ export interface operations {
             };
         };
     };
-    tanker_compartments_retrieve: {
+    fleet_tanker_compartments_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -5686,7 +5730,7 @@ export interface operations {
             };
         };
     };
-    tanker_compartments_update: {
+    fleet_tanker_compartments_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -5714,7 +5758,7 @@ export interface operations {
             };
         };
     };
-    tanker_compartments_destroy: {
+    fleet_tanker_compartments_destroy: {
         parameters: {
             query?: never;
             header?: never;
@@ -5735,7 +5779,7 @@ export interface operations {
             };
         };
     };
-    tanker_compartments_partial_update: {
+    fleet_tanker_compartments_partial_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -5763,7 +5807,7 @@ export interface operations {
             };
         };
     };
-    vehicle_age_policy_configurations_list: {
+    fleet_vehicle_age_policy_configurations_list: {
         parameters: {
             query?: never;
             header?: never;
@@ -5782,7 +5826,7 @@ export interface operations {
             };
         };
     };
-    vehicle_age_policy_configurations_create: {
+    fleet_vehicle_age_policy_configurations_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -5807,7 +5851,7 @@ export interface operations {
             };
         };
     };
-    vehicle_age_policy_configurations_retrieve: {
+    fleet_vehicle_age_policy_configurations_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -5829,7 +5873,7 @@ export interface operations {
             };
         };
     };
-    vehicle_age_policy_configurations_update: {
+    fleet_vehicle_age_policy_configurations_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -5857,7 +5901,7 @@ export interface operations {
             };
         };
     };
-    vehicle_age_policy_configurations_destroy: {
+    fleet_vehicle_age_policy_configurations_destroy: {
         parameters: {
             query?: never;
             header?: never;
@@ -5878,7 +5922,7 @@ export interface operations {
             };
         };
     };
-    vehicle_age_policy_configurations_partial_update: {
+    fleet_vehicle_age_policy_configurations_partial_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -5906,7 +5950,7 @@ export interface operations {
             };
         };
     };
-    vehicle_availability_evaluation_reasons_list: {
+    fleet_vehicle_availability_evaluation_reasons_list: {
         parameters: {
             query?: never;
             header?: never;
@@ -5925,7 +5969,7 @@ export interface operations {
             };
         };
     };
-    vehicle_availability_evaluation_reasons_retrieve: {
+    fleet_vehicle_availability_evaluation_reasons_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -5947,7 +5991,7 @@ export interface operations {
             };
         };
     };
-    vehicle_availability_evaluations_list: {
+    fleet_vehicle_availability_evaluations_list: {
         parameters: {
             query?: never;
             header?: never;
@@ -5966,7 +6010,7 @@ export interface operations {
             };
         };
     };
-    vehicle_availability_evaluations_retrieve: {
+    fleet_vehicle_availability_evaluations_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -5988,7 +6032,7 @@ export interface operations {
             };
         };
     };
-    vehicle_availability_evaluations_validate_create: {
+    fleet_vehicle_availability_evaluations_validate_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -6016,7 +6060,7 @@ export interface operations {
             };
         };
     };
-    vehicle_documents_list: {
+    fleet_vehicle_documents_list: {
         parameters: {
             query?: never;
             header?: never;
@@ -6035,7 +6079,7 @@ export interface operations {
             };
         };
     };
-    vehicle_documents_create: {
+    fleet_vehicle_documents_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -6060,7 +6104,7 @@ export interface operations {
             };
         };
     };
-    vehicle_documents_retrieve: {
+    fleet_vehicle_documents_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -6082,7 +6126,7 @@ export interface operations {
             };
         };
     };
-    vehicle_documents_update: {
+    fleet_vehicle_documents_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -6110,7 +6154,7 @@ export interface operations {
             };
         };
     };
-    vehicle_documents_destroy: {
+    fleet_vehicle_documents_destroy: {
         parameters: {
             query?: never;
             header?: never;
@@ -6131,7 +6175,7 @@ export interface operations {
             };
         };
     };
-    vehicle_documents_partial_update: {
+    fleet_vehicle_documents_partial_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -6159,7 +6203,7 @@ export interface operations {
             };
         };
     };
-    vehicle_documents_download_retrieve: {
+    fleet_vehicle_documents_download_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -6181,7 +6225,7 @@ export interface operations {
             };
         };
     };
-    vehicle_membership_requests_list: {
+    fleet_vehicle_membership_requests_list: {
         parameters: {
             query?: never;
             header?: never;
@@ -6200,7 +6244,7 @@ export interface operations {
             };
         };
     };
-    vehicle_membership_requests_create: {
+    fleet_vehicle_membership_requests_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -6225,7 +6269,7 @@ export interface operations {
             };
         };
     };
-    vehicle_membership_requests_retrieve: {
+    fleet_vehicle_membership_requests_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -6247,7 +6291,7 @@ export interface operations {
             };
         };
     };
-    vehicle_membership_requests_update: {
+    fleet_vehicle_membership_requests_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -6275,7 +6319,7 @@ export interface operations {
             };
         };
     };
-    vehicle_membership_requests_destroy: {
+    fleet_vehicle_membership_requests_destroy: {
         parameters: {
             query?: never;
             header?: never;
@@ -6296,7 +6340,7 @@ export interface operations {
             };
         };
     };
-    vehicle_membership_requests_partial_update: {
+    fleet_vehicle_membership_requests_partial_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -6324,7 +6368,7 @@ export interface operations {
             };
         };
     };
-    vehicle_membership_requests_approve_create: {
+    fleet_vehicle_membership_requests_approve_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -6352,7 +6396,7 @@ export interface operations {
             };
         };
     };
-    vehicle_membership_requests_cancel_create: {
+    fleet_vehicle_membership_requests_cancel_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -6380,7 +6424,7 @@ export interface operations {
             };
         };
     };
-    vehicle_membership_requests_reject_create: {
+    fleet_vehicle_membership_requests_reject_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -6408,7 +6452,7 @@ export interface operations {
             };
         };
     };
-    vehicle_membership_requests_submit_create: {
+    fleet_vehicle_membership_requests_submit_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -6436,7 +6480,7 @@ export interface operations {
             };
         };
     };
-    vehicle_memberships_list: {
+    fleet_vehicle_memberships_list: {
         parameters: {
             query?: never;
             header?: never;
@@ -6455,7 +6499,7 @@ export interface operations {
             };
         };
     };
-    vehicle_memberships_create: {
+    fleet_vehicle_memberships_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -6480,7 +6524,7 @@ export interface operations {
             };
         };
     };
-    vehicle_memberships_retrieve: {
+    fleet_vehicle_memberships_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -6502,7 +6546,7 @@ export interface operations {
             };
         };
     };
-    vehicle_memberships_update: {
+    fleet_vehicle_memberships_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -6530,7 +6574,7 @@ export interface operations {
             };
         };
     };
-    vehicle_memberships_destroy: {
+    fleet_vehicle_memberships_destroy: {
         parameters: {
             query?: never;
             header?: never;
@@ -6551,7 +6595,7 @@ export interface operations {
             };
         };
     };
-    vehicle_memberships_partial_update: {
+    fleet_vehicle_memberships_partial_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -6579,7 +6623,7 @@ export interface operations {
             };
         };
     };
-    vehicles_list: {
+    fleet_vehicles_list: {
         parameters: {
             query?: {
                 carrier?: string;
@@ -6605,7 +6649,7 @@ export interface operations {
             };
         };
     };
-    vehicles_create: {
+    fleet_vehicles_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -6630,7 +6674,7 @@ export interface operations {
             };
         };
     };
-    vehicles_retrieve: {
+    fleet_vehicles_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -6652,7 +6696,7 @@ export interface operations {
             };
         };
     };
-    vehicles_destroy: {
+    fleet_vehicles_destroy: {
         parameters: {
             query?: never;
             header?: never;
@@ -6673,7 +6717,7 @@ export interface operations {
             };
         };
     };
-    vehicles_downtimes_manual_create: {
+    fleet_vehicles_downtimes_manual_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -6701,7 +6745,7 @@ export interface operations {
             };
         };
     };
-    vehicles_evaluate_availability_create: {
+    fleet_vehicles_evaluate_availability_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -6722,7 +6766,7 @@ export interface operations {
             };
         };
     };
-    vehicles_in_fleet_retrieve: {
+    fleet_vehicles_in_fleet_retrieve: {
         parameters: {
             query?: never;
             header?: never;
