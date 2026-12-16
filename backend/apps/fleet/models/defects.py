@@ -89,6 +89,17 @@ class Defect(TimeStampedSoftDeletableModel):
                 }
             )
 
+    # Récupérer les preuves actives associées au défaut.
+    @property
+    def evidences(self):
+        from apps.fleet.selectors import list_active_evidences
+        from apps.fleet.constants import EvidenceOwnerType
+
+        return list_active_evidences(
+            owner_type=EvidenceOwnerType.DEFECT,
+            owner_id=self.pk,
+        )
+
 
 # -------------------------------------------------------------------
 # DefectReleaseRequest

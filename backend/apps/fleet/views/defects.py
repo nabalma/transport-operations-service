@@ -39,6 +39,11 @@ class DefectViewSet(AuditUserMixin,SoftDeleteMixin,EvidenceMixin,ModelViewSet,):
 
         return super().get_serializer_class()
 
+    # Transmettre au serializer la route de téléchargement des preuves.
+    def get_serializer_context(self):
+        context = super().get_serializer_context()
+        context["download_route"] = "defect-download-evidence"
+        return context
     # submit_release_request
     # Soumet une demande de levée pour le défaut sélectionné.
     @action(

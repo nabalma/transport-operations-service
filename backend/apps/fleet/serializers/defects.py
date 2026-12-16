@@ -1,8 +1,6 @@
 
 from rest_framework import serializers
 from apps.fleet.models import Defect,DefectReleaseValidation,DefectReleaseRequest
-from apps.fleet.constants import EvidenceOwnerType
-from apps.fleet.selectors import list_active_evidences
 from apps.fleet.serializers.evidences import EvidenceSummarySerializer
 
 # -- DefectSummary
@@ -32,27 +30,15 @@ class DefectReleaseValidationSummarySerializer(serializers.ModelSerializer):
 
 # -- Defect
 class DefectSerializer(serializers.ModelSerializer):
-    evidences = serializers.SerializerMethodField()
-    release_validations = DefectReleaseValidationSummarySerializer(
+    evidences = EvidenceSummarySerializer(
         many=True,
         read_only=True,
     )
 
-    # Récupérer les preuves actives rattachées au défaut.
-    def get_evidences(self, obj):
-        evidences = list_active_evidences(
-            owner_type=EvidenceOwnerType.DEFECT,
-            owner_id=obj.pk,
-        )
-
-        return EvidenceSummarySerializer(
-            evidences,
-            many=True,
-            context={
-            **self.context,
-            "download_route": "defect-download-evidence",
-            },
-        ).data
+    release_validations = DefectReleaseValidationSummarySerializer(
+        many=True,
+        read_only=True,
+    )
 
     class Meta:
         model = Defect
