@@ -1,5 +1,13 @@
 {
   "auth": {
-    "login": "Se connecter"
+    "title": "Connexion",
+    "subtitle": "Accédez à votre espace de travail.",
+    "login": "Se connecter",
+    "username": "Nom d'utilisateur",
+    "usernamePlaceholder": "Votre identifiant",
+    "password": "Mot de passe",
+    "passwordPlaceholder": "Votre mot de passe",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe"
   }
 }

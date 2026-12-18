@@ -1,5 +1,13 @@
 {
   "auth": {
-    "login": "Sign in"
+    "title": "Sign in",
+    "subtitle": "Access your workspace.",
+    "login": "Sign in",
+    "username": "Username",
+    "usernamePlaceholder": "Your username",
+    "password": "Password",
+    "passwordPlaceholder": "Your password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
   }
 }
