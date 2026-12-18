@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#63f5c5">
+<rect width="100" height="100" rx="20" fill="#0b1933" />
+    <path
+    transform="translate(10 10) scale(0.8)"
+      fill-rule="evenodd"
+      d="
+        M25 2 H70
+        A30 30 0 0 1 70 62
+        H57 L55 57 V100 H34
+        L38 87 H28 L21 100 H0
+        L25 62 Z
+
+        M62 9
+        C57 17 47 27 47 35
+        A15 15 0 0 0 77 35
+        C77 27 67 17 62 9 Z
+
+        M43 57 H47 L44 67 H38 Z
+        M36 71 H43 L40 82 H30 Z
+      "
+    />
+  </svg>
