@@ -8,6 +8,8 @@
     "password": "Password",
     "passwordPlaceholder": "Your password",
     "showPassword": "Show password",
-    "hidePassword": "Hide password"
+    "hidePassword": "Hide password",
+    "tagline": "Petroleum transport management",
+    "help": "Need help? Contact your administrator."
   }
 }
