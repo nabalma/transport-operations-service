@@ -1,7 +1,9 @@
 
 from rest_framework import serializers
-from apps.fleet.models import Defect,DefectReleaseValidation,DefectReleaseRequest
+
+from apps.fleet.models import Defect, DefectReleaseRequest, DefectReleaseValidation
 from apps.fleet.serializers.evidences import EvidenceSummarySerializer
+
 
 # -- DefectSummary
 class DefectSummarySerializer(serializers.ModelSerializer):

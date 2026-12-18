@@ -1,15 +1,12 @@
 import pytest
-
 from django.contrib.auth.models import Group
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.urls import reverse
-
 from rest_framework import status
 from rest_framework.test import APIClient
 
 from apps.fleet import models
-from apps.fleet.constants import UserGroup, EvidenceOwnerType, DefectStatus
-
+from apps.fleet.constants import DefectStatus, EvidenceOwnerType, UserGroup
 
 # Autoriser les tests de ce fichier à utiliser la base de données de test.
 pytestmark = pytest.mark.django_db

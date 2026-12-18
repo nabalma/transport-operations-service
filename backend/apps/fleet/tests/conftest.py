@@ -5,8 +5,6 @@ import pytest
 from apps.fleet import models
 
 
-
-
 # Créer un utilisateur de test.
 @pytest.fixture
 def user(django_user_model):

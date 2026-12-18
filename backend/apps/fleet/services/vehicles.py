@@ -1,9 +1,9 @@
+from django.core.exceptions import ValidationError as DjangoValidationError
+from django.utils import timezone
+from rest_framework.exceptions import ValidationError
+
 from apps.fleet.constants import CarrierStatus, VehicleStatus
 from apps.fleet.models import Vehicle, VehicleAgePolicyConfiguration
-from django.core.exceptions import ValidationError as DjangoValidationError
-from rest_framework.exceptions import ValidationError
-from django.utils import timezone
-
 
 
 # -------------------------------------------------------------------

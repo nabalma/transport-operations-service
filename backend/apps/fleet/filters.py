@@ -1,6 +1,6 @@
-from apps.fleet.models import Vehicle
 import django_filters
 
+from apps.fleet.models import Vehicle
 
 #============================
 # VEHICLES

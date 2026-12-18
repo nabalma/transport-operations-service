@@ -1,18 +1,32 @@
 
-from apps.fleet.models import Downtime,ReturnToService,DowntimeCause
-
-from apps.fleet.permissions import DowntimePermission,ReturnToServicePermission
-from apps.fleet.serializers import DowntimeSerializer, ReturnToServiceSerializer,DowntimeCauseSerializer, DowntimeCreateInputSerializer, ReturnToServiceCreateInputSerializer
-
-from apps.fleet.serializers.operations import ReturnToServiceApproveInputSerializer, ReturnToServiceRejectInputSerializer
-from apps.fleet.services import resolve_downtime_cause,create_manual_downtime,create_return_to_service, approve_return_to_service,reject_return_to_service 
-from .mixins import AuditUserMixin, SoftDeleteMixin
+from django.db.models import Prefetch
+from rest_framework import status
+from rest_framework.decorators import action
+from rest_framework.response import Response
 from rest_framework.viewsets import ModelViewSet, ReadOnlyModelViewSet
 
-from django.db.models import Prefetch
-from rest_framework.decorators import action
-from rest_framework import status
-from rest_framework.response import Response
+from apps.fleet.models import Downtime, DowntimeCause, ReturnToService
+from apps.fleet.permissions import DowntimePermission, ReturnToServicePermission
+from apps.fleet.serializers import (
+    DowntimeCauseSerializer,
+    DowntimeCreateInputSerializer,
+    DowntimeSerializer,
+    ReturnToServiceCreateInputSerializer,
+    ReturnToServiceSerializer,
+)
+from apps.fleet.serializers.operations import (
+    ReturnToServiceApproveInputSerializer,
+    ReturnToServiceRejectInputSerializer,
+)
+from apps.fleet.services import (
+    approve_return_to_service,
+    create_manual_downtime,
+    create_return_to_service,
+    reject_return_to_service,
+    resolve_downtime_cause,
+)
+
+from .mixins import AuditUserMixin, SoftDeleteMixin
 
 
 class DowntimeViewSet(AuditUserMixin,SoftDeleteMixin, ModelViewSet,):

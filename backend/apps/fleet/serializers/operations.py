@@ -1,7 +1,8 @@
+from rest_framework import serializers
+
 from apps.fleet.constants import ReturnToServiceSourceType
 from apps.fleet.models.operations import Downtime, DowntimeCause, ReturnToService
 from apps.fleet.models.vehicles import Vehicle
-from rest_framework import serializers
 
 
 class DowntimeCauseSerializer(serializers.ModelSerializer):

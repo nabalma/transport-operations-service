@@ -2,7 +2,7 @@ from django.core.exceptions import ValidationError
 from django.db import transaction
 
 from apps.fleet import models
-from apps.fleet.constants import EvidenceOwnerType, MAX_ACTIVE_EVIDENCES_PER_OWNER
+from apps.fleet.constants import MAX_ACTIVE_EVIDENCES_PER_OWNER, EvidenceOwnerType
 from apps.fleet.selectors import list_active_evidences
 
 # Correspondance entre les modèles métier et les types de rattachement des preuves.

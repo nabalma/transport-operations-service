@@ -1,5 +1,4 @@
 import pytest
-
 from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.db import IntegrityError
@@ -8,7 +7,6 @@ from django.utils import timezone
 from apps.fleet import models
 from apps.fleet.constants import EvidenceOwnerType
 from apps.fleet.services.evidences import create_evidences
-
 
 pytestmark = pytest.mark.django_db
 

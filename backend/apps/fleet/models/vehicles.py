@@ -3,12 +3,20 @@ import uuid
 from django.conf import settings
 from django.db import models
 
-
+from apps.fleet.constants import (
+    VehicleAgePolicyTarget,
+    VehicleDocumentType,
+    VehicleMembershipRequestStatus,
+    VehicleMembershipStatus,
+    VehicleMembershipType,
+    VehicleScope,
+    VehicleStatus,
+)
 from apps.fleet.upload_paths import vehicle_document_upload_path
-from apps.fleet.constants import  VehicleAgePolicyTarget, VehicleDocumentType, VehicleMembershipRequestStatus, VehicleMembershipStatus, VehicleMembershipType, VehicleScope, VehicleStatus  
 
 from .base import TimeStampedSoftDeletableModel
 from .carriers import Carrier
+
 
 # -------------------------------------------------------------------
 # VehicleAgePolicyConfiguration

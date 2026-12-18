@@ -1,8 +1,16 @@
 from rest_framework import serializers
-from apps.fleet.models import VehicleAgePolicyConfiguration,Vehicle,TankerCompartment,VehicleMembership,VehicleDocument,VehicleMembershipRequest
-from .carriers import CarrierSummarySerializer
 from rest_framework.reverse import reverse
 
+from apps.fleet.models import (
+    TankerCompartment,
+    Vehicle,
+    VehicleAgePolicyConfiguration,
+    VehicleDocument,
+    VehicleMembership,
+    VehicleMembershipRequest,
+)
+
+from .carriers import CarrierSummarySerializer
 
 
 #---VehicleSummary

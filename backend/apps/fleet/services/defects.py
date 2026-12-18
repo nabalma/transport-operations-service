@@ -1,8 +1,21 @@
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
 from rest_framework.exceptions import ValidationError
-from apps.fleet.constants import (DefectCreationSource, DefectReleaseRequestStatus, DefectStatus, MaintenanceWorkOrderKind, MaintenanceWorkOrderStatus, ValidationDecision,)
-from apps.fleet.models import MaintenanceWorkOrder, Defect, DefectReleaseRequest,DefectReleaseValidation
+
+from apps.fleet.constants import (
+    DefectCreationSource,
+    DefectReleaseRequestStatus,
+    DefectStatus,
+    MaintenanceWorkOrderKind,
+    MaintenanceWorkOrderStatus,
+    ValidationDecision,
+)
+from apps.fleet.models import (
+    Defect,
+    DefectReleaseRequest,
+    DefectReleaseValidation,
+    MaintenanceWorkOrder,
+)
 
 
 # -------------------------------------------------------------------

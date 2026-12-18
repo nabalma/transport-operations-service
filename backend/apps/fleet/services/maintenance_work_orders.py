@@ -1,14 +1,26 @@
-from apps.fleet.constants import MaintenanceScheduleStatus, MaintenanceWorkOrderKind, MaintenanceWorkOrderStatus
-from apps.fleet.models import Vehicle,MaintenanceSchedule,Defect,MaintenanceComponent,MaintenanceWorkOrder,MaintenanceWorkOrderItem
-from django.db import transaction
-from django.utils import timezone
+from datetime import datetime
 
 from django.core.exceptions import ValidationError as DjangoValidationError
-from datetime import datetime
+from django.db import transaction
+from django.utils import timezone
+from rest_framework.exceptions import ValidationError
+
+from apps.fleet.constants import (
+    MaintenanceScheduleStatus,
+    MaintenanceWorkOrderKind,
+    MaintenanceWorkOrderStatus,
+)
+from apps.fleet.models import (
+    Defect,
+    MaintenanceComponent,
+    MaintenanceSchedule,
+    MaintenanceWorkOrder,
+    MaintenanceWorkOrderItem,
+    Vehicle,
+)
 from apps.fleet.services.defects import ensure_defect_is_open
 from apps.fleet.services.maintenance_schedules import fulfill_maintenance_schedule
 from apps.fleet.services.membership import ensure_vehicle_has_active_membership
-from rest_framework.exceptions import ValidationError
 
 # =======================================
 # CRÉER UN COMPOSANT DE MAINTENANCE

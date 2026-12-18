@@ -1,10 +1,23 @@
 
-from apps.fleet.constants import InspectionContext, InspectionCriterionResultValue, InspectionLocationType
 from rest_framework import serializers
-from apps.fleet.models import InspectionSection,InspectionCriterion,InspectionCriterionResult,InspectionScoringPolicyConfiguration,InspectionVersion,Inspection,Vehicle,InspectionChapter
+
+from apps.fleet.constants import (
+    InspectionContext,
+    InspectionCriterionResultValue,
+    InspectionLocationType,
+)
+from apps.fleet.models import (
+    Inspection,
+    InspectionChapter,
+    InspectionCriterion,
+    InspectionCriterionResult,
+    InspectionScoringPolicyConfiguration,
+    InspectionSection,
+    InspectionVersion,
+    Vehicle,
+)
+
 from .defects import DefectSummarySerializer
-
-
 
 
 # =============================================================================

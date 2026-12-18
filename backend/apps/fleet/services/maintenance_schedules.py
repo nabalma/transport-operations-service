@@ -1,17 +1,15 @@
 
-from apps.fleet.constants import MaintenanceScheduleStatus
-
-
-from apps.fleet.services.membership import ensure_vehicle_has_active_membership
-from apps.fleet.services.vehicles import ensure_vehicle_is_active
-from rest_framework.exceptions import ValidationError
-
-from apps.fleet.models import MaintenanceSchedule, Vehicle,MaintenancePolicy
 from datetime import datetime
 
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
 from django.utils import timezone
+from rest_framework.exceptions import ValidationError
+
+from apps.fleet.constants import MaintenanceScheduleStatus
+from apps.fleet.models import MaintenancePolicy, MaintenanceSchedule, Vehicle
+from apps.fleet.services.membership import ensure_vehicle_has_active_membership
+from apps.fleet.services.vehicles import ensure_vehicle_is_active
 
 
 # _ensure_maintenance_policy_can_be_scheduled

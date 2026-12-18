@@ -3,7 +3,6 @@ from rest_framework import serializers
 
 from .services import get_accessible_modules
 
-
 User = get_user_model()
 
 # Informations de l'utilisateur actuellement connecté.

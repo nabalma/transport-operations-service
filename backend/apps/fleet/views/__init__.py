@@ -7,13 +7,6 @@ from .defects import (
     DefectReleaseRequestViewSet,
     DefectViewSet,
 )
-from .maintenances import (
-    MaintenancePolicyViewSet,
-    MaintenanceComponentViewSet,
-    MaintenanceWorkOrderItemViewSet,
-    MaintenanceWorkOrderViewSet,
-    MaintenanceScheduleViewSet,
-)
 from .inspections import (
     InspectionChapterViewSet,
     InspectionCriterionResultViewSet,
@@ -23,10 +16,17 @@ from .inspections import (
     InspectionVersionViewSet,
     InspectionViewSet,
 )
+from .maintenances import (
+    MaintenanceComponentViewSet,
+    MaintenancePolicyViewSet,
+    MaintenanceScheduleViewSet,
+    MaintenanceWorkOrderItemViewSet,
+    MaintenanceWorkOrderViewSet,
+)
 from .operations import (
+    DowntimeCauseViewSet,
     DowntimeViewSet,
     ReturnToServiceViewSet,
-    DowntimeCauseViewSet,
 )
 from .vehicles import (
     TankerCompartmentViewSet,

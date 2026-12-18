@@ -1,30 +1,48 @@
 
 
-from apps.fleet.permissions import DefectPermission, DefectReleaseRequestPermission, ValidateDefectReleaseRequestPermission, SubmitDefectReleaseRequestPermission,GenerateWorkOrderPermission
-from apps.fleet.serializers.maintenances import DefectGenerateWorkOrderInputSerializer, MaintenanceWorkOrderSerializer
-from apps.fleet.services.maintenance_work_orders import generate_corrective_work_order
-from rest_framework import status
-from rest_framework.response import Response
-from apps.fleet.services import submit_defect_release_request, validate_defect_release_request
-
-from .mixins import AuditUserMixin, SoftDeleteMixin,EvidenceMixin
-from apps.fleet.selectors import list_defects_with_source_and_resolution, list_active_evidences
-from rest_framework.viewsets import ModelViewSet,ReadOnlyModelViewSet
-from apps.fleet.models import DefectReleaseRequest
-from apps.fleet.serializers import DefectReleaseValidationSerializer, DefectSerializer,DefectReleaseRequestSubmitSerializer,DefectReleaseRequestSerializer,DefectReleaseValidationInputSerializer
-from rest_framework.decorators import action
-
-from apps.fleet.services.evidences import create_evidences
 from django.core.exceptions import ValidationError as DjangoValidationError
-from apps.fleet.serializers.evidences import EvidenceUploadSerializer
-from apps.fleet.serializers.defects import DefectCreateSerializer
-
-
-from shared.downloads import download_file
-from apps.fleet.constants import EvidenceOwnerType
-from rest_framework.generics import get_object_or_404
-
 from django.urls.converters import UUIDConverter
+from rest_framework import status
+from rest_framework.decorators import action
+from rest_framework.generics import get_object_or_404
+from rest_framework.response import Response
+from rest_framework.viewsets import ModelViewSet, ReadOnlyModelViewSet
+
+from apps.fleet.constants import EvidenceOwnerType
+from apps.fleet.models import DefectReleaseRequest
+from apps.fleet.permissions import (
+    DefectPermission,
+    DefectReleaseRequestPermission,
+    GenerateWorkOrderPermission,
+    SubmitDefectReleaseRequestPermission,
+    ValidateDefectReleaseRequestPermission,
+)
+from apps.fleet.selectors import (
+    list_active_evidences,
+    list_defects_with_source_and_resolution,
+)
+from apps.fleet.serializers import (
+    DefectReleaseRequestSerializer,
+    DefectReleaseRequestSubmitSerializer,
+    DefectReleaseValidationInputSerializer,
+    DefectReleaseValidationSerializer,
+    DefectSerializer,
+)
+from apps.fleet.serializers.defects import DefectCreateSerializer
+from apps.fleet.serializers.evidences import EvidenceUploadSerializer
+from apps.fleet.serializers.maintenances import (
+    DefectGenerateWorkOrderInputSerializer,
+    MaintenanceWorkOrderSerializer,
+)
+from apps.fleet.services import (
+    submit_defect_release_request,
+    validate_defect_release_request,
+)
+from apps.fleet.services.evidences import create_evidences
+from apps.fleet.services.maintenance_work_orders import generate_corrective_work_order
+from shared.downloads import download_file
+
+from .mixins import AuditUserMixin, EvidenceMixin, SoftDeleteMixin
 
 
 class DefectViewSet(AuditUserMixin,SoftDeleteMixin,EvidenceMixin,ModelViewSet,):

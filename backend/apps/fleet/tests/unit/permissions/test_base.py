@@ -1,10 +1,9 @@
 from types import SimpleNamespace
 
-from django.contrib.auth.models import AnonymousUser, User, Group
+import pytest
+from django.contrib.auth.models import AnonymousUser, Group, User
 
 from apps.fleet.permissions import BaseGroupPermission
-
-import pytest
 
 
 def test_anonymous_user_is_denied():

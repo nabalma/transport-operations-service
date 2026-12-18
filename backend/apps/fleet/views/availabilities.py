@@ -1,18 +1,24 @@
 
-from apps.fleet.permissions import VehicleAvailabilityEvaluationReasonPermission, VehicleAvailabilityEvaluationPermission 
-from apps.fleet.serializers.availabilities import VehicleAvailabilityValidationInputSerializer
-from apps.fleet.services.availabilities import validate_vehicle_availability_evaluation
-
-
-from apps.fleet.selectors import list_vehicle_availability_evaluations
+from rest_framework import status
+from rest_framework.decorators import action
+from rest_framework.response import Response
 from rest_framework.viewsets import ReadOnlyModelViewSet
 
 from apps.fleet.models import VehicleAvailabilityEvaluationReason
-from apps.fleet.serializers import VehicleAvailabilityEvaluationReasonSerializer, VehicleAvailabilityEvaluationSerializer 
+from apps.fleet.permissions import (
+    VehicleAvailabilityEvaluationPermission,
+    VehicleAvailabilityEvaluationReasonPermission,
+)
+from apps.fleet.selectors import list_vehicle_availability_evaluations
+from apps.fleet.serializers import (
+    VehicleAvailabilityEvaluationReasonSerializer,
+    VehicleAvailabilityEvaluationSerializer,
+)
+from apps.fleet.serializers.availabilities import (
+    VehicleAvailabilityValidationInputSerializer,
+)
+from apps.fleet.services.availabilities import validate_vehicle_availability_evaluation
 
-from rest_framework.decorators import action
-from rest_framework import status
-from rest_framework.response import Response
 
 class VehicleAvailabilityEvaluationViewSet(ReadOnlyModelViewSet):
     queryset = list_vehicle_availability_evaluations()

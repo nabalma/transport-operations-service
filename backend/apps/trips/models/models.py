@@ -1,6 +1,6 @@
 import uuid
-from django.db import models
 
+from django.db import models
 
 # -------------------------------------------------------------------
 # 21-NextTripEligibilityEvaluation
@@ -8,7 +8,10 @@ from django.db import models
 # Toutes les évaluations sont conservées pour audit.
 # -------------------------------------------------------------------
 from apps.fleet.models.vehicles import Vehicle
-from apps.trips.constants import NextTripEligibilityReasonType, NextTripEligibilityResult
+from apps.trips.constants import (
+    NextTripEligibilityReasonType,
+    NextTripEligibilityResult,
+)
 from apps.trips.models.base import TimeStampedSoftDeletableModel
 
 

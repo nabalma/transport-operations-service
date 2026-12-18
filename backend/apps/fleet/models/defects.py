@@ -1,14 +1,22 @@
-from django.utils import timezone
 import uuid
+
 from django.conf import settings
-from django.db import models
-from apps.fleet.constants import DefectCreationSource, DefectReleaseRequestStatus, DefectStatus, ValidationDecision 
 from django.core.exceptions import ValidationError
+from django.db import models
+from django.utils import timezone
 
-from .base import (TimeStampedSoftDeletableModel,)
-from .vehicles import Vehicle
+from apps.fleet.constants import (
+    DefectCreationSource,
+    DefectReleaseRequestStatus,
+    DefectStatus,
+    ValidationDecision,
+)
+
+from .base import (
+    TimeStampedSoftDeletableModel,
+)
 from .inspections import Inspection, InspectionCriterionResult
-
+from .vehicles import Vehicle
 
 # OPEN
 #   ↓
@@ -92,8 +100,8 @@ class Defect(TimeStampedSoftDeletableModel):
     # Récupérer les preuves actives associées au défaut.
     @property
     def evidences(self):
-        from apps.fleet.selectors import list_active_evidences
         from apps.fleet.constants import EvidenceOwnerType
+        from apps.fleet.selectors import list_active_evidences
 
         return list_active_evidences(
             owner_type=EvidenceOwnerType.DEFECT,

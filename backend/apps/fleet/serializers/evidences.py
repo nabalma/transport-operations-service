@@ -1,7 +1,7 @@
 from rest_framework import serializers
-from apps.fleet.models import Evidence
 from rest_framework.reverse import reverse
 
+from apps.fleet.models import Evidence
 
 
 # -- EvidenceSummary

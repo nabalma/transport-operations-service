@@ -1,7 +1,6 @@
-from apps.fleet.permissions import VehiclePermission
-from apps.fleet.permissions import DefectPermission
 from types import SimpleNamespace
 
+from apps.fleet.permissions import DefectPermission, VehiclePermission
 
 # Associer chaque sous-menu à sa classe de permission.
 FLEET_PERMISSIONS = {

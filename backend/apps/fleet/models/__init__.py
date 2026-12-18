@@ -1,15 +1,15 @@
-from .base import TimeStampedModel,TimeStampedSoftDeletableModel
-from .carriers import Carrier
-
-from .vehicles import (
-    TankerCompartment,
-    Vehicle,
-    VehicleAgePolicyConfiguration,
-    VehicleDocument,
-    VehicleMembership,
-    VehicleMembershipRequest,
+from .availabilities import (
+    VehicleAvailabilityEvaluation,
+    VehicleAvailabilityEvaluationReason,
 )
-
+from .base import TimeStampedModel, TimeStampedSoftDeletableModel
+from .carriers import Carrier
+from .defects import (
+    Defect,
+    DefectReleaseRequest,
+    DefectReleaseValidation,
+)
+from .evidences import Evidence
 from .inspections import (
     Inspection,
     InspectionChapter,
@@ -19,35 +19,26 @@ from .inspections import (
     InspectionSection,
     InspectionVersion,
 )
-
-from .defects import (
-    Defect,
-    DefectReleaseRequest,
-    DefectReleaseValidation,
-)
-
 from .maintenances import (
     MaintenanceComponent,
-    MaintenanceWorkOrderItem,
     MaintenancePolicy,
     MaintenanceSchedule,
     MaintenanceWorkOrder,
-    
+    MaintenanceWorkOrderItem,
 )
-
-
 from .operations import (
     Downtime,
-    ReturnToService,
     DowntimeCause,
+    ReturnToService,
 )
-
-from .availabilities import (
-    VehicleAvailabilityEvaluation,
-    VehicleAvailabilityEvaluationReason,
+from .vehicles import (
+    TankerCompartment,
+    Vehicle,
+    VehicleAgePolicyConfiguration,
+    VehicleDocument,
+    VehicleMembership,
+    VehicleMembershipRequest,
 )
-
-from .evidences import Evidence
 
 __all__ = [
     "Carrier",

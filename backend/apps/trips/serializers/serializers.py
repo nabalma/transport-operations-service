@@ -1,8 +1,9 @@
 from rest_framework import serializers
-from apps.trips.models.models import NextTripEligibilityEvaluation, NextTripEligibilityEvaluationReason
 
-
-
+from apps.trips.models.models import (
+    NextTripEligibilityEvaluation,
+    NextTripEligibilityEvaluationReason,
+)
 
 
 class NextTripEligibilityEvaluationReasonSummarySerializer(

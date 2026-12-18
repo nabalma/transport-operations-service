@@ -2,19 +2,24 @@
 import uuid
 
 from django.conf import settings
-from django.db import models
-
-
-from apps.fleet.constants import InspectionContext, InspectionCriterionResultValue, InspectionOverallResult, InspectionScoringPolicyStatus, InspectionStatus, VehicleMembershipType
-
 from django.core.exceptions import ValidationError
-
 from django.core.validators import MaxValueValidator, MinValueValidator
+from django.db import models
 from django.db.models import Q
 
-from .base import (TimeStampedSoftDeletableModel,)
-from .vehicles import Vehicle
+from apps.fleet.constants import (
+    InspectionContext,
+    InspectionCriterionResultValue,
+    InspectionOverallResult,
+    InspectionScoringPolicyStatus,
+    InspectionStatus,
+    VehicleMembershipType,
+)
 
+from .base import (
+    TimeStampedSoftDeletableModel,
+)
+from .vehicles import Vehicle
 
 
 # =============================================================================

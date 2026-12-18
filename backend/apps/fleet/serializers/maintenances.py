@@ -1,6 +1,14 @@
 
-from apps.fleet.models import MaintenanceWorkOrder,MaintenanceSchedule, MaintenanceComponent,MaintenanceWorkOrderItem,MaintenancePolicy
 from rest_framework import serializers
+
+from apps.fleet.models import (
+    MaintenanceComponent,
+    MaintenancePolicy,
+    MaintenanceSchedule,
+    MaintenanceWorkOrder,
+    MaintenanceWorkOrderItem,
+)
+
 
 class MaintenancePolicySerializer(serializers.ModelSerializer):
     """

@@ -1,6 +1,6 @@
-from apps.fleet.constants import VehicleAvailabilityResult
 from rest_framework import serializers
 
+from apps.fleet.constants import VehicleAvailabilityResult
 from apps.fleet.models import (
     VehicleAvailabilityEvaluation,
     VehicleAvailabilityEvaluationReason,
