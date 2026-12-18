@@ -1,1 +1,7 @@
-/* You can add global styles to this file, and also import other style files */
+@use 'styles/variables';
+@use 'styles/themes';
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
