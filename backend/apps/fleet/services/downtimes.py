@@ -6,7 +6,6 @@ from django.utils import timezone
 
 
 
-from apps.fleet.models.operations import ReturnToService
 from apps.fleet.services.membership import ensure_vehicle_has_active_membership
 from apps.fleet.services.vehicles import ensure_vehicle_is_active
 from rest_framework.exceptions import ValidationError

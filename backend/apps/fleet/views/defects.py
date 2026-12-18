@@ -10,7 +10,7 @@ from apps.fleet.services import submit_defect_release_request, validate_defect_r
 from .mixins import AuditUserMixin, SoftDeleteMixin,EvidenceMixin
 from apps.fleet.selectors import list_defects_with_source_and_resolution, list_active_evidences
 from rest_framework.viewsets import ModelViewSet,ReadOnlyModelViewSet
-from apps.fleet.models import DefectReleaseValidation,DefectReleaseRequest
+from apps.fleet.models import DefectReleaseRequest
 from apps.fleet.serializers import DefectReleaseValidationSerializer, DefectSerializer,DefectReleaseRequestSubmitSerializer,DefectReleaseRequestSerializer,DefectReleaseValidationInputSerializer
 from rest_framework.decorators import action
 
