@@ -365,7 +365,7 @@ def create_inspection(*,vehicle : Vehicle, inspection_context: str, inspector,)-
     inspection_version = _get_current_inspection_version(inspection_context=inspection_context,)
     ensure_vehicle_has_active_membership(vehicle=vehicle,)
     _get_valid_carrier_or_error(vehicle=vehicle,)
-    _ensure_vehicle_is_active(vehicle=vehicle,)
+    ensure_vehicle_is_active(vehicle=vehicle,)
     _ensure_vehicle_has_no_in_progress_inspection(vehicle=vehicle,)
 
     inspection = Inspection.objects.create(
