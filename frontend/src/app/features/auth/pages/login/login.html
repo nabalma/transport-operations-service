@@ -1,6 +1,10 @@
 <div class="login-page">
-  <div class="login-brand"></div>
-
+  <div class="login-brand">
+    <app-logo />
+    <p class="login-tagline">
+      {{ 'auth.tagline' | translate }}
+    </p>
+  </div>
   <div class="login-form">
     <div class="login-content">
       <header class="login-header">
@@ -57,6 +61,11 @@
           <svg lucideArrowRight aria-hidden="true"></svg>
         </button>
       </form>
+      <div class="login-help">
+        <svg lucideCircleQuestionMark aria-hidden="true"></svg>
+        <span>{{ 'auth.help' | translate }}</span>
+      </div>
     </div>
+    <footer class="login-footer">© {{ currentYear }} PétroTrans</footer>
   </div>
 </div>

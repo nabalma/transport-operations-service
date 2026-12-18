@@ -1,9 +1,26 @@
 import { Component, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { LucideEye, LucideEyeOff, LucideUser, LucideLock, LucideArrowRight } from '@lucide/angular';
+import {
+  LucideEye,
+  LucideEyeOff,
+  LucideUser,
+  LucideLock,
+  LucideArrowRight,
+  LucideCircleQuestionMark,
+} from '@lucide/angular';
+import { Logo } from '@app/shared/components/logo/logo';
 
 @Component({
-  imports: [TranslatePipe, LucideEye, LucideEyeOff, LucideUser, LucideLock, LucideArrowRight],
+  imports: [
+    TranslatePipe,
+    LucideEye,
+    LucideEyeOff,
+    LucideUser,
+    LucideLock,
+    LucideArrowRight,
+    Logo,
+    LucideCircleQuestionMark,
+  ],
   selector: 'app-login',
   styleUrl: './login.scss',
   templateUrl: './login.html',
@@ -14,4 +31,5 @@ export class Login {
   protected togglePasswordVisibility(): void {
     this.showPassword.update((value) => !value);
   }
+  protected readonly currentYear = new Date().getFullYear();
 }
