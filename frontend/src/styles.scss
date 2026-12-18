@@ -1,7 +1,17 @@
+@use '@fontsource-variable/inter/index.css';
 @use 'styles/variables';
 @use 'styles/themes';
 
 body {
+  margin: 0;
   background-color: var(--bg-primary);
   color: var(--text-primary);
+  font-family: var(--font-primary);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
