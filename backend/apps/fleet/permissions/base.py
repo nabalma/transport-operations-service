@@ -2,7 +2,6 @@
 from rest_framework.permissions import IsAuthenticated
 
 
-
 class BaseGroupPermission(IsAuthenticated):
 
     def _has_any_group(self, request, allowed_groups):
