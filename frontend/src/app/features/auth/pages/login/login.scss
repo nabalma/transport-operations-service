@@ -1,0 +1,136 @@
+.login-page {
+  display: grid;
+  grid-template-columns: 53% 47%;
+  min-height: 100vh;
+}
+
+.login-brand {
+  background-color: var(--bg-sidebar);
+}
+
+.login-form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--bg-surface);
+}
+
+.login-content {
+  width: 100%;
+  max-width: 440px;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 40px;
+
+  h1 {
+    margin: 0;
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  p {
+    margin: 12px 0 0;
+    font-size: 18px;
+    color: var(--text-secondary);
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+
+  label {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  input {
+    height: 52px;
+    padding: 0 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: 16px;
+    box-sizing: border-box;
+
+    &:focus {
+      border-color: var(--color-primary);
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+  }
+}
+.input-field {
+  position: relative;
+
+  input {
+    width: 100%;
+    padding-left: 48px;
+  }
+
+  > svg {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    color: var(--text-secondary);
+    pointer-events: none;
+  }
+}
+
+.password-field {
+  input {
+    padding-right: 48px;
+  }
+
+  button {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+}
+
+.login-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  width: 100%;
+  height: 52px;
+
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+
+  border: none;
+  border-radius: 8px;
+
+  font-family: var(--font-primary);
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: var(--color-primary-hover);
+  }
+}

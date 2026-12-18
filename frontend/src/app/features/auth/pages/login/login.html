@@ -1,1 +1,62 @@
-<button>{{ 'auth.login' | translate }}</button>
+<div class="login-page">
+  <div class="login-brand"></div>
+
+  <div class="login-form">
+    <div class="login-content">
+      <header class="login-header">
+        <h1>{{ 'auth.title' | translate }}</h1>
+        <p>{{ 'auth.subtitle' | translate }}</p>
+      </header>
+      <form>
+        <div class="form-group">
+          <label for="username">
+            {{ 'auth.username' | translate }}
+          </label>
+
+          <div class="input-field">
+            <svg lucideUser aria-hidden="true"></svg>
+
+            <input
+              id="username"
+              type="text"
+              autocomplete="username"
+              [placeholder]="'auth.usernamePlaceholder' | translate"
+            />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="password">
+            {{ 'auth.password' | translate }}
+          </label>
+
+          <div class="input-field password-field">
+            <svg lucideLock aria-hidden="true"></svg>
+            <input
+              id="password"
+              [type]="showPassword() ? 'text' : 'password'"
+              autocomplete="current-password"
+              [placeholder]="'auth.passwordPlaceholder' | translate"
+            />
+            <button
+              type="button"
+              (click)="togglePasswordVisibility()"
+              [attr.aria-label]="
+                (showPassword() ? 'auth.hidePassword' : 'auth.showPassword') | translate
+              "
+            >
+              @if (showPassword()) {
+                <svg lucideEyeOff aria-hidden="true"></svg>
+              } @else {
+                <svg lucideEye aria-hidden="true"></svg>
+              }
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="login-button">
+          {{ 'auth.login' | translate }}
+          <svg lucideArrowRight aria-hidden="true"></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
