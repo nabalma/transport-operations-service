@@ -1,8 +1,8 @@
-from django.contrib.auth.models import AnonymousUser
-from apps.fleet.services.permissions import can_access_fleet, get_accessible_menus
 import pytest
-from django.contrib.auth.models import Group
+from django.contrib.auth.models import AnonymousUser, Group
+
 from apps.fleet.constants import UserGroup
+from apps.fleet.services.permissions import can_access_fleet, get_accessible_menus
 
 
 def test_anonymous_user_cannot_access_fleet():

@@ -5,10 +5,14 @@ import uuid
 from django.db import models
 from django.db.models import Q
 
-from apps.fleet.constants import MaintenanceScheduleStatus, MaintenanceWorkOrderKind, MaintenanceWorkOrderStatus, VehicleScope
+from apps.fleet.constants import (
+    MaintenanceScheduleStatus,
+    MaintenanceWorkOrderKind,
+    MaintenanceWorkOrderStatus,
+    VehicleScope,
+)
 
 from .base import TimeStampedSoftDeletableModel
-
 
 
 # Définit les règles configurables d’un programme de maintenance préventive.

@@ -1,50 +1,38 @@
 
-from .base import (
-BaseGroupPermission,
-)
-
-from .carriers import (
-CarrierPermission,
-)
-
-from .inspections import (
-InspectionPermission,
-InspectionConfigurationPermission
-)
-
-from .maintenances import (
-MaintenancePolicyPermission,
-MaintenanceWorkOrderPermission,
-)
-
-from .memberships import (
-VehicleMembershipPermission,
-VehicleMembershipRequestPermission,
-)
-
-from .vehicles import (
-VehiclePermission,
-VehicleAgePolicyConfigurationPermission,
-)
-
-from .operations import (
-DowntimePermission,
-ReturnToServicePermission,
-)
-
-from .defects import (
-SubmitDefectReleaseRequestPermission,
-GenerateWorkOrderPermission,
-ValidateDefectReleaseRequestPermission,
-DefectReleaseRequestPermission,
-DefectPermission,
-)
-
 from .availabilities import (
-VehicleAvailabilityEvaluationPermission,
-VehicleAvailabilityEvaluationReasonPermission,
+    VehicleAvailabilityEvaluationPermission,
+    VehicleAvailabilityEvaluationReasonPermission,
 )
-
+from .base import (
+    BaseGroupPermission,
+)
+from .carriers import (
+    CarrierPermission,
+)
+from .defects import (
+    DefectPermission,
+    DefectReleaseRequestPermission,
+    GenerateWorkOrderPermission,
+    SubmitDefectReleaseRequestPermission,
+    ValidateDefectReleaseRequestPermission,
+)
+from .inspections import InspectionConfigurationPermission, InspectionPermission
+from .maintenances import (
+    MaintenancePolicyPermission,
+    MaintenanceWorkOrderPermission,
+)
+from .memberships import (
+    VehicleMembershipPermission,
+    VehicleMembershipRequestPermission,
+)
+from .operations import (
+    DowntimePermission,
+    ReturnToServicePermission,
+)
+from .vehicles import (
+    VehicleAgePolicyConfigurationPermission,
+    VehiclePermission,
+)
 
 __all__ = [
     # Base

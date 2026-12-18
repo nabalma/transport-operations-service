@@ -1,7 +1,9 @@
 
-from apps.fleet.permissions import BaseGroupPermission
 from rest_framework.permissions import SAFE_METHODS
+
 from apps.fleet.constants import DefectCreationSource, UserGroup
+
+from .base import BaseGroupPermission
 
 
 # -- SubmitDefectReleaseRequestPermission

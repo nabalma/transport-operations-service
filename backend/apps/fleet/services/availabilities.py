@@ -1,21 +1,24 @@
+from django.core.exceptions import ValidationError as DjangoValidationError
+from django.db import transaction
+from django.utils import timezone
+from rest_framework.exceptions import ValidationError
+
 from apps.fleet.constants import (
     VehicleAvailabilityReasonType,
     VehicleAvailabilityResult,
     VehicleStatus,
 )
 from apps.fleet.models import Vehicle
-from apps.fleet.models.availabilities import VehicleAvailabilityEvaluation, VehicleAvailabilityEvaluationReason
+from apps.fleet.models.availabilities import (
+    VehicleAvailabilityEvaluation,
+    VehicleAvailabilityEvaluationReason,
+)
 from apps.fleet.services.downtimes import (
     get_active_downtime,
-
 )
 from apps.fleet.services.membership import (
     vehicle_has_active_membership,
 )
-from django.core.exceptions import ValidationError as DjangoValidationError
-from django.db import transaction
-from rest_framework.exceptions import ValidationError
-from django.utils import timezone
 
 
 # -------------------------------------------------------------------

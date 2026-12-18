@@ -7,31 +7,14 @@ from .availabilities import (
     VehicleAvailabilityEvaluationSummarySerializer,
 )
 from .carriers import CarrierSerializer
-
 from .defects import (
-    DefectSummarySerializer,
     DefectReleaseRequestSerializer,
-    DefectReleaseValidationInputSerializer,
     DefectReleaseRequestSubmitSerializer,
+    DefectReleaseValidationInputSerializer,
     DefectReleaseValidationSerializer,
     DefectSerializer,
+    DefectSummarySerializer,
 )
-
-from .maintenances import (
-    MaintenancePolicySerializer,
-    MaintenanceComponentSerializer,
-    MaintenanceWorkOrderItemSerializer,
-    MaintenanceWorkOrderSerializer,
-    MaintenanceWorkOrderCompleteInputSerializer,
-    MaintenanceWorkOrderCancelInputSerializer,
-    MaintenanceScheduleSerializer,
-    MaintenanceScheduleCancelInputSerializer,
-    MaintenanceScheduleGenerateWorkOrderInputSerializer,
-    DefectGenerateWorkOrderInputSerializer,
-    MaintenanceWorkOrderItemCreateInputSerializer,
-)
-
-
 from .evidences import (
     EvidenceSummarySerializer,
 )
@@ -51,26 +34,38 @@ from .inspections import (
     InspectionVersionSerializer,
     RecordCriterionResultInputSerializer,
 )
+from .maintenances import (
+    DefectGenerateWorkOrderInputSerializer,
+    MaintenanceComponentSerializer,
+    MaintenancePolicySerializer,
+    MaintenanceScheduleCancelInputSerializer,
+    MaintenanceScheduleGenerateWorkOrderInputSerializer,
+    MaintenanceScheduleSerializer,
+    MaintenanceWorkOrderCancelInputSerializer,
+    MaintenanceWorkOrderCompleteInputSerializer,
+    MaintenanceWorkOrderItemCreateInputSerializer,
+    MaintenanceWorkOrderItemSerializer,
+    MaintenanceWorkOrderSerializer,
+)
 from .operations import (
     DowntimeCauseSerializer,
-    DowntimeSerializer,
-    ReturnToServiceSerializer,
     DowntimeCreateInputSerializer,
-    ReturnToServiceSummarySerializer,
-    ReturnToServiceCreateInputSerializer,
+    DowntimeSerializer,
     ReturnToServiceApproveInputSerializer,
+    ReturnToServiceCreateInputSerializer,
     ReturnToServiceRejectInputSerializer,
+    ReturnToServiceSerializer,
+    ReturnToServiceSummarySerializer,
 )
 from .vehicles import (
     TankerCompartmentSerializer,
     VehicleAgePolicyConfigurationSerializer,
     VehicleDocumentSerializer,
+    VehicleManualDowntimeInputSerializer,
     VehicleMembershipRequestSerializer,
     VehicleMembershipSerializer,
     VehicleSerializer,
-    VehicleManualDowntimeInputSerializer,
 )
-
 
 __all__ = [
     "CarrierSerializer",

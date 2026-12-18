@@ -1,11 +1,14 @@
 
 import uuid
 
-from django.db import models
 from django.conf import settings
+from django.db import models
 
-from apps.fleet.constants import DowntimeStatus,ReturnToServiceDecision, ReturnToServiceSourceType
-
+from apps.fleet.constants import (
+    DowntimeStatus,
+    ReturnToServiceDecision,
+    ReturnToServiceSourceType,
+)
 
 from .base import TimeStampedSoftDeletableModel
 from .vehicles import Vehicle

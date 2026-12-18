@@ -1,26 +1,54 @@
+from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework import mixins, status
+from rest_framework.decorators import action
+from rest_framework.response import Response
+from rest_framework.viewsets import GenericViewSet, ModelViewSet
+
 from apps.fleet.filters import VehicleFilter
-from apps.fleet.serializers.availabilities import VehicleAvailabilityEvaluationInputSerializer, VehicleAvailabilityEvaluationSerializer
+from apps.fleet.models import (
+    TankerCompartment,
+    VehicleAgePolicyConfiguration,
+    VehicleDocument,
+    VehicleMembership,
+)
+from apps.fleet.permissions import (
+    VehicleAgePolicyConfigurationPermission,
+    VehicleMembershipPermission,
+    VehicleMembershipRequestPermission,
+    VehiclePermission,
+)
+from apps.fleet.selectors import (
+    list_active_fleet_vehicles,
+    list_vehicle_membership_requests,
+    list_vehicles,
+)
+from apps.fleet.serializers import (
+    TankerCompartmentSerializer,
+    VehicleAgePolicyConfigurationSerializer,
+    VehicleDocumentSerializer,
+    VehicleMembershipRequestSerializer,
+    VehicleMembershipSerializer,
+    VehicleSerializer,
+)
+from apps.fleet.serializers.availabilities import (
+    VehicleAvailabilityEvaluationInputSerializer,
+    VehicleAvailabilityEvaluationSerializer,
+)
 from apps.fleet.serializers.operations import DowntimeSerializer
 from apps.fleet.serializers.vehicles import VehicleManualDowntimeInputSerializer
 from apps.fleet.services.availabilities import evaluate_vehicle_availability
 from apps.fleet.services.downtimes import create_manual_downtime
+from apps.fleet.services.membership import (
+    approve_vehicle_membership_request,
+    cancel_vehicle_membership_request,
+    create_vehicle_membership_request,
+    reject_vehicle_membership_request,
+    submit_vehicle_membership_request,
+)
 from apps.fleet.services.vehicles import create_vehicle
-from .mixins import AuditUserMixin, SoftDeleteMixin
-from apps.fleet.permissions import VehicleAgePolicyConfigurationPermission, VehicleMembershipPermission, VehicleMembershipRequestPermission, VehiclePermission
-from apps.fleet.selectors import list_active_fleet_vehicles, list_vehicle_membership_requests, list_vehicles
-from apps.fleet.services.membership import approve_vehicle_membership_request, cancel_vehicle_membership_request, create_vehicle_membership_request, reject_vehicle_membership_request, submit_vehicle_membership_request
-from rest_framework.viewsets import ModelViewSet,GenericViewSet
-from rest_framework.decorators import action
-from rest_framework import status,mixins
-from rest_framework.response import Response
-from django_filters.rest_framework import DjangoFilterBackend
-
-
-
-from apps.fleet.models import  TankerCompartment, VehicleAgePolicyConfiguration, VehicleDocument, VehicleMembership
-from apps.fleet.serializers import TankerCompartmentSerializer, VehicleAgePolicyConfigurationSerializer,VehicleDocumentSerializer, VehicleMembershipRequestSerializer, VehicleMembershipSerializer, VehicleSerializer
-
 from shared.downloads import download_file
+
+from .mixins import AuditUserMixin, SoftDeleteMixin
 
 
 class VehicleAgePolicyConfigurationViewSet(AuditUserMixin,ModelViewSet,):

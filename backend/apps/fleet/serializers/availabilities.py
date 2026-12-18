@@ -1,6 +1,6 @@
-from apps.fleet.constants import VehicleAvailabilityResult
 from rest_framework import serializers
 
+from apps.fleet.constants import VehicleAvailabilityResult
 from apps.fleet.models import (
     VehicleAvailabilityEvaluation,
     VehicleAvailabilityEvaluationReason,
@@ -79,8 +79,6 @@ class VehicleAvailabilityEvaluationInputSerializer(
     """
     Aucun champ n’est requis pour lancer l’évaluation.
     """
-
-    pass
 
 
 class VehicleAvailabilityValidationInputSerializer(

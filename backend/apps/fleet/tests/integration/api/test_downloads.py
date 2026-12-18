@@ -1,20 +1,17 @@
 import pytest
-
 from django.contrib.auth.models import Group
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.urls import reverse
-
 from rest_framework import status
 from rest_framework.test import APIClient
 
 from apps.fleet import models
 from apps.fleet.constants import (
-    UserGroup,
     EvidenceOwnerType,
+    UserGroup,
     VehicleDocumentType,
     VehicleScope,
 )
-
 
 pytestmark = pytest.mark.django_db
 
@@ -125,7 +122,7 @@ def download_resource(request):
 def test_anonymous_user_cannot_download(
     api_client, download_resource
 ):
-    resource, url = download_resource
+    _, url = download_resource
 
     response = api_client.get(url)
 
@@ -136,7 +133,7 @@ def test_anonymous_user_cannot_download(
 def test_user_without_group_cannot_download(
     api_client, user, download_resource
 ):
-    resource, url = download_resource
+    _, url = download_resource
 
     api_client.force_authenticate(user=user)
 
@@ -158,7 +155,7 @@ def test_user_without_group_cannot_download(
 def test_authorized_groups_can_download(
     api_client, user, download_resource, group_name
 ):
-    resource, url = download_resource
+    _, url = download_resource
 
     group, _ = Group.objects.get_or_create(name=group_name)
     user.groups.add(group)
@@ -221,7 +218,7 @@ def test_download_returns_correct_file_content(
 def test_direct_media_url_is_not_accessible(
     api_client, download_resource
 ):
-    resource, url = download_resource
+    resource, _ = download_resource
 
     # Vérifier que le fichier existe réellement.
     assert resource.file.storage.exists(resource.file.name)
@@ -237,7 +234,7 @@ def test_direct_media_url_is_not_accessible(
 def test_authorized_user_cannot_access_direct_media_url(
     authorized_client, download_resource
 ):
-    resource, url = download_resource
+    resource, _ = download_resource
 
     direct_url = resource.file.url
 

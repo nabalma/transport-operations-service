@@ -1,6 +1,33 @@
-from apps.fleet.views import MaintenanceScheduleViewSet, MaintenanceWorkOrderViewSet, MaintenanceWorkOrderItemViewSet,MaintenanceComponentViewSet,MaintenancePolicyViewSet,CarrierViewSet,DefectViewSet, DowntimeViewSet,InspectionChapterViewSet, InspectionScoringPolicyConfigurationViewSet, InspectionVersionViewSet, InspectionCriterionResultViewSet, InspectionCriterionViewSet, InspectionSectionViewSet, InspectionViewSet,ReturnToServiceViewSet, TankerCompartmentViewSet, VehicleAgePolicyConfigurationViewSet, VehicleAvailabilityEvaluationReasonViewSet, VehicleAvailabilityEvaluationViewSet, VehicleDocumentViewSet, VehicleMembershipRequestViewSet, VehicleMembershipViewSet, VehicleViewSet,DefectReleaseRequestViewSet
-from apps.fleet.views.operations import DowntimeCauseViewSet
 from rest_framework.routers import DefaultRouter
+
+from apps.fleet.views import (
+    CarrierViewSet,
+    DefectReleaseRequestViewSet,
+    DefectViewSet,
+    DowntimeViewSet,
+    InspectionChapterViewSet,
+    InspectionCriterionResultViewSet,
+    InspectionCriterionViewSet,
+    InspectionScoringPolicyConfigurationViewSet,
+    InspectionSectionViewSet,
+    InspectionVersionViewSet,
+    InspectionViewSet,
+    MaintenanceComponentViewSet,
+    MaintenancePolicyViewSet,
+    MaintenanceScheduleViewSet,
+    MaintenanceWorkOrderItemViewSet,
+    MaintenanceWorkOrderViewSet,
+    ReturnToServiceViewSet,
+    TankerCompartmentViewSet,
+    VehicleAgePolicyConfigurationViewSet,
+    VehicleAvailabilityEvaluationReasonViewSet,
+    VehicleAvailabilityEvaluationViewSet,
+    VehicleDocumentViewSet,
+    VehicleMembershipRequestViewSet,
+    VehicleMembershipViewSet,
+    VehicleViewSet,
+)
+from apps.fleet.views.operations import DowntimeCauseViewSet
 
 router = DefaultRouter()
 router.register("carriers", CarrierViewSet, basename="carrier")

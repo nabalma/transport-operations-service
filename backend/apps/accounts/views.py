@@ -1,6 +1,6 @@
 from rest_framework.generics import RetrieveAPIView
-from .serializers import CurrentUserSerializer
 
+from .serializers import CurrentUserSerializer
 
 
 # Retourner les informations de l'utilisateur connecté.

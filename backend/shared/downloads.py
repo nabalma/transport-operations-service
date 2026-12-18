@@ -1,8 +1,6 @@
 from django.http import FileResponse, Http404
 
 
-
-
 # Prépare le téléchargement d'un fichier préalablement autorisé.
 def download_file(*, file, original_filename=None):
 

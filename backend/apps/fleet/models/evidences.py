@@ -1,12 +1,13 @@
 
 import uuid
+
 from django.db import models
 
+from apps.fleet.constants import EvidenceOwnerType
 from apps.fleet.upload_paths import evidence_upload_path
 
-
 from .base import TimeStampedSoftDeletableModel
-from apps.fleet.constants import EvidenceOwnerType
+
 
 # -------------------------------------------------------------------
 # 23-Evidence

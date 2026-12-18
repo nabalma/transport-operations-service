@@ -1,10 +1,9 @@
+import pytest
+from django.contrib.auth.models import Group
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APIClient
 
-import pytest
-
-from django.contrib.auth.models import Group
 from apps.fleet.constants import UserGroup
 
 

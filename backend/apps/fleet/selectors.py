@@ -1,7 +1,16 @@
-from apps.fleet.constants import VehicleMembershipStatus
-from apps.fleet.models import Defect, Inspection, InspectionCriterion,Vehicle, VehicleAvailabilityEvaluation, VehicleMembershipRequest,Evidence
-from rest_framework.exceptions import ValidationError
 from django.db.models import QuerySet
+from rest_framework.exceptions import ValidationError
+
+from apps.fleet.constants import VehicleMembershipStatus
+from apps.fleet.models import (
+    Defect,
+    Evidence,
+    Inspection,
+    InspectionCriterion,
+    Vehicle,
+    VehicleAvailabilityEvaluation,
+    VehicleMembershipRequest,
+)
 
 #====================
 #     VEHICULES

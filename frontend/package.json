@@ -7,7 +7,9 @@
     "generate-api": "..\\backend\\.venv\\Scripts\\python.exe ../backend/manage.py spectacular --file ../backend/schema.yaml --validate --fail-on-warn && orval",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "format:check": "prettier --check .",
+    "lint": "ng lint"
   },
   "private": true,
   "packageManager": "npm@11.20.0",
@@ -25,10 +27,14 @@
     "@angular/build": "^22.3.1",
     "@angular/cli": "^22.3.1",
     "@angular/compiler-cli": "^22.3.0",
+    "@eslint/js": "^10.0.1",
+    "angular-eslint": "22.8.0",
+    "eslint": "^10.14.0",
     "jsdom": "^31.0.0",
     "orval": "^8.53.0",
     "prettier": "^3.8.1",
     "typescript": "~6.0.2",
+    "typescript-eslint": "8.76.0",
     "vitest": "^5.0.0"
   }
 }

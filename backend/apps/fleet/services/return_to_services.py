@@ -1,7 +1,8 @@
 from uuid import UUID
-from django.utils import timezone
+
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
+from django.utils import timezone
 from rest_framework.exceptions import ValidationError
 
 from apps.fleet.constants import DowntimeStatus, ReturnToServiceDecision

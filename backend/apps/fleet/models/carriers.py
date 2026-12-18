@@ -1,8 +1,13 @@
 
 import uuid
+
 from django.db import models
+
 from apps.fleet.constants import CarrierStatus
-from .base import (TimeStampedSoftDeletableModel,)
+
+from .base import (
+    TimeStampedSoftDeletableModel,
+)
 
 
 # -------------------------------------------------------------------

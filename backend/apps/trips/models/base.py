@@ -2,6 +2,7 @@
 from django.conf import settings
 from django.db import models
 
+
 # -------------------------------------------------------------------
 # 1-Base model
 # Modèle abstrait commun pour created_at et updated_at.

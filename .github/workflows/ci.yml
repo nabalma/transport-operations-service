@@ -1,0 +1,252 @@
+# ====================================
+# CONFIGURATION DE LA CI
+# ====================================
+# Nom affiché dans l’onglet Actions de GitHub.
+name: Continuous Integration
+
+# Lancer les contrôles à l’ouverture ou à la réouverture d’une demande de fusion
+# vers main, ainsi qu’à chaque nouvel envoi de commits sur cette demande.
+on:
+  pull_request:
+    branches:
+      - main
+
+# Chaque job utilise sa propre machine Ubuntu. Les trois premiers peuvent démarrer en parallèle.
+jobs:
+  # ====================================
+  # BACKEND DJANGO
+  # ====================================
+  # Vérifier Django et tester le code Python.
+  backend:
+    runs-on: ubuntu-latest
+
+    # Django utilise ces valeurs uniquement pour les tests.
+    # Le symbole & donne un nom à une valeur. Le symbole * permet de la réutiliser.
+    env:
+      DB_HOST: localhost
+      DB_PORT: "5432"
+      DB_NAME: &db_name transport_ci
+      DB_USER: &db_user postgres
+      DB_PASSWORD: &db_password postgres
+      SECRET_KEY: &ci_secret_key django-insecure-ci-tests-only
+
+    # Démarrer une base PostgreSQL temporaire pour ce job.
+    services:
+
+      postgres:
+        image: postgres:16
+        # Configurer PostgreSQL avec les mêmes identifiants que Django.
+        env:
+          POSTGRES_DB: *db_name
+          POSTGRES_USER: *db_user
+          POSTGRES_PASSWORD: *db_password
+        # Relier le port de la machine Ubuntu (à gauche) à celui du conteneur (à droite).
+        ports:
+          - 5432:5432
+        # Attendre que PostgreSQL accepte les connexions. Vérifier toutes les 10 secondes.
+        # Chaque essai dure au maximum 5 secondes. Après 5 échecs de suite, le service est en échec.
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    # Exécuter les commandes run de ce job depuis le dossier backend.
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      # Récupérer le code à tester sur cette machine.
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      # Choisir la version de Python et la nommer pour le job de sécurité.
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: &python_version '3.13'
+
+      # Installer les bibliothèques de Django et les outils de développement.
+      - name: Install dependencies
+        run: python -m pip install -r requirements-dev.txt
+
+      # Signaler les problèmes de code sans modifier les fichiers.
+      - name: Run Ruff lint
+        run: python -m ruff check .
+
+      # Demander à Django de vérifier sa configuration.
+      - name: Check Django configuration
+        run: python manage.py check
+
+      # Échouer si un changement de modèle nécessite une migration oubliée, sans créer de fichier.
+      - name: Check missing migrations
+        run: python manage.py makemigrations --check --dry-run
+
+      # Lancer les tests Python et afficher le résultat de chaque test.
+      - name: Run Django tests
+        run: python -m pytest -v
+
+  # ====================================
+  # FRONTEND ANGULAR
+  # ====================================
+  # Vérifier le code Angular. Le job Docker compilera l’application.
+  frontend:
+    runs-on: ubuntu-latest
+
+    # Exécuter les commandes run de ce job depuis le dossier frontend.
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      # Récupérer une copie du projet sur la machine du frontend.
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      # Choisir la version de Node.js aussi utilisée par les jobs de sécurité et Docker.
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: &node_version '26'
+
+      # Installer les versions enregistrées dans package-lock.json.
+      - name: Install dependencies
+        run: npm ci
+
+      # Vérifier le code TypeScript et les modèles HTML avec ESLint.
+      - name: Run ESLint
+        run: npm run lint
+
+      # Vérifier la mise en forme sans réécrire les fichiers.
+      - name: Check formatting with Prettier
+        run: npm run format:check
+
+      # Exécuter les tests une seule fois, sans attendre de modifications du code.
+      - name: Run Angular tests
+        run: npm test -- --watch=false
+
+  # ====================================
+  # SÉCURITÉ
+  # ====================================
+  # Rechercher les secrets et les vulnérabilités connues.
+  security:
+    runs-on: ubuntu-latest
+
+    # Limiter les droits du jeton GitHub à la lecture du code et des demandes de fusion.
+    permissions:
+      contents: read
+      pull-requests: read
+
+    steps:
+      # Récupérer tout l’historique pour que Gitleaks puisse comparer les commits.
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      # Rechercher les secrets dans les changements proposés, sans publier de commentaire.
+      - name: Scan for secrets
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: "false"
+
+      # Reprendre la version de Python choisie dans le job backend.
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: *python_version
+
+      # Installer l’outil qui vérifie les dépendances Python.
+      - name: Install pip-audit
+        run: python -m pip install pip-audit
+
+      # Analyser les dépendances de développement et celles incluses via requirements.txt.
+      - name: Audit Python dependencies
+        run: python -m pip_audit -r backend/requirements-dev.txt
+
+      # Reprendre la version de Node.js choisie dans le job frontend.
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: *node_version
+
+      # Signaler les failles connues. Les niveaux élevé et critique font échouer cet audit.
+      - name: Audit frontend dependencies
+        working-directory: frontend
+        run: npm audit --audit-level=high
+
+  # ====================================
+  # IMAGES DOCKER
+  # ====================================
+  # Construire les deux images et les conserver dans GitHub Actions.
+  docker:
+    runs-on: ubuntu-latest
+    # Attendre que les trois autres jobs aient réussi.
+    needs: [backend, frontend, security]
+
+    # Réutiliser la clé de test de Django et la version de Node.js du frontend.
+    env:
+     SECRET_KEY: *ci_secret_key
+     NODE_VERSION: *node_version
+
+    steps:
+      # Récupérer les sources et les deux Dockerfiles sur la machine Docker.
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      # Construire l’image Django à partir du dossier backend.
+      - name: Build backend Docker image
+        run: docker build -t transport-backend:ci ./backend
+
+      # Vérifier Django dans un conteneur temporaire. Ce contrôle ne teste pas PostgreSQL.
+      - name: Check Django inside Docker container
+        run: docker run --rm -e SECRET_KEY transport-backend:ci python manage.py check
+
+      # Exporter l’image backend dans un fichier .tar pour pouvoir la recharger avec docker load.
+      - name: Save backend Docker image
+        run: docker save -o transport-backend.tar transport-backend:ci
+
+      # Garder l’archive backend 7 jours dans GitHub Actions. Échouer si elle manque.
+      - name: Upload backend Docker image
+        uses: actions/upload-artifact@v7
+        with:
+          name: transport-backend
+          path: transport-backend.tar
+          retention-days: 7
+          if-no-files-found: error
+
+      # Transmettre la version de Node.js au Dockerfile qui compile Angular puis installe le résultat dans Nginx.
+      - name: Build frontend Docker image
+        run: docker build --build-arg NODE_VERSION -t transport-frontend:ci ./frontend
+
+      # Vérifier la configuration de Nginx. La connexion à Django reste à tester séparément.
+      - name: Check Nginx configuration
+        run: docker run --rm transport-frontend:ci nginx -t
+
+      # Exporter l’image frontend dans sa propre archive .tar.
+      - name: Save frontend Docker image
+        run: docker save -o transport-frontend.tar transport-frontend:ci
+
+      # Garder l’archive frontend 7 jours dans GitHub Actions. Échouer si elle manque.
+      - name: Upload frontend Docker image
+        uses: actions/upload-artifact@v7
+        with:
+          name: transport-frontend
+          path: transport-frontend.tar
+          retention-days: 7
+          if-no-files-found: error
+
+# ====================================
+# PUBLICATION SUR GHCR (À FAIRE)
+# ====================================
+# À faire après la fusion dans main — Publication sur GitHub Container Registry (GHCR).
+# Ce workflow conserve uniquement les artefacts de la demande de fusion.
+# Prévoir un workflow publish.yml séparé, déclenché sur main après la fusion.
+# 1. Construire les deux images à partir du commit présent sur main.
+# 2. Autoriser uniquement le job de publication à écrire dans le registre (packages: write).
+# 3. Se connecter à ghcr.io avec le jeton temporaire fourni par GitHub.
+# 4. Identifier chaque image avec le numéro du commit (SHA), puis publier les deux images.
+#    ghcr.io/<propriétaire>/transport-backend:<sha>
+#    ghcr.io/<propriétaire>/transport-frontend:<sha>

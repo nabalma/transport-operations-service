@@ -1,19 +1,41 @@
 from datetime import date
 from decimal import Decimal
 
-from apps.fleet.constants import InspectionContext, InspectionCriterionResultValue, InspectionOverallResult, InspectionScoringPolicyStatus, InspectionStatus
-from apps.fleet.services.defects import create_system_defect
-from apps.fleet.services.downtimes import create_or_update_downtime_from_blocking_criterion_result
-from apps.fleet.services.membership import ensure_vehicle_has_active_membership, get_active_vehicle_membership
-from apps.fleet.services.vehicles import ensure_vehicle_is_active, _get_valid_carrier_or_error
-from rest_framework.exceptions import ValidationError
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
 from django.db.models import Prefetch, QuerySet
 from django.utils import timezone
+from rest_framework.exceptions import ValidationError
 
-from apps.fleet.models import Inspection, InspectionChapter, InspectionCriterionResult, InspectionScoringPolicyConfiguration, InspectionVersion, InspectionCriterion, InspectionSection, Vehicle
-
+from apps.fleet.constants import (
+    InspectionContext,
+    InspectionCriterionResultValue,
+    InspectionOverallResult,
+    InspectionScoringPolicyStatus,
+    InspectionStatus,
+)
+from apps.fleet.models import (
+    Inspection,
+    InspectionChapter,
+    InspectionCriterion,
+    InspectionCriterionResult,
+    InspectionScoringPolicyConfiguration,
+    InspectionSection,
+    InspectionVersion,
+    Vehicle,
+)
+from apps.fleet.services.defects import create_system_defect
+from apps.fleet.services.downtimes import (
+    create_or_update_downtime_from_blocking_criterion_result,
+)
+from apps.fleet.services.membership import (
+    ensure_vehicle_has_active_membership,
+    get_active_vehicle_membership,
+)
+from apps.fleet.services.vehicles import (
+    _get_valid_carrier_or_error,
+    ensure_vehicle_is_active,
+)
 
 # =======================================
 # ENREGISTRER UNE VERSION
@@ -365,7 +387,7 @@ def create_inspection(*,vehicle : Vehicle, inspection_context: str, inspector,)-
     inspection_version = _get_current_inspection_version(inspection_context=inspection_context,)
     ensure_vehicle_has_active_membership(vehicle=vehicle,)
     _get_valid_carrier_or_error(vehicle=vehicle,)
-    _ensure_vehicle_is_active(vehicle=vehicle,)
+    ensure_vehicle_is_active(vehicle=vehicle,)
     _ensure_vehicle_has_no_in_progress_inspection(vehicle=vehicle,)
 
     inspection = Inspection.objects.create(
@@ -704,7 +726,7 @@ def calculate_inspection_overall_result(*,inspection: Inspection,) -> str:
             },
     )
 
-    score_percentage = (Decimal(earned_points)/ Decimal(possible_points)* Decimal("100"))
+    score_percentage = (Decimal(earned_points)/ Decimal(possible_points)* Decimal(100))
 
     if score_percentage >= scoring_policy.pass_threshold:
         return InspectionOverallResult.PASS

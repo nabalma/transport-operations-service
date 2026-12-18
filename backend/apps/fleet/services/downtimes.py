@@ -1,15 +1,23 @@
-from apps.fleet.constants import DowntimeStatus, InspectionCriterionResultValue, ReturnToServiceDecision
-from apps.fleet.models import Downtime, Vehicle,Defect,DowntimeCause,InspectionCriterionResult
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
 from django.utils import timezone
+from rest_framework.exceptions import ValidationError
 
-
-
-from apps.fleet.models.operations import ReturnToService
+from apps.fleet.constants import (
+    DowntimeStatus,
+    InspectionCriterionResultValue,
+    ReturnToServiceDecision,
+)
+from apps.fleet.models import (
+    Defect,
+    Downtime,
+    DowntimeCause,
+    InspectionCriterionResult,
+    Vehicle,
+)
 from apps.fleet.services.membership import ensure_vehicle_has_active_membership
 from apps.fleet.services.vehicles import ensure_vehicle_is_active
-from rest_framework.exceptions import ValidationError
+
 
 # -------------------------------------------------------------------
 # _downtime_has_defect
