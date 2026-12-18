@@ -308,16 +308,15 @@ def _ensure_work_order_origin_matches_kind(
                 }
             )
 
-    elif kind == MaintenanceWorkOrderKind.CORRECTIVE:
-        if schedule is not None:
-            raise ValidationError(
-                {
-                    "schedule": (
-                        "Une maintenance corrective ne peut pas être "
-                        "associée à une planification."
-                    )
-                }
-            )
+    elif kind == MaintenanceWorkOrderKind.CORRECTIVE and schedule is not None:
+        raise ValidationError(
+            {
+                "schedule": (
+                    "Une maintenance corrective ne peut pas être "
+                    "associée à une planification."
+                )
+            }
+        )
 
 # _ensure_work_order_sources_match_vehicle
 # Vérifie que la planification et le défaut concernent le même véhicule.

@@ -726,7 +726,7 @@ def calculate_inspection_overall_result(*,inspection: Inspection,) -> str:
             },
     )
 
-    score_percentage = (Decimal(earned_points)/ Decimal(possible_points)* Decimal("100"))
+    score_percentage = (Decimal(earned_points)/ Decimal(possible_points)* Decimal(100))
 
     if score_percentage >= scoring_policy.pass_threshold:
         return InspectionOverallResult.PASS

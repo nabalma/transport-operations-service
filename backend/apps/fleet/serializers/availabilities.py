@@ -80,8 +80,6 @@ class VehicleAvailabilityEvaluationInputSerializer(
     Aucun champ n’est requis pour lancer l’évaluation.
     """
 
-    pass
-
 
 class VehicleAvailabilityValidationInputSerializer(
     serializers.Serializer,
