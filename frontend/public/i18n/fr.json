@@ -10,7 +10,12 @@
     "showPassword": "Afficher le mot de passe",
     "hidePassword": "Masquer le mot de passe",
     "tagline": "Gestion du transport des hydrocarbures",
-    "help": "Besoin d’aide ? Contactez votre administrateur."
+    "help": "Besoin d’aide ? Contactez votre administrateur.",
+
+    "errors": {
+      "usernameRequired": "Le nom d'utilisateur est obligatoire.",
+      "passwordRequired": "Le mot de passe est obligatoire."
+    }
   },
 
   "theme": {

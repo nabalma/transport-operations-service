@@ -10,7 +10,12 @@
     "showPassword": "Show password",
     "hidePassword": "Hide password",
     "tagline": "Petroleum transport management",
-    "help": "Need help? Contact your administrator."
+    "help": "Need help? Contact your administrator.",
+
+    "errors": {
+      "usernameRequired": "Username is required.",
+      "passwordRequired": "Password is required."
+    }
   },
 
   "theme": {
