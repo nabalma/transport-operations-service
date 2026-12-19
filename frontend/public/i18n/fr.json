@@ -1,0 +1,25 @@
+{
+  "auth": {
+    "title": "Connexion",
+    "subtitle": "Accédez à votre espace de travail.",
+    "login": "Se connecter",
+    "username": "Nom d'utilisateur",
+    "usernamePlaceholder": "Votre identifiant",
+    "password": "Mot de passe",
+    "passwordPlaceholder": "Votre mot de passe",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
+    "tagline": "Gestion du transport des hydrocarbures",
+    "help": "Besoin d’aide ? Contactez votre administrateur.",
+
+    "errors": {
+      "usernameRequired": "Le nom d'utilisateur est obligatoire.",
+      "passwordRequired": "Le mot de passe est obligatoire."
+    }
+  },
+
+  "theme": {
+    "switchToLight": "Passer au mode jour",
+    "switchToDark": "Passer au mode nuit"
+  }
+}

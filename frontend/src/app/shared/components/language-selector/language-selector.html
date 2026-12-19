@@ -1,0 +1,11 @@
+<div class="language-selector">
+  @for (language of languages; track language) {
+    <button
+      type="button"
+      [class.active]="currentLanguage() === language"
+      (click)="changeLanguage(language)"
+    >
+      {{ language.toUpperCase() }}
+    </button>
+  }
+</div>

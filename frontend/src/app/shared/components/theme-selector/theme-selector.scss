@@ -1,0 +1,32 @@
+.theme-toggle {
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: var(--bg-surface);
+  }
+
+  svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+
+    &[lucideSun] {
+      color: var(--color-sun);
+    }
+
+    &[lucideMoon] {
+      color: var(--color-moon);
+    }
+  }
+}

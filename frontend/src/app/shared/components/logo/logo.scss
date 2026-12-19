@@ -1,0 +1,20 @@
+.logo {
+  display: flex;
+  align-items: center;
+  font-size: 32px;
+  font-weight: 800;
+
+  img {
+    width: 42px;
+    height: 42px;
+    margin-right: 12px;
+  }
+}
+
+.logo-name {
+  color: var(--color-on-primary);
+}
+
+.logo-accent {
+  color: var(--color-accent);
+}
