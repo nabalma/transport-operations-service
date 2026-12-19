@@ -1,5 +1,10 @@
 import { Component, inject } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
+import {
+  LANGUAGE_STORAGE_KEY,
+  SUPPORTED_LANGUAGES,
+  type Language,
+} from '@app/core/constants/languages';
 
 @Component({
   imports: [],
@@ -10,8 +15,10 @@ import { TranslateService } from '@ngx-translate/core';
 export class LanguageSelector {
   private readonly translate = inject(TranslateService);
   protected readonly currentLanguage = this.translate.currentLang;
+  protected readonly languages = SUPPORTED_LANGUAGES;
 
-  protected changeLanguage(language: 'fr' | 'en'): void {
+  protected changeLanguage(language: Language): void {
     this.translate.use(language);
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
   }
 }
