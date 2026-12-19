@@ -9,6 +9,7 @@ import {
   LucideCircleQuestionMark,
 } from '@lucide/angular';
 import { Logo } from '@app/shared/components/logo/logo';
+import { LanguageSelector } from '@app/shared/components/language-selector/language-selector';
 
 @Component({
   imports: [
@@ -20,6 +21,7 @@ import { Logo } from '@app/shared/components/logo/logo';
     LucideArrowRight,
     Logo,
     LucideCircleQuestionMark,
+    LanguageSelector,
   ],
   selector: 'app-login',
   styleUrl: './login.scss',
