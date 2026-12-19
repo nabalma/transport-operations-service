@@ -1,3 +1,6 @@
+from django.contrib.auth import authenticate, login
+from rest_framework.exceptions import ValidationError
+
 from apps.fleet.services.permissions import can_access_fleet
 
 # Associer chaque module à sa fonction de vérification d'accès.
@@ -15,3 +18,19 @@ def get_accessible_modules(user):
             modules.append(name)
 
     return modules
+
+
+# Vérifier les identifiants et ouvrir la session de l'utilisateur.
+def login_user(request, username, password):
+    user = authenticate(
+        request=request,
+        username=username,
+        password=password,
+    )
+    if user is None:
+        raise ValidationError(
+            {"detail": "Identifiant ou mot de passe incorrect."}
+        )
+
+    login(request, user)
+    return user
