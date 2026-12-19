@@ -1,4 +1,10 @@
+from django.utils.decorators import method_decorator
+from django.views.decorators.csrf import ensure_csrf_cookie
+from drf_spectacular.utils import extend_schema
 from rest_framework.generics import RetrieveAPIView
+from rest_framework.permissions import AllowAny
+from rest_framework.response import Response
+from rest_framework.views import APIView
 
 from .serializers import CurrentUserSerializer
 
@@ -8,3 +14,12 @@ class CurrentUserView(RetrieveAPIView):
     serializer_class = CurrentUserSerializer
     def get_object(self):
         return self.request.user
+
+# Fournir le cookie CSRF au navigateur avant la connexion.
+class CsrfCookieView(APIView):
+    permission_classes = [AllowAny]
+
+    @extend_schema(responses={204: None})
+    @method_decorator(ensure_csrf_cookie)
+    def get(self, request):
+        return Response(status=204)
