@@ -1,3 +1,4 @@
+from django.contrib.auth import logout
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_protect, ensure_csrf_cookie
 from drf_spectacular.utils import extend_schema
@@ -39,3 +40,11 @@ class LoginView(APIView):
         user = login_user(request=request, **serializer.validated_data)
 
         return Response(CurrentUserSerializer(user).data)
+
+
+# Fermer la session de l'utilisateur connecté.
+class LogoutView(APIView):
+    @extend_schema(request=None, responses={204: None})
+    def post(self, request):
+        logout(request)
+        return Response(status=204)
