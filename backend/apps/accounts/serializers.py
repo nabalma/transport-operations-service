@@ -28,3 +28,9 @@ class CurrentUserSerializer(serializers.ModelSerializer):
             "modules",
         ]
         read_only_fields = fields
+
+
+# Vérifier les données envoyées lors de la connexion.
+class LoginSerializer(serializers.Serializer):
+    username = serializers.CharField()
+    password = serializers.CharField(write_only=True, trim_whitespace=False)
