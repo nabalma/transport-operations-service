@@ -7,18 +7,8 @@ import { provideHttpClient } from '@angular/common/http';
 import { provideTranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 
-import {
-  LANGUAGE_STORAGE_KEY,
-  DEFAULT_LANGUAGE,
-  SUPPORTED_LANGUAGES,
-  type Language,
-} from '@app/core/constants/languages';
-
-function getInitialLanguage(): Language {
-  const savedLanguage = localStorage.getItem(LANGUAGE_STORAGE_KEY);
-
-  return SUPPORTED_LANGUAGES.find((language) => language === savedLanguage) ?? DEFAULT_LANGUAGE;
-}
+import { DEFAULT_LANGUAGE } from '@app/core/constants/languages';
+import { LanguageService } from '@app/core/language/language.service';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -26,7 +16,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideHttpClient(),
     provideTranslateService({
-      lang: getInitialLanguage(),
+      lang: LanguageService.getInitialLanguage(),
       fallbackLang: DEFAULT_LANGUAGE,
       loader: provideTranslateHttpLoader({
         prefix: '/i18n/',
