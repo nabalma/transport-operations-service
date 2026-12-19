@@ -95,6 +95,14 @@
       outline: 2px solid var(--color-primary);
       outline-offset: 2px;
     }
+
+    &.ng-invalid.ng-touched {
+      border-color: var(--text-error);
+
+      &:focus {
+        outline-color: var(--text-error);
+      }
+    }
   }
 }
 .input-field {
@@ -197,4 +205,10 @@
   align-items: center;
   align-self: flex-end;
   gap: 12px;
+}
+
+.form-error {
+  color: var(--text-error);
+  font-size: 14px;
+  font-weight: 500;
 }

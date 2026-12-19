@@ -15,7 +15,7 @@
         <h1>{{ 'auth.title' | translate }}</h1>
         <p>{{ 'auth.subtitle' | translate }}</p>
       </header>
-      <form>
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
         <div class="form-group">
           <label for="username">
             {{ 'auth.username' | translate }}
@@ -26,11 +26,19 @@
 
             <input
               id="username"
+              formControlName="username"
               type="text"
               autocomplete="username"
               [placeholder]="'auth.usernamePlaceholder' | translate"
             />
           </div>
+          @if (
+            loginForm.controls.username.hasError('required') && loginForm.controls.username.touched
+          ) {
+            <small class="form-error">
+              {{ 'auth.errors.usernameRequired' | translate }}
+            </small>
+          }
         </div>
         <div class="form-group">
           <label for="password">
@@ -41,6 +49,7 @@
             <svg lucideLock aria-hidden="true"></svg>
             <input
               id="password"
+              formControlName="password"
               [type]="showPassword() ? 'text' : 'password'"
               autocomplete="current-password"
               [placeholder]="'auth.passwordPlaceholder' | translate"
@@ -59,6 +68,13 @@
               }
             </button>
           </div>
+          @if (
+            loginForm.controls.password.hasError('required') && loginForm.controls.password.touched
+          ) {
+            <small class="form-error">
+              {{ 'auth.errors.passwordRequired' | translate }}
+            </small>
+          }
         </div>
         <button type="submit" class="login-button">
           {{ 'auth.login' | translate }}
