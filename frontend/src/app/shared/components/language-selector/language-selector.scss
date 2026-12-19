@@ -1,0 +1,28 @@
+.language-selector {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+
+  button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      background-color: var(--bg-surface);
+    }
+
+    &.active {
+      background-color: var(--color-primary);
+      color: var(--color-on-primary);
+    }
+  }
+}

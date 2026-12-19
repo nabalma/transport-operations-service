@@ -1,0 +1,9 @@
+<div class="language-selector">
+  <button type="button" [class.active]="currentLanguage() === 'fr'" (click)="changeLanguage('fr')">
+    FR
+  </button>
+
+  <button type="button" [class.active]="currentLanguage() === 'en'" (click)="changeLanguage('en')">
+    EN
+  </button>
+</div>
