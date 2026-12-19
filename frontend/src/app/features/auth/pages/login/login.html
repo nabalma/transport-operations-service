@@ -6,7 +6,10 @@
     </p>
   </div>
   <div class="login-form">
-    <app-language-selector />
+    <div class="login-preferences">
+      <app-theme-selector />
+      <app-language-selector />
+    </div>
     <div class="login-content">
       <header class="login-header">
         <h1>{{ 'auth.title' | translate }}</h1>

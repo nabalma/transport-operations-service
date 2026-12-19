@@ -192,6 +192,9 @@
   }
 }
 
-app-language-selector {
+.login-preferences {
+  display: flex;
+  align-items: center;
   align-self: flex-end;
+  gap: 12px;
 }
