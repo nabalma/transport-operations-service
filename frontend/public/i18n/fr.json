@@ -11,5 +11,10 @@
     "hidePassword": "Masquer le mot de passe",
     "tagline": "Gestion du transport des hydrocarbures",
     "help": "Besoin d’aide ? Contactez votre administrateur."
+  },
+
+  "theme": {
+    "switchToLight": "Passer au mode jour",
+    "switchToDark": "Passer au mode nuit"
   }
 }

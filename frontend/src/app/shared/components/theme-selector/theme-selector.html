@@ -1,0 +1,14 @@
+<button
+  type="button"
+  class="theme-toggle"
+  (click)="toggleTheme()"
+  [attr.aria-label]="
+    (currentTheme() === 'light' ? 'theme.switchToDark' : 'theme.switchToLight') | translate
+  "
+>
+  @if (currentTheme() === 'light') {
+    <svg lucideMoon aria-hidden="true"></svg>
+  } @else {
+    <svg lucideSun aria-hidden="true"></svg>
+  }
+</button>

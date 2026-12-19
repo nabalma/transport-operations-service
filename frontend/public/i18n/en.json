@@ -11,5 +11,10 @@
     "hidePassword": "Hide password",
     "tagline": "Petroleum transport management",
     "help": "Need help? Contact your administrator."
+  },
+
+  "theme": {
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode"
   }
 }
