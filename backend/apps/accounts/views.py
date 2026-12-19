@@ -1,7 +1,6 @@
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_protect, ensure_csrf_cookie
 from drf_spectacular.utils import extend_schema
-from rest_framework import status
 from rest_framework.generics import RetrieveAPIView
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
@@ -37,19 +36,6 @@ class LoginView(APIView):
         serializer = LoginSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
 
-        user = login_user(
-            request=request,
-            username=serializer.validated_data["username"],
-            password=serializer.validated_data["password"],
-        )
+        user = login_user(request=request, **serializer.validated_data)
 
-        if user is None:
-            return Response(
-                {"detail": "Identifiant ou mot de passe incorrect."},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
-        user_serializer = CurrentUserSerializer(user)
-        return Response(
-            user_serializer.data,
-            status=status.HTTP_200_OK,
-        )
+        return Response(CurrentUserSerializer(user).data)

@@ -1,4 +1,5 @@
 from django.contrib.auth import authenticate, login
+from rest_framework.exceptions import ValidationError
 
 from apps.fleet.services.permissions import can_access_fleet
 
@@ -26,7 +27,10 @@ def login_user(request, username, password):
         username=username,
         password=password,
     )
-    if user is not None:
-        login(request, user)
+    if user is None:
+        raise ValidationError(
+            {"detail": "Identifiant ou mot de passe incorrect."}
+        )
 
+    login(request, user)
     return user
