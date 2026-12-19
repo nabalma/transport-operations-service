@@ -1,4 +1,12 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import {
+  ApplicationConfig,
+  provideBrowserGlobalErrorListeners,
+  provideAppInitializer,
+  inject,
+} from '@angular/core';
+
+import { ThemeService } from '@app/core/theme/theme.service';
+
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 
@@ -15,6 +23,10 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     provideHttpClient(),
+    provideAppInitializer(() => {
+      const themeService = inject(ThemeService);
+      themeService.applyTheme();
+    }),
     provideTranslateService({
       lang: LanguageService.getInitialLanguage(),
       fallbackLang: DEFAULT_LANGUAGE,
