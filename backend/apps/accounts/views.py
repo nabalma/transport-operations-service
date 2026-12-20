@@ -1,4 +1,5 @@
 from django.contrib.auth import logout
+from django.http import JsonResponse
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_protect, ensure_csrf_cookie
 from drf_spectacular.utils import extend_schema
@@ -13,9 +14,29 @@ from .services import login_user
 
 # Retourner les informations de l'utilisateur connecté.
 class CurrentUserView(RetrieveAPIView):
+    permission_classes = [AllowAny]
     serializer_class = CurrentUserSerializer
+
     def get_object(self):
         return self.request.user
+
+    @extend_schema(
+        responses={
+            200: {
+                "oneOf": [
+                    {"$ref": "#/components/schemas/CurrentUser"},
+                    {"type": "string", "nullable": True, "enum": [None]},
+                ]
+            }
+        }
+    )
+    def get(self, request, *args, **kwargs):
+        if not request.user.is_authenticated:
+            return JsonResponse(None, safe=False)
+
+        return super().get(request, *args, **kwargs)
+
+
 
 # Fournir le cookie CSRF au navigateur avant la connexion.
 class CsrfCookieView(APIView):

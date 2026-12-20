@@ -7,7 +7,8 @@ from rest_framework.test import APIClient
 from apps.fleet.constants import UserGroup
 
 
-def test_anonymous_user_cannot_access_current_user():
+# Retourner null lorsqu'aucun utilisateur n'est connecté.
+def test_anonymous_user_receives_null():
     # Arrange
     client = APIClient()
     url = reverse("current-user")
@@ -16,8 +17,8 @@ def test_anonymous_user_cannot_access_current_user():
     response = client.get(url)
 
     # Assert
-    assert response.status_code == status.HTTP_403_FORBIDDEN
-
+    assert response.status_code == status.HTTP_200_OK
+    assert response.json() is None
 
 
 @pytest.mark.django_db

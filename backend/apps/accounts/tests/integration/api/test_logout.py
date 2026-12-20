@@ -19,7 +19,8 @@ def test_logout_authenticated_user(api_client, csrf_token, user):
 
     # Vérifier que la session est fermée.
     me_response = api_client.get(reverse("current-user"))
-    assert me_response.status_code == status.HTTP_403_FORBIDDEN
+    assert me_response.status_code == status.HTTP_200_OK
+    assert me_response.json() is None
 
 
 # Refuser la déconnexion d'un utilisateur non connecté.
