@@ -10,7 +10,7 @@ import { ThemeService } from '@app/core/theme/theme.service';
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXsrfConfiguration } from '@angular/common/http';
 
 import { provideTranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
@@ -22,11 +22,19 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-    provideHttpClient(),
+
+    provideHttpClient(
+      withXsrfConfiguration({
+        cookieName: 'csrftoken',
+        headerName: 'X-CSRFToken',
+      }),
+    ),
+
     provideAppInitializer(() => {
       const themeService = inject(ThemeService);
       themeService.applyTheme();
     }),
+
     provideTranslateService({
       lang: LanguageService.getInitialLanguage(),
       fallbackLang: DEFAULT_LANGUAGE,
