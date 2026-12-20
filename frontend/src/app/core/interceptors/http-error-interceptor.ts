@@ -1,9 +1,9 @@
 import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { catchError, throwError } from 'rxjs';
-import { HTTP_ERRORS } from '@app/core/constants/http-errors';
+import { HTTP_ERRORS, type HttpErrorCode } from '@app/core/constants/http-errors';
 
 // Déterminer le code correspondant aux erreurs HTTP communes.
-function getHttpErrorCode(status: number) {
+function getHttpErrorCode(status: number): HttpErrorCode | null {
   if (status === 0) {
     return HTTP_ERRORS.NETWORK_ERROR;
   }
