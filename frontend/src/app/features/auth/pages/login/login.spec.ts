@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Login } from './login';
 import { provideTranslateService } from '@ngx-translate/core';
+import { of } from 'rxjs';
+import { AuthService } from '@app/core/auth/auth.service';
 
 describe('Login', () => {
   let component: Login;
@@ -10,10 +12,15 @@ describe('Login', () => {
   let usernameInput: HTMLInputElement;
   let submitButton: HTMLButtonElement;
 
+  // Simuler le service d'authentification pendant les tests.
+  const fakeAuthService = {
+    login: () => of(null),
+  };
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Login],
-      providers: [provideTranslateService()],
+      providers: [provideTranslateService(), { provide: AuthService, useValue: fakeAuthService }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Login);
