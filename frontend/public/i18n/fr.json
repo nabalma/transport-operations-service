@@ -3,6 +3,7 @@
     "title": "Connexion",
     "subtitle": "Accédez à votre espace de travail.",
     "login": "Se connecter",
+    "loggingIn": "Connexion en cours…",
     "username": "Nom d'utilisateur",
     "usernamePlaceholder": "Votre identifiant",
     "password": "Mot de passe",

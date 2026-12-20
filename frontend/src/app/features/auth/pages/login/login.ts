@@ -15,6 +15,10 @@ import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angula
 
 import { AuthService } from '@app/core/auth/auth.service';
 
+import { finalize } from 'rxjs';
+
+import { Spinner } from '@app/shared/components/spinner/spinner';
+
 @Component({
   imports: [
     TranslatePipe,
@@ -28,6 +32,7 @@ import { AuthService } from '@app/core/auth/auth.service';
     LanguageSelector,
     ThemeSelector,
     ReactiveFormsModule,
+    Spinner,
   ],
   selector: 'app-login',
   styleUrl: './login.scss',
@@ -37,6 +42,9 @@ export class Login {
   private readonly authService = inject(AuthService);
   protected readonly showPassword = signal(false);
   protected readonly currentYear = new Date().getFullYear();
+
+  // Indiquer qu'une tentative de connexion est en cours.
+  protected readonly isLoading = signal(false);
 
   protected togglePasswordVisibility(): void {
     this.showPassword.update((value) => !value);
@@ -58,7 +66,11 @@ export class Login {
       this.loginForm.markAllAsTouched();
       return;
     }
+    this.isLoading.set(true);
     const credentials = this.loginForm.getRawValue();
-    this.authService.login(credentials).subscribe();
+    this.authService
+      .login(credentials)
+      .pipe(finalize(() => this.isLoading.set(false)))
+      .subscribe();
   }
 }

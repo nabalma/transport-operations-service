@@ -3,6 +3,7 @@
     "title": "Sign in",
     "subtitle": "Access your workspace.",
     "login": "Sign in",
+    "loggingIn": "Signing in…",
     "username": "Username",
     "usernamePlaceholder": "Your username",
     "password": "Password",
