@@ -2,7 +2,9 @@ import { Service, inject, signal } from '@angular/core';
 import { AuthService as AuthApiService } from '@app/api/orval/auth';
 
 import type { CurrentUser, Login } from '@app/api/orval/models';
-import { switchMap, tap } from 'rxjs';
+import { catchError, switchMap, tap, throwError } from 'rxjs';
+import { HttpErrorResponse } from '@angular/common/http';
+import { HTTP_ERRORS } from '@app/core/constants/http-errors';
 
 @Service()
 export class AuthService {
@@ -23,6 +25,19 @@ export class AuthService {
     return this.authApi.authCsrfRetrieve().pipe(
       switchMap(() => this.authApi.authLoginCreate(credentials)),
       tap((user) => this.currentUser.set(user)),
+      catchError((error: unknown) => {
+        if (
+          error instanceof HttpErrorResponse &&
+          error.status === 400 &&
+          error.error?.code === HTTP_ERRORS.INVALID_CREDENTIALS
+        ) {
+          return throwError(() => ({
+            code: HTTP_ERRORS.INVALID_CREDENTIALS,
+            originalError: error,
+          }));
+        }
+        return throwError(() => error);
+      }),
     );
   }
 }

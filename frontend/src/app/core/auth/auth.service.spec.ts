@@ -6,6 +6,8 @@ import { firstValueFrom } from 'rxjs';
 import type { CurrentUser, Login } from '@app/api/orval/models';
 import { AuthService } from './auth.service';
 
+import { HTTP_ERRORS } from '@app/core/constants/http-errors';
+
 describe('AuthService', () => {
   let service: AuthService;
   let httpTesting: HttpTestingController;
@@ -103,15 +105,49 @@ describe('AuthService', () => {
       statusText: 'No Content',
     });
 
-    httpTesting
-      .expectOne('/api/auth/login/')
-      .flush(
-        { detail: 'Identifiant ou mot de passe incorrect.' },
-        { status: 400, statusText: 'Bad Request' },
-      );
+    httpTesting.expectOne('/api/auth/login/').flush(
+      {
+        code: 'INVALID_CREDENTIALS',
+        detail: 'Identifiant ou mot de passe incorrect.',
+      },
+      { status: 400, statusText: 'Bad Request' },
+    );
 
     // Assert
-    await expect(result).rejects.toMatchObject({ status: 400 });
+    await expect(result).rejects.toMatchObject({
+      code: HTTP_ERRORS.INVALID_CREDENTIALS,
+      originalError: {
+        status: 400,
+      },
+    });
+    expect(service.user()).toBeNull();
+  });
+
+  // Conserver les autres erreurs de validation retournées par Django.
+  it('should preserve other validation errors', async () => {
+    // Act
+    const result = firstValueFrom(service.login(credentials));
+
+    httpTesting.expectOne('/api/auth/csrf/').flush(null, {
+      status: 204,
+      statusText: 'No Content',
+    });
+
+    httpTesting.expectOne('/api/auth/login/').flush(
+      {
+        username: ['Ce champ est obligatoire.'],
+      },
+      { status: 400, statusText: 'Bad Request' },
+    );
+
+    // Assert
+    await expect(result).rejects.toMatchObject({
+      status: 400,
+      error: {
+        username: ['Ce champ est obligatoire.'],
+      },
+    });
+
     expect(service.user()).toBeNull();
   });
 
