@@ -29,7 +29,10 @@ def login_user(request, username, password):
     )
     if user is None:
         raise ValidationError(
-            {"detail": "Identifiant ou mot de passe incorrect."}
+            {
+                "code": "INVALID_CREDENTIALS",
+                "detail": "Identifiant ou mot de passe incorrect.",
+            }
         )
 
     login(request, user)
