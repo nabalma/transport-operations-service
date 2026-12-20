@@ -51,6 +51,7 @@ def test_login_with_invalid_password(api_client, csrf_token, user):
 
     # Assert
     assert response.status_code == status.HTTP_400_BAD_REQUEST
+    assert response.data["code"] == "INVALID_CREDENTIALS"
 
 # Refuser la connexion d'un utilisateur inexistant.
 @pytest.mark.django_db
@@ -72,6 +73,7 @@ def test_login_with_unknown_username(api_client, csrf_token):
 
     # Assert
     assert response.status_code == status.HTTP_400_BAD_REQUEST
+    assert response.data["code"] == "INVALID_CREDENTIALS"
 
 
 # Refuser la connexion sans nom d'utilisateur.
