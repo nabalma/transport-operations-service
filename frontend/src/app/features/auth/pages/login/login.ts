@@ -7,6 +7,7 @@ import {
   LucideLock,
   LucideArrowRight,
   LucideCircleQuestionMark,
+  LucideCircleAlert,
 } from '@lucide/angular';
 import { Logo } from '@app/shared/components/logo/logo';
 import { LanguageSelector } from '@app/shared/components/language-selector/language-selector';
@@ -14,10 +15,12 @@ import { ThemeSelector } from '@app/shared/components/theme-selector/theme-selec
 import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
 
 import { AuthService } from '@app/core/auth/auth.service';
+import { getHttpErrorMessage } from '@app/core/utils/http-error';
 
 import { finalize } from 'rxjs';
 
 import { Spinner } from '@app/shared/components/spinner/spinner';
+import { Footer } from '@app/shared/components/footer/footer';
 
 @Component({
   imports: [
@@ -33,6 +36,8 @@ import { Spinner } from '@app/shared/components/spinner/spinner';
     ThemeSelector,
     ReactiveFormsModule,
     Spinner,
+    Footer,
+    LucideCircleAlert,
   ],
   selector: 'app-login',
   styleUrl: './login.scss',
@@ -41,10 +46,12 @@ import { Spinner } from '@app/shared/components/spinner/spinner';
 export class Login {
   private readonly authService = inject(AuthService);
   protected readonly showPassword = signal(false);
-  protected readonly currentYear = new Date().getFullYear();
 
   // Indiquer qu'une tentative de connexion est en cours.
   protected readonly isLoading = signal(false);
+
+  // Mémoriser la clé du message d'erreur à afficher.
+  protected readonly loginError = signal<string | null>(null);
 
   protected togglePasswordVisibility(): void {
     this.showPassword.update((value) => !value);
@@ -66,11 +73,16 @@ export class Login {
       this.loginForm.markAllAsTouched();
       return;
     }
+    this.loginError.set(null);
     this.isLoading.set(true);
     const credentials = this.loginForm.getRawValue();
     this.authService
       .login(credentials)
       .pipe(finalize(() => this.isLoading.set(false)))
-      .subscribe();
+      .subscribe({
+        error: (error: unknown) => {
+          this.loginError.set(getHttpErrorMessage(error));
+        },
+      });
   }
 }

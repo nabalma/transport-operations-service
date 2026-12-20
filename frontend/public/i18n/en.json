@@ -15,7 +15,16 @@
 
     "errors": {
       "usernameRequired": "Username is required.",
-      "passwordRequired": "Password is required."
+      "passwordRequired": "Password is required.",
+      "invalidCredentials": "Invalid username or password."
+    }
+  },
+
+  "common": {
+    "errors": {
+      "network": "Unable to reach the server. Please check your internet connection.",
+      "server": "The server is temporarily unavailable. Please try again later.",
+      "unexpected": "An unexpected error occurred. Please try again."
     }
   },
 
