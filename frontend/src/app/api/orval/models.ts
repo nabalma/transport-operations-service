@@ -640,6 +640,11 @@ export const KindEnum = {
   CORRECTIVE: 'CORRECTIVE',
 } as const;
 
+export interface Login {
+  username: string;
+  password: string;
+}
+
 /**
  * * `VEHICLE` - Vehicle
  * * `TRACTOR` - Tractor

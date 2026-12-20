@@ -1,6 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
+import { firstValueFrom, Observable, of, Subject, throwError } from 'rxjs';
+
 import { Login } from './login';
-import { provideTranslateService } from '@ngx-translate/core';
+import { AuthService } from '@app/core/auth/auth.service';
+import { HTTP_ERRORS } from '@app/core/constants/http-errors';
 
 describe('Login', () => {
   let component: Login;
@@ -10,24 +14,75 @@ describe('Login', () => {
   let usernameInput: HTMLInputElement;
   let submitButton: HTMLButtonElement;
 
+  // Définir la réponse simulée du service d'authentification.
+  let loginResponse: Observable<null>;
+
+  // Simuler le service d'authentification pendant les tests.
+  const fakeAuthService = {
+    login: () => loginResponse,
+  };
+
+  // Remplir les champs du formulaire de connexion.
+  function fillLoginForm(): void {
+    usernameInput.value = 'fleet_manager';
+    usernameInput.dispatchEvent(new Event('input'));
+
+    passwordInput.value = 'test-password';
+    passwordInput.dispatchEvent(new Event('input'));
+
+    fixture.detectChanges();
+  }
+
   beforeEach(async () => {
+    // Réinitialiser la réponse du service avant chaque test.
+    loginResponse = of(null);
+
     await TestBed.configureTestingModule({
       imports: [Login],
-      providers: [provideTranslateService()],
+      providers: [provideTranslateService(), { provide: AuthService, useValue: fakeAuthService }],
     }).compileComponents();
+
+    // Fournir les traductions nécessaires aux tests.
+    const translate = TestBed.inject(TranslateService);
+
+    translate.setTranslation('fr', {
+      auth: {
+        errors: {
+          invalidCredentials: 'Identifiant ou mot de passe incorrect.',
+        },
+      },
+      common: {
+        errors: {
+          network: 'Impossible de joindre le serveur. Vérifiez votre connexion Internet.',
+          server: 'Le serveur est temporairement indisponible. Veuillez réessayer plus tard.',
+        },
+      },
+    });
+
+    await firstValueFrom(translate.use('fr'));
 
     fixture = TestBed.createComponent(Login);
     component = fixture.componentInstance;
+
     await fixture.whenStable();
+
     passwordInput = fixture.nativeElement.querySelector('#password');
     toggleButton = fixture.nativeElement.querySelector('.password-field button');
     usernameInput = fixture.nativeElement.querySelector('#username');
     submitButton = fixture.nativeElement.querySelector('button[type="submit"]');
   });
 
+  // ====================
+  // CRÉATION DU COMPOSANT
+  // ====================
+
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  // ====================
+  // VISIBILITÉ DU MOT DE PASSE
+  // ====================
 
   it('should hide the password by default', () => {
     expect(passwordInput.type).toBe('password');
@@ -36,19 +91,27 @@ describe('Login', () => {
   it('should show the password when clicking the eye button', () => {
     toggleButton.click();
     fixture.detectChanges();
+
     expect(passwordInput.type).toBe('text');
   });
 
   it('should hide the password after clicking the eye button twice', () => {
     toggleButton.click();
     fixture.detectChanges();
+
     toggleButton.click();
     fixture.detectChanges();
+
     expect(passwordInput.type).toBe('password');
   });
 
+  // ====================
+  // LOGO ET COPYRIGHT
+  // ====================
+
   it('should display the logo', () => {
     const logo = fixture.nativeElement.querySelector('app-logo');
+
     expect(logo).toBeTruthy();
   });
 
@@ -58,6 +121,10 @@ describe('Login', () => {
 
     expect(footer.textContent).toContain(currentYear.toString());
   });
+
+  // ====================
+  // VALIDATION DU FORMULAIRE
+  // ====================
 
   it('should not display validation errors on initial load', () => {
     const errors = fixture.nativeElement.querySelectorAll('.form-error');
@@ -93,13 +160,7 @@ describe('Login', () => {
   });
 
   it('should not display validation errors when both fields are filled', () => {
-    usernameInput.value = 'fleet_manager';
-    usernameInput.dispatchEvent(new Event('input'));
-
-    passwordInput.value = 'test-password';
-    passwordInput.dispatchEvent(new Event('input'));
-
-    fixture.detectChanges();
+    fillLoginForm();
 
     submitButton.click();
     fixture.detectChanges();
@@ -107,5 +168,101 @@ describe('Login', () => {
     const errors = fixture.nativeElement.querySelectorAll('.form-error');
 
     expect(errors.length).toBe(0);
+  });
+
+  // ====================
+  // ERREURS DE CONNEXION
+  // ====================
+
+  // Afficher un message lorsque les identifiants sont incorrects.
+  it('should display an error for invalid credentials', () => {
+    // Arrange
+    loginResponse = throwError(() => ({
+      code: HTTP_ERRORS.INVALID_CREDENTIALS,
+    }));
+
+    fillLoginForm();
+
+    // Act
+    submitButton.click();
+    fixture.detectChanges();
+
+    // Assert
+    const error = fixture.nativeElement.querySelector('.login-error');
+
+    expect(error).toBeTruthy();
+    expect(error.textContent).toContain('Identifiant ou mot de passe incorrect.');
+  });
+
+  // Afficher un message lorsque la connexion réseau échoue.
+  it('should display a network error message', () => {
+    // Arrange
+    loginResponse = throwError(() => ({
+      code: HTTP_ERRORS.NETWORK_ERROR,
+    }));
+
+    fillLoginForm();
+
+    // Act
+    submitButton.click();
+    fixture.detectChanges();
+
+    // Assert
+    const error = fixture.nativeElement.querySelector('.login-error');
+
+    expect(error).toBeTruthy();
+    expect(error.textContent).toContain(
+      'Impossible de joindre le serveur. Vérifiez votre connexion Internet.',
+    );
+  });
+
+  // Afficher un message lorsque le serveur rencontre une erreur.
+  it('should display a server error message', () => {
+    // Arrange
+    loginResponse = throwError(() => ({
+      code: HTTP_ERRORS.SERVER_ERROR,
+    }));
+
+    fillLoginForm();
+
+    // Act
+    submitButton.click();
+    fixture.detectChanges();
+
+    // Assert
+    const error = fixture.nativeElement.querySelector('.login-error');
+
+    expect(error).toBeTruthy();
+    expect(error.textContent).toContain(
+      'Le serveur est temporairement indisponible. Veuillez réessayer plus tard.',
+    );
+  });
+
+  // Effacer l'ancienne erreur dès le début d'une nouvelle tentative.
+  it('should clear the previous error when submitting again', () => {
+    // Première tentative avec des identifiants incorrects.
+    loginResponse = throwError(() => ({
+      code: HTTP_ERRORS.INVALID_CREDENTIALS,
+    }));
+
+    fillLoginForm();
+
+    submitButton.click();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.login-error')).toBeTruthy();
+
+    // Simuler une nouvelle requête en attente de réponse.
+    const pendingResponse = new Subject<null>();
+    loginResponse = pendingResponse;
+
+    // Deuxième tentative de connexion.
+    submitButton.click();
+    fixture.detectChanges();
+
+    // Vérifier que l'ancienne erreur a disparu pendant l'attente.
+    expect(fixture.nativeElement.querySelector('.login-error')).toBeNull();
+
+    pendingResponse.complete();
   });
 });

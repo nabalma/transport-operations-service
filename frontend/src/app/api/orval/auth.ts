@@ -10,7 +10,7 @@ import { Injectable, inject } from '@angular/core';
 
 import type { Observable } from 'rxjs';
 
-import type { CurrentUser } from './models';
+import type { CurrentUser, Login } from './models';
 
 import type { HttpHeaders, HttpResponse as AngularHttpResponse } from '@angular/common/http';
 
@@ -53,6 +53,95 @@ type HttpClientObserveOptions = HttpClientOptions & {
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly http = inject(HttpClient);
+  authCsrfRetrieve<TData = void>(options?: HttpClientBodyOptions): Observable<TData>;
+  authCsrfRetrieve<TData = void>(options?: HttpClientEventOptions): Observable<HttpEvent<TData>>;
+  authCsrfRetrieve<TData = void>(
+    options?: HttpClientResponseOptions,
+  ): Observable<AngularHttpResponse<TData>>;
+  authCsrfRetrieve<TData = void>(
+    options?: HttpClientObserveOptions,
+  ): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
+    if (options?.observe === 'events') {
+      return this.http.get<TData>(`/api/auth/csrf/`, {
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'events',
+      });
+    }
+
+    if (options?.observe === 'response') {
+      return this.http.get<TData>(`/api/auth/csrf/`, {
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'response',
+      });
+    }
+
+    return this.http.get<TData>(`/api/auth/csrf/`, {
+      ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+      observe: 'body',
+    });
+  }
+  authLoginCreate<TData = CurrentUser>(
+    login: Login,
+    options?: HttpClientBodyOptions,
+  ): Observable<TData>;
+  authLoginCreate<TData = CurrentUser>(
+    login: Login,
+    options?: HttpClientEventOptions,
+  ): Observable<HttpEvent<TData>>;
+  authLoginCreate<TData = CurrentUser>(
+    login: Login,
+    options?: HttpClientResponseOptions,
+  ): Observable<AngularHttpResponse<TData>>;
+  authLoginCreate<TData = CurrentUser>(
+    login: Login,
+    options?: HttpClientObserveOptions,
+  ): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
+    if (options?.observe === 'events') {
+      return this.http.post<TData>(`/api/auth/login/`, login, {
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'events',
+      });
+    }
+
+    if (options?.observe === 'response') {
+      return this.http.post<TData>(`/api/auth/login/`, login, {
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'response',
+      });
+    }
+
+    return this.http.post<TData>(`/api/auth/login/`, login, {
+      ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+      observe: 'body',
+    });
+  }
+  authLogoutCreate<TData = void>(options?: HttpClientBodyOptions): Observable<TData>;
+  authLogoutCreate<TData = void>(options?: HttpClientEventOptions): Observable<HttpEvent<TData>>;
+  authLogoutCreate<TData = void>(
+    options?: HttpClientResponseOptions,
+  ): Observable<AngularHttpResponse<TData>>;
+  authLogoutCreate<TData = void>(
+    options?: HttpClientObserveOptions,
+  ): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
+    if (options?.observe === 'events') {
+      return this.http.post<TData>(`/api/auth/logout/`, undefined, {
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'events',
+      });
+    }
+
+    if (options?.observe === 'response') {
+      return this.http.post<TData>(`/api/auth/logout/`, undefined, {
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'response',
+      });
+    }
+
+    return this.http.post<TData>(`/api/auth/logout/`, undefined, {
+      ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+      observe: 'body',
+    });
+  }
   authMeRetrieve<TData = CurrentUser>(options?: HttpClientBodyOptions): Observable<TData>;
   authMeRetrieve<TData = CurrentUser>(
     options?: HttpClientEventOptions,
@@ -84,4 +173,7 @@ export class AuthService {
   }
 }
 
+export type AuthCsrfRetrieveClientResult = NonNullable<void>;
+export type AuthLoginCreateClientResult = NonNullable<CurrentUser>;
+export type AuthLogoutCreateClientResult = NonNullable<void>;
 export type AuthMeRetrieveClientResult = NonNullable<CurrentUser>;

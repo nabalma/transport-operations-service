@@ -3,6 +3,7 @@
     "title": "Connexion",
     "subtitle": "Accédez à votre espace de travail.",
     "login": "Se connecter",
+    "loggingIn": "Connexion en cours…",
     "username": "Nom d'utilisateur",
     "usernamePlaceholder": "Votre identifiant",
     "password": "Mot de passe",
@@ -14,7 +15,16 @@
 
     "errors": {
       "usernameRequired": "Le nom d'utilisateur est obligatoire.",
-      "passwordRequired": "Le mot de passe est obligatoire."
+      "passwordRequired": "Le mot de passe est obligatoire.",
+      "invalidCredentials": "Identifiant ou mot de passe incorrect."
+    }
+  },
+
+  "common": {
+    "errors": {
+      "network": "Impossible de joindre le serveur. Vérifiez votre connexion Internet.",
+      "server": "Le serveur est temporairement indisponible. Veuillez réessayer plus tard.",
+      "unexpected": "Une erreur inattendue est survenue. Veuillez réessayer."
     }
   },
 

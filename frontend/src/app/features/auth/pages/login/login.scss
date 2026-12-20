@@ -171,6 +171,11 @@
   &:hover {
     background-color: var(--color-primary-hover);
   }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: default;
+  }
 }
 
 .login-footer {
@@ -211,4 +216,22 @@
   color: var(--text-error);
   font-size: 14px;
   font-weight: 500;
+}
+
+.login-error {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 14px 16px;
+  margin-bottom: 24px;
+
+  background-color: var(--bg-error);
+  border: 1px solid var(--border-error);
+  border-radius: 8px;
+
+  color: var(--text-error);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
 }

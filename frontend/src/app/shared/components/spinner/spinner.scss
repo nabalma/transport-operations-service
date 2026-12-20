@@ -1,0 +1,43 @@
+:host {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.spinner {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 8;
+  stroke-linecap: round;
+
+  circle {
+    transform-origin: center;
+  }
+}
+
+// Anneau extérieur.
+.spinner-outer {
+  stroke-dasharray: 184 100;
+  animation: rotate 1.35s linear infinite;
+}
+
+// Anneau intérieur.
+.spinner-inner {
+  stroke-dasharray: 95 90;
+  opacity: 0.64;
+  animation: rotate 1s linear infinite reverse;
+}
+
+// Animation commune aux deux anneaux.
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Respecter les préférences d'accessibilité.
+@media (prefers-reduced-motion: reduce) {
+  .spinner-outer,
+  .spinner-inner {
+    animation: none;
+  }
+}

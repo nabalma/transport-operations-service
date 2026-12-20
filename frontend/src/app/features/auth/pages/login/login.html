@@ -76,9 +76,19 @@
             </small>
           }
         </div>
-        <button type="submit" class="login-button">
-          {{ 'auth.login' | translate }}
-          <svg lucideArrowRight aria-hidden="true"></svg>
+        @if (loginError(); as error) {
+          <div class="login-error" role="alert">
+            <svg lucideCircleAlert aria-hidden="true"></svg>
+            <span>{{ error | translate }}</span>
+          </div>
+        }
+        <button type="submit" class="login-button" [disabled]="isLoading()">
+          {{ (isLoading() ? 'auth.loggingIn' : 'auth.login') | translate }}
+          @if (isLoading()) {
+            <app-spinner />
+          } @else {
+            <svg lucideArrowRight aria-hidden="true"></svg>
+          }
         </button>
       </form>
       <div class="login-help">
@@ -86,6 +96,6 @@
         <span>{{ 'auth.help' | translate }}</span>
       </div>
     </div>
-    <footer class="login-footer">© {{ currentYear }} PétroTrans</footer>
+    <app-footer />
   </div>
 </div>
