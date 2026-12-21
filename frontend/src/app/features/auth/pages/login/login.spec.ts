@@ -194,8 +194,8 @@ describe('Login', () => {
     expect(error.textContent).toContain('Identifiant ou mot de passe incorrect.');
   });
 
-  // Afficher un message lorsque la connexion réseau échoue.
-  it('should display a network error message', () => {
+  // Ne pas afficher localement une erreur réseau.
+  it('should not display network errors in the login form', () => {
     // Arrange
     loginResponse = throwError(() => ({
       code: HTTP_ERRORS.NETWORK_ERROR,
@@ -210,14 +210,11 @@ describe('Login', () => {
     // Assert
     const error = fixture.nativeElement.querySelector('.login-error');
 
-    expect(error).toBeTruthy();
-    expect(error.textContent).toContain(
-      'Impossible de joindre le serveur. Vérifiez votre connexion Internet.',
-    );
+    expect(error).toBeNull();
   });
 
-  // Afficher un message lorsque le serveur rencontre une erreur.
-  it('should display a server error message', () => {
+  // Ne pas afficher localement une erreur serveur.
+  it('should not display server errors in the login form', () => {
     // Arrange
     loginResponse = throwError(() => ({
       code: HTTP_ERRORS.SERVER_ERROR,
@@ -232,10 +229,7 @@ describe('Login', () => {
     // Assert
     const error = fixture.nativeElement.querySelector('.login-error');
 
-    expect(error).toBeTruthy();
-    expect(error.textContent).toContain(
-      'Le serveur est temporairement indisponible. Veuillez réessayer plus tard.',
-    );
+    expect(error).toBeNull();
   });
 
   // Effacer l'ancienne erreur dès le début d'une nouvelle tentative.

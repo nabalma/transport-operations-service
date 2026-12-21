@@ -15,7 +15,7 @@ import { ThemeSelector } from '@app/shared/components/theme-selector/theme-selec
 import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
 
 import { AuthService } from '@app/core/auth/auth.service';
-import { getHttpErrorMessage } from '@app/core/utils/http-error';
+import { getHttpErrorMessage, isGlobalError } from '@app/core/utils/http-error';
 
 import { finalize } from 'rxjs';
 
@@ -81,6 +81,11 @@ export class Login {
       .pipe(finalize(() => this.isLoading.set(false)))
       .subscribe({
         error: (error: unknown) => {
+          // Ignorer les erreurs déjà affichées dans le bandeau global.
+          if (isGlobalError(error)) {
+            return;
+          }
+
           this.loginError.set(getHttpErrorMessage(error));
         },
       });
