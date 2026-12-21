@@ -184,4 +184,81 @@ describe('AuthService', () => {
     // Assert
     expect(await result).toEqual(currentUser);
   });
+
+  // ====================
+  // RESTAURATION DE SESSION
+  // ====================
+
+  // Restaurer les informations d'un utilisateur connecté.
+  it('should restore an authenticated session', async () => {
+    // Act
+    const result = firstValueFrom(service.restoreSession());
+
+    const request = httpTesting.expectOne('/api/auth/me/');
+
+    expect(request.request.method).toBe('GET');
+
+    request.flush(currentUser);
+
+    // Assert
+    expect(await result).toEqual(currentUser);
+    expect(service.user()).toEqual(currentUser);
+  });
+
+  // Accepter une session sans utilisateur connecté.
+  it('should return null for an anonymous session', async () => {
+    // Act
+    const result = firstValueFrom(service.restoreSession());
+
+    httpTesting.expectOne('/api/auth/me/').flush(null, {
+      status: 200,
+      statusText: 'OK',
+    });
+
+    // Assert
+    expect(await result).toBeNull();
+    expect(service.user()).toBeNull();
+  });
+
+  // Effacer un utilisateur précédemment connecté lorsque sa session expire.
+  it('should clear the current user when the session expires', async () => {
+    // Arrange
+    const initialSession = firstValueFrom(service.restoreSession());
+
+    httpTesting.expectOne('/api/auth/me/').flush(currentUser);
+
+    await initialSession;
+
+    expect(service.user()).toEqual(currentUser);
+
+    // Act
+    const expiredSession = firstValueFrom(service.restoreSession());
+
+    httpTesting.expectOne('/api/auth/me/').flush(null, {
+      status: 200,
+      statusText: 'OK',
+    });
+
+    // Assert
+    expect(await expiredSession).toBeNull();
+    expect(service.user()).toBeNull();
+  });
+
+  // Permettre le démarrage d'Angular lorsque Django est indisponible.
+  it('should return null when session restoration fails', async () => {
+    // Act
+    const result = firstValueFrom(service.restoreSession());
+
+    httpTesting.expectOne('/api/auth/me/').flush(
+      {},
+      {
+        status: 502,
+        statusText: 'Bad Gateway',
+      },
+    );
+
+    // Assert
+    expect(await result).toBeNull();
+    expect(service.user()).toBeNull();
+  });
 });

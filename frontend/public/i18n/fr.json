@@ -21,6 +21,7 @@
   },
 
   "common": {
+    "refresh": "Actualiser",
     "errors": {
       "network": "Impossible de joindre le serveur. Vérifiez votre connexion Internet.",
       "server": "Le serveur est temporairement indisponible. Veuillez réessayer plus tard.",

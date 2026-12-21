@@ -21,6 +21,7 @@
   },
 
   "common": {
+    "refresh": "Refresh",
     "errors": {
       "network": "Unable to reach the server. Please check your internet connection.",
       "server": "The server is temporarily unavailable. Please try again later.",
