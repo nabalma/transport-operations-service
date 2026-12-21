@@ -142,14 +142,14 @@ export class AuthService {
       observe: 'body',
     });
   }
-  authMeRetrieve<TData = CurrentUser>(options?: HttpClientBodyOptions): Observable<TData>;
-  authMeRetrieve<TData = CurrentUser>(
+  authMeRetrieve<TData = CurrentUser | null>(options?: HttpClientBodyOptions): Observable<TData>;
+  authMeRetrieve<TData = CurrentUser | null>(
     options?: HttpClientEventOptions,
   ): Observable<HttpEvent<TData>>;
-  authMeRetrieve<TData = CurrentUser>(
+  authMeRetrieve<TData = CurrentUser | null>(
     options?: HttpClientResponseOptions,
   ): Observable<AngularHttpResponse<TData>>;
-  authMeRetrieve<TData = CurrentUser>(
+  authMeRetrieve<TData = CurrentUser | null>(
     options?: HttpClientObserveOptions,
   ): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
     if (options?.observe === 'events') {
@@ -176,4 +176,4 @@ export class AuthService {
 export type AuthCsrfRetrieveClientResult = NonNullable<void>;
 export type AuthLoginCreateClientResult = NonNullable<CurrentUser>;
 export type AuthLogoutCreateClientResult = NonNullable<void>;
-export type AuthMeRetrieveClientResult = NonNullable<CurrentUser>;
+export type AuthMeRetrieveClientResult = NonNullable<CurrentUser | null>;
