@@ -20,6 +20,8 @@ import { LanguageService } from '@app/core/language/language.service';
 
 import { httpErrorInterceptor } from '@app/core/interceptors/http-error-interceptor';
 
+import { AuthService } from '@app/core/auth/auth.service';
+
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
@@ -33,9 +35,16 @@ export const appConfig: ApplicationConfig = {
       }),
     ),
 
+    // Pour le theme
     provideAppInitializer(() => {
       const themeService = inject(ThemeService);
       themeService.applyTheme();
+    }),
+
+    // Restaurer la session utilisateur au démarrage de l'application.
+    provideAppInitializer(() => {
+      const authService = inject(AuthService);
+      return authService.restoreSession();
     }),
 
     provideTranslateService({

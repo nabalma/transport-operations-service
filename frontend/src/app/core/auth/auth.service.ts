@@ -2,7 +2,7 @@ import { Service, inject, signal } from '@angular/core';
 import { AuthService as AuthApiService } from '@app/api/orval/auth';
 
 import type { CurrentUser, Login } from '@app/api/orval/models';
-import { catchError, switchMap, tap, throwError } from 'rxjs';
+import { catchError, switchMap, tap, throwError, of } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 import { HTTP_ERRORS } from '@app/core/constants/http-errors';
 
@@ -20,6 +20,13 @@ export class AuthService {
     return this.authApi.authMeRetrieve();
   }
 
+  // Restaurer les informations de l'utilisateur au démarrage.
+  restoreSession() {
+    return this.getCurrentUser().pipe(
+      tap((user) => this.currentUser.set(user)),
+      catchError(() => of(null)),
+    );
+  }
   // Connecter l'utilisateur avec ses identifiants.
   login(credentials: Login) {
     return this.authApi.authCsrfRetrieve().pipe(
