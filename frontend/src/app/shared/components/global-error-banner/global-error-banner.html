@@ -1,0 +1,13 @@
+@if (error(); as code) {
+  <div class="global-error-banner" role="alert">
+    <svg lucideTriangleAlert aria-hidden="true"></svg>
+
+    <span>{{ errorMessages[code] | translate }}</span>
+
+    <button type="button" class="refresh-button" [disabled]="isRefreshing()" (click)="refresh()">
+      <svg lucideRefreshCw aria-hidden="true" [class.spinning]="isRefreshing()"></svg>
+
+      {{ 'common.refresh' | translate }}
+    </button>
+  </div>
+}
