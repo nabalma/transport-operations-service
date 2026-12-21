@@ -14,3 +14,6 @@ export const HTTP_ERROR_MESSAGES = {
 
 // Définir les codes d'erreur HTTP acceptés.
 export type HttpErrorCode = keyof typeof HTTP_ERROR_MESSAGES;
+
+// Définir les erreurs pouvant être affichées dans le bandeau global.
+export type GlobalErrorCode = typeof HTTP_ERRORS.NETWORK_ERROR | typeof HTTP_ERRORS.SERVER_ERROR;
