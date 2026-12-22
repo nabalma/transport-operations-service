@@ -6,6 +6,11 @@ import { Login } from './login';
 import { AuthService } from '@app/core/auth/auth.service';
 import { HTTP_ERRORS } from '@app/core/constants/http-errors';
 
+import type { CurrentUser } from '@app/api/orval/models';
+
+import { Router } from '@angular/router';
+import { vi } from 'vitest';
+
 describe('Login', () => {
   let component: Login;
   let fixture: ComponentFixture<Login>;
@@ -14,8 +19,23 @@ describe('Login', () => {
   let usernameInput: HTMLInputElement;
   let submitButton: HTMLButtonElement;
 
+  // Simuler un utilisateur connecté ayant accès au module Fleet.
+  const fakeUser: CurrentUser = {
+    id: 3,
+    username: 'fleet_manager',
+    first_name: '',
+    last_name: '',
+    groups: ['Fleet Manager'],
+    modules: ['fleet'],
+  };
+
+  // Simuler la navigation pendant les tests.
+  const fakeRouter = {
+    navigateByUrl: vi.fn().mockResolvedValue(true),
+  };
+
   // Définir la réponse simulée du service d'authentification.
-  let loginResponse: Observable<null>;
+  let loginResponse: Observable<CurrentUser>;
 
   // Simuler le service d'authentification pendant les tests.
   const fakeAuthService = {
@@ -35,11 +55,16 @@ describe('Login', () => {
 
   beforeEach(async () => {
     // Réinitialiser la réponse du service avant chaque test.
-    loginResponse = of(null);
+    loginResponse = of(fakeUser);
+    fakeRouter.navigateByUrl.mockClear();
 
     await TestBed.configureTestingModule({
       imports: [Login],
-      providers: [provideTranslateService(), { provide: AuthService, useValue: fakeAuthService }],
+      providers: [
+        provideTranslateService(),
+        { provide: AuthService, useValue: fakeAuthService },
+        { provide: Router, useValue: fakeRouter },
+      ],
     }).compileComponents();
 
     // Fournir les traductions nécessaires aux tests.
@@ -247,7 +272,7 @@ describe('Login', () => {
     expect(fixture.nativeElement.querySelector('.login-error')).toBeTruthy();
 
     // Simuler une nouvelle requête en attente de réponse.
-    const pendingResponse = new Subject<null>();
+    const pendingResponse = new Subject<CurrentUser>();
     loginResponse = pendingResponse;
 
     // Deuxième tentative de connexion.
@@ -258,5 +283,39 @@ describe('Login', () => {
     expect(fixture.nativeElement.querySelector('.login-error')).toBeNull();
 
     pendingResponse.complete();
+  });
+
+  // ====================
+  // REDIRECTION APRÈS CONNEXION
+  // ====================
+
+  // Rediriger vers la page sans accès si aucun module n'est disponible.
+  it('should redirect to no-access when the user has no modules', () => {
+    loginResponse = of({ ...fakeUser, modules: [] });
+
+    fillLoginForm();
+    submitButton.click();
+
+    expect(fakeRouter.navigateByUrl).toHaveBeenCalledWith('/no-access');
+  });
+
+  // Rediriger directement vers le seul module accessible.
+  it('should redirect to fleet when the user has only fleet access', () => {
+    loginResponse = of({ ...fakeUser, modules: ['fleet'] });
+
+    fillLoginForm();
+    submitButton.click();
+
+    expect(fakeRouter.navigateByUrl).toHaveBeenCalledWith('/fleet');
+  });
+
+  // Rediriger vers la sélection lorsque plusieurs modules sont accessibles.
+  it('should redirect to modules when the user has multiple modules', () => {
+    loginResponse = of({ ...fakeUser, modules: ['fleet', 'trips'] });
+
+    fillLoginForm();
+    submitButton.click();
+
+    expect(fakeRouter.navigateByUrl).toHaveBeenCalledWith('/modules');
   });
 });
