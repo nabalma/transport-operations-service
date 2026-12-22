@@ -20,6 +20,11 @@
     }
   },
 
+  "userMenu": {
+    "profile": "My profile",
+    "logout": "Sign out"
+  },
+
   "common": {
     "refresh": "Refresh",
     "errors": {

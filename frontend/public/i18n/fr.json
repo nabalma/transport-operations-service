@@ -20,6 +20,11 @@
     }
   },
 
+  "userMenu": {
+    "profile": "Mon profil",
+    "logout": "Se déconnecter"
+  },
+
   "common": {
     "refresh": "Actualiser",
     "errors": {
