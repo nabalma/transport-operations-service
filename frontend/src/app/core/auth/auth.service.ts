@@ -47,4 +47,9 @@ export class AuthService {
       }),
     );
   }
+
+  // Déconnecter l'utilisateur.
+  logout() {
+    return this.authApi.authLogoutCreate().pipe(tap(() => this.currentUser.set(null)));
+  }
 }
