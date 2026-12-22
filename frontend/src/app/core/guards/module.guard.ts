@@ -4,7 +4,7 @@ import { AuthService } from '@app/core/auth/auth.service';
 import { getHomeRoute } from '@app/core/utils/home-route';
 
 export function moduleGuard(moduleName: string): CanActivateFn {
-  return (route, state) => {
+  return () => {
     const authService = inject(AuthService);
     const router = inject(Router);
     const user = authService.user();
