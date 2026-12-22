@@ -8,13 +8,11 @@ drf-spectacular==0.30.0
 inflection==0.6.1
 jsonschema==4.26.0
 jsonschema-specifications==2025.9.1
-pillow==13.0.0
 psycopg==3.3.4
 psycopg-binary==3.3.4
 python-dotenv==1.2.2
 PyYAML==6.0.5
 referencing==0.37.0
-reportlab==5.0.0
 rpds-py==2026.9.1
 sqlparse==0.6.0
 tzdata==2026.2
