@@ -1,0 +1,58 @@
+@if (user(); as currentUser) {
+  <button
+    type="button"
+    class="user-menu"
+    (click)="toggleMenu()"
+    [attr.aria-expanded]="isMenuOpen()"
+  >
+    <span class="user-avatar">
+      <svg lucideUser aria-hidden="true"></svg>
+    </span>
+
+    <span class="user-info">
+      <span class="user-name" [title]="displayName()">
+        {{ displayName() }}
+      </span>
+
+      @if (currentUser.groups.length > 0) {
+        <span class="user-groups" [title]="currentUser.groups.join(', ')">
+          <span class="group-name">
+            {{ currentUser.groups[0] }}
+          </span>
+
+          @if (currentUser.groups.length > 1) {
+            <span class="group-count">+{{ currentUser.groups.length - 1 }}</span>
+          }
+        </span>
+      }
+    </span>
+    <svg
+      lucideChevronDown
+      class="user-chevron"
+      [class.open]="isMenuOpen()"
+      aria-hidden="true"
+    ></svg>
+  </button>
+  @if (isMenuOpen()) {
+    <div class="user-dropdown">
+      <button type="button" class="dropdown-item">
+        <svg lucideUser aria-hidden="true"></svg>
+        <span>{{ 'userMenu.profile' | translate }}</span>
+      </button>
+
+      <button type="button" class="dropdown-item" (click)="logout()" [disabled]="isLoggingOut()">
+        @if (isLoggingOut()) {
+          <app-spinner />
+        } @else {
+          <svg lucideLogOut aria-hidden="true"></svg>
+        }
+        <span>{{ 'userMenu.logout' | translate }}</span>
+      </button>
+      @if (logoutError(); as error) {
+        <p class="logout-error" role="alert">
+          {{ error | translate }}
+        </p>
+      }
+    </div>
+  }
+}

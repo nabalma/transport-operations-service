@@ -6,6 +6,7 @@ import { FleetDashboard } from '@app/features/fleet/pages/fleet-dashboard/fleet-
 import { authGuard } from '@app/core/guards/auth.guard';
 import { moduleGuard } from '@app/core/guards/module.guard';
 import { guestGuard } from '@app/core/guards/guest.guard';
+import { AppLayout } from '@app/shared/layouts/app-layout/app-layout';
 
 export const routes: Routes = [
   {
@@ -14,18 +15,23 @@ export const routes: Routes = [
     canActivate: [guestGuard],
   },
   {
-    path: 'no-access',
-    component: NoAccess,
-    canActivate: [authGuard],
-  },
-  {
-    path: 'modules',
-    component: ModuleSelection,
-    canActivate: [authGuard],
-  },
-  {
-    path: 'fleet',
-    component: FleetDashboard,
-    canActivate: [authGuard, moduleGuard('fleet')],
+    path: '',
+    component: AppLayout,
+    canActivateChild: [authGuard],
+    children: [
+      {
+        path: 'no-access',
+        component: NoAccess,
+      },
+      {
+        path: 'modules',
+        component: ModuleSelection,
+      },
+      {
+        path: 'fleet',
+        component: FleetDashboard,
+        canActivate: [moduleGuard('fleet')],
+      },
+    ],
   },
 ];

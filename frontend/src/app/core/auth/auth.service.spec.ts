@@ -261,4 +261,92 @@ describe('AuthService', () => {
     expect(await result).toBeNull();
     expect(service.user()).toBeNull();
   });
+
+  // Vérifier que la déconnexion utilise POST sans données.
+  it('should send a POST request without a body when logging out', () => {
+    // Act
+    service.logout().subscribe();
+
+    // Assert
+    const request = httpTesting.expectOne('/api/auth/logout/');
+
+    expect(request.request.method).toBe('POST');
+    expect(request.request.body).toBeNull();
+
+    request.flush(null, {
+      status: 204,
+      statusText: 'No Content',
+    });
+  });
+
+  // Conserver l'utilisateur tant que Django n'a pas répondu.
+  it('should keep the current user while logout is pending', () => {
+    // Arrange
+    service.restoreSession().subscribe();
+    httpTesting.expectOne('/api/auth/me/').flush(currentUser);
+
+    expect(service.user()).toEqual(currentUser);
+
+    // Act
+    service.logout().subscribe();
+
+    const request = httpTesting.expectOne('/api/auth/logout/');
+
+    // Assert
+    expect(service.user()).toEqual(currentUser);
+
+    request.flush(null, {
+      status: 204,
+      statusText: 'No Content',
+    });
+  });
+
+  // Effacer l'utilisateur après confirmation de la déconnexion.
+  it('should clear the current user after successful logout', async () => {
+    // Arrange
+    service.restoreSession().subscribe();
+    httpTesting.expectOne('/api/auth/me/').flush(currentUser);
+
+    expect(service.user()).toEqual(currentUser);
+
+    // Act
+    const result = firstValueFrom(service.logout());
+
+    httpTesting.expectOne('/api/auth/logout/').flush(null, {
+      status: 204,
+      statusText: 'No Content',
+    });
+
+    await result;
+
+    // Assert
+    expect(service.user()).toBeNull();
+  });
+
+  // Conserver l'utilisateur lorsque la déconnexion échoue.
+  it('should keep the current user when logout fails', async () => {
+    // Arrange
+    service.restoreSession().subscribe();
+    httpTesting.expectOne('/api/auth/me/').flush(currentUser);
+
+    expect(service.user()).toEqual(currentUser);
+
+    // Act
+    const result = firstValueFrom(service.logout());
+
+    httpTesting.expectOne('/api/auth/logout/').flush(
+      { detail: 'Server unavailable' },
+      {
+        status: 503,
+        statusText: 'Service Unavailable',
+      },
+    );
+
+    // Assert
+    await expect(result).rejects.toMatchObject({
+      status: 503,
+    });
+
+    expect(service.user()).toEqual(currentUser);
+  });
 });
