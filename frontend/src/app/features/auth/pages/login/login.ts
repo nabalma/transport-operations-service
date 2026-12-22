@@ -22,6 +22,9 @@ import { finalize } from 'rxjs';
 import { Spinner } from '@app/shared/components/spinner/spinner';
 import { Footer } from '@app/shared/components/footer/footer';
 
+import { Router } from '@angular/router';
+import { getHomeRoute } from '@app/core/utils/home-route';
+
 @Component({
   imports: [
     TranslatePipe,
@@ -45,6 +48,7 @@ import { Footer } from '@app/shared/components/footer/footer';
 })
 export class Login {
   private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
   protected readonly showPassword = signal(false);
 
   // Indiquer qu'une tentative de connexion est en cours.
@@ -80,6 +84,10 @@ export class Login {
       .login(credentials)
       .pipe(finalize(() => this.isLoading.set(false)))
       .subscribe({
+        next: (user) => {
+          const destination = getHomeRoute(user.modules);
+          this.router.navigateByUrl(destination);
+        },
         error: (error: unknown) => {
           // Ignorer les erreurs déjà affichées dans le bandeau global.
           if (isGlobalError(error)) {
