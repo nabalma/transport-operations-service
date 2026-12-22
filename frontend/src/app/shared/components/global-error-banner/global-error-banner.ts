@@ -4,12 +4,12 @@ import { GlobalErrorService } from '@app/core/global-error/global-error.service'
 
 import { TranslatePipe } from '@ngx-translate/core';
 import { HTTP_ERROR_MESSAGES } from '@app/core/constants/http-errors';
-import { LucideTriangleAlert, LucideRefreshCw } from '@lucide/angular';
+import { LucideTriangleExclamationPoint, LucideRefreshCw } from '@lucide/angular';
 
 import { AuthService } from '@app/core/auth/auth.service';
 
 @Component({
-  imports: [TranslatePipe, LucideTriangleAlert, LucideRefreshCw],
+  imports: [TranslatePipe, LucideTriangleExclamationPoint, LucideRefreshCw],
   selector: 'app-global-error-banner',
   styleUrl: './global-error-banner.scss',
   templateUrl: './global-error-banner.html',

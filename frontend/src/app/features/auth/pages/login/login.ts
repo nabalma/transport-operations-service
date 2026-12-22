@@ -7,7 +7,7 @@ import {
   LucideLock,
   LucideArrowRight,
   LucideCircleQuestionMark,
-  LucideCircleAlert,
+  LucideCircleExclamationPoint,
 } from '@lucide/angular';
 import { Logo } from '@app/shared/components/logo/logo';
 import { LanguageSelector } from '@app/shared/components/language-selector/language-selector';
@@ -37,7 +37,7 @@ import { Footer } from '@app/shared/components/footer/footer';
     ReactiveFormsModule,
     Spinner,
     Footer,
-    LucideCircleAlert,
+    LucideCircleExclamationPoint,
   ],
   selector: 'app-login',
   styleUrl: './login.scss',
