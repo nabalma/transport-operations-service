@@ -1,0 +1,138 @@
+:host {
+  position: relative;
+  color: var(--color-on-primary);
+}
+
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.user-avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  color: var(--bg-sidebar);
+}
+
+.user-name {
+  font-size: 16px;
+  font-weight: 600;
+  max-width: 180px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.user-groups {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 180px;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.group-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.group-count {
+  flex-shrink: 0;
+  padding: 2px 6px;
+  border-radius: 12px;
+  background-color: var(--color-accent);
+  color: var(--bg-sidebar);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.user-chevron {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.2s ease;
+}
+
+.user-chevron.open {
+  transform: rotate(180deg);
+}
+
+.user-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 220px;
+  z-index: 10;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 15%);
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: var(--bg-hover);
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+    color: var(--text-secondary);
+  }
+}
+
+.logout-error {
+  margin: 4px 0 0;
+  padding: 10px 12px;
+
+  background-color: var(--bg-error);
+  color: var(--text-error);
+  border: 1px solid var(--border-error);
+  border-radius: 8px;
+
+  font-size: 13px;
+  line-height: 1.5;
+}
