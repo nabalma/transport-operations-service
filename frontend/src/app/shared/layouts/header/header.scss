@@ -1,0 +1,35 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 72px;
+  padding: 0 32px;
+  background-color: var(--bg-sidebar);
+}
+
+.header-left,
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+app-language-selector,
+app-theme-selector {
+  --bg-primary: transparent;
+  --bg-surface: #ffffff1a;
+  --border-color: #ffffff40;
+  --text-secondary: #ffffff;
+  --color-moon: #ffffff;
+}
+
+app-language-selector {
+  --color-primary: var(--color-accent);
+  --color-on-primary: var(--bg-sidebar);
+}
+
+.header-divider {
+  width: 1px;
+  height: 32px;
+  background-color: #ffffff40;
+}
