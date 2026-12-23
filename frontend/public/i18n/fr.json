@@ -20,6 +20,15 @@
     }
   },
 
+  "noAccess": {
+    "title": "Aucun module accessible",
+    "description": "Vous êtes connecté, mais aucun module n’est associé à votre compte.",
+    "help": "Contactez votre administrateur pour obtenir un accès.",
+    "refresh": "Actualiser mes accès",
+    "refreshing": "Actualisation en cours…",
+    "accessChecked": "Vos accès ont été vérifiés. Aucun module ne vous a encore été attribué."
+  },
+
   "userMenu": {
     "profile": "Mon profil",
     "logout": "Se déconnecter"

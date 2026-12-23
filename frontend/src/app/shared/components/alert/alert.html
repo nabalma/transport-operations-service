@@ -1,0 +1,14 @@
+<div class="alert" [class.alert-info]="type() === 'info'" [class.alert-error]="type() === 'error'">
+  @switch (type()) {
+    @case ('info') {
+      <svg lucideInfo aria-hidden="true"></svg>
+    }
+    @case ('error') {
+      <svg lucideCircleExclamationPoint aria-hidden="true"></svg>
+    }
+  }
+
+  <span>
+    <ng-content />
+  </span>
+</div>

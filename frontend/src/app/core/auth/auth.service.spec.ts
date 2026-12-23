@@ -349,4 +349,76 @@ describe('AuthService', () => {
 
     expect(service.user()).toEqual(currentUser);
   });
+
+  // Actualiser les modules après une modification des permissions.
+  it('should update the current user when refreshing access', async () => {
+    // Arrange
+    const initialUser: CurrentUser = {
+      ...currentUser,
+      groups: [],
+      modules: [],
+    };
+
+    service.restoreSession().subscribe();
+    httpTesting.expectOne('/api/auth/me/').flush(initialUser);
+
+    expect(service.user()?.modules).toEqual([]);
+
+    // Act
+    const result = firstValueFrom(service.refreshCurrentUser());
+
+    httpTesting.expectOne('/api/auth/me/').flush(currentUser);
+
+    // Assert
+    expect(await result).toEqual(currentUser);
+    expect(service.user()).toEqual(currentUser);
+    expect(service.user()?.modules).toEqual(['fleet']);
+  });
+  // Effacer l'utilisateur si sa session a expiré.
+  it('should clear the current user when refreshing an expired session', async () => {
+    // Arrange
+    service.restoreSession().subscribe();
+    httpTesting.expectOne('/api/auth/me/').flush(currentUser);
+
+    expect(service.user()).toEqual(currentUser);
+
+    // Act
+    const result = firstValueFrom(service.refreshCurrentUser());
+
+    httpTesting.expectOne('/api/auth/me/').flush(null, {
+      status: 200,
+      statusText: 'OK',
+    });
+
+    // Assert
+    expect(await result).toBeNull();
+    expect(service.user()).toBeNull();
+  });
+
+  // Conserver l'utilisateur si le serveur est indisponible.
+  it('should preserve the current user when refreshing fails', async () => {
+    // Arrange
+    service.restoreSession().subscribe();
+    httpTesting.expectOne('/api/auth/me/').flush(currentUser);
+
+    expect(service.user()).toEqual(currentUser);
+
+    // Act
+    const result = firstValueFrom(service.refreshCurrentUser());
+
+    httpTesting.expectOne('/api/auth/me/').flush(
+      {},
+      {
+        status: 503,
+        statusText: 'Service Unavailable',
+      },
+    );
+
+    // Assert
+    await expect(result).rejects.toMatchObject({
+      status: 503,
+    });
+
+    expect(service.user()).toEqual(currentUser);
+  });
 });
