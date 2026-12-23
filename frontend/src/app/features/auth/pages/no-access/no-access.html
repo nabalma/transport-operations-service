@@ -1,3 +1,28 @@
 <div class="no-access-content">
-  <h1>Aucun module accessible</h1>
+  <img class="no-access-illustration" src="/images/auth/no-access.png" alt="" />
+
+  <h1>{{ 'noAccess.title' | translate }}</h1>
+
+  <p>{{ 'noAccess.description' | translate }}</p>
+  <p>{{ 'noAccess.help' | translate }}</p>
+  <app-button [loading]="isRefreshing()" (click)="refreshAccess()">
+    <svg buttonIcon lucideRefreshCw aria-hidden="true"></svg>
+    <span>
+      {{ (isRefreshing() ? 'noAccess.refreshing' : 'noAccess.refresh') | translate }}
+    </span>
+  </app-button>
+  <div role="status">
+    @if (accessChecked()) {
+      <app-alert type="info">
+        {{ 'noAccess.accessChecked' | translate }}
+      </app-alert>
+    }
+  </div>
+  <div role="alert">
+    @if (refreshError(); as error) {
+      <app-alert type="error">
+        {{ error | translate }}
+      </app-alert>
+    }
+  </div>
 </div>
