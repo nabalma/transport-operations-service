@@ -78,13 +78,13 @@ describe('moduleGuard', () => {
     expect(result).toEqual(router.createUrlTree(['/trips']));
   });
 
-  // Rediriger vers la sélection si plusieurs autres modules sont accessibles.
-  it('should redirect to module selection when multiple modules are available', () => {
+  // Rediriger vers l’espace de travail si plusieurs autres modules sont accessibles.
+  it('should redirect to workspace when multiple modules are available', () => {
     const router = TestBed.inject(Router);
     currentUser = { ...fakeUser, modules: ['trips', 'drivers'] };
 
     const result = executeGuard('fleet');
 
-    expect(result).toEqual(router.createUrlTree(['/modules']));
+    expect(result).toEqual(router.createUrlTree(['/workspace']));
   });
 });

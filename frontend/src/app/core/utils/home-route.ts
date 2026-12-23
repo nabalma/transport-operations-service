@@ -10,5 +10,5 @@ export function getHomeRoute(modules: CurrentUser['modules']): string {
     return `/${modules[0]}`;
   }
 
-  return '/modules';
+  return '/workspace';
 }

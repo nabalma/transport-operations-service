@@ -206,8 +206,8 @@ describe('NoAccess', () => {
     expect(element.querySelector('app-alert')).toBeNull();
   });
 
-  // 9. Rediriger vers la sélection des modules si plusieurs sont accessibles.
-  it('should redirect to module selection when multiple modules are available', () => {
+  // 9. Rediriger vers l’espace de travail des modules si plusieurs sont accessibles.
+  it('should redirect to workspace when multiple modules are available', () => {
     // Arrange
     refreshResponse = of({
       ...fakeUser,
@@ -218,7 +218,7 @@ describe('NoAccess', () => {
     clickRefresh();
 
     // Assert
-    expect(fakeRouter.navigateByUrl).toHaveBeenCalledWith('/modules');
+    expect(fakeRouter.navigateByUrl).toHaveBeenCalledWith('/workspace');
     expect(element.querySelector('app-alert')).toBeNull();
   });
 

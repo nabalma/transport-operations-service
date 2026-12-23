@@ -309,13 +309,13 @@ describe('Login', () => {
     expect(fakeRouter.navigateByUrl).toHaveBeenCalledWith('/fleet');
   });
 
-  // Rediriger vers la sélection lorsque plusieurs modules sont accessibles.
+  // Rediriger vers l’espace de travail lorsque plusieurs modules sont accessibles.
   it('should redirect to modules when the user has multiple modules', () => {
     loginResponse = of({ ...fakeUser, modules: ['fleet', 'trips'] });
 
     fillLoginForm();
     submitButton.click();
 
-    expect(fakeRouter.navigateByUrl).toHaveBeenCalledWith('/modules');
+    expect(fakeRouter.navigateByUrl).toHaveBeenCalledWith('/workspace');
   });
 });
