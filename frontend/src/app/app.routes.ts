@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { Login } from '@app/features/auth/pages/login/login';
 import { NoAccess } from '@app/features/auth/pages/no-access/no-access';
-import { ModuleSelection } from '@app/features/home/pages/module-selection/module-selection';
+import { Workspace } from '@app/features/workspace/pages/workspace/workspace';
 import { FleetDashboard } from '@app/features/fleet/pages/fleet-dashboard/fleet-dashboard';
 import { authGuard } from '@app/core/guards/auth.guard';
 import { moduleGuard } from '@app/core/guards/module.guard';
@@ -24,8 +24,8 @@ export const routes: Routes = [
         component: NoAccess,
       },
       {
-        path: 'modules',
-        component: ModuleSelection,
+        path: 'workspace',
+        component: Workspace,
       },
       {
         path: 'fleet',
