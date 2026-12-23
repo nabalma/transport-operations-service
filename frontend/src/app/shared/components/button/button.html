@@ -1,0 +1,11 @@
+<button type="button" [disabled]="disabled() || loading()" [class.loading]="loading()">
+  @if (loading()) {
+    <app-spinner [size]="20" />
+  }
+
+  <span class="button-icon">
+    <ng-content select="[buttonIcon]" />
+  </span>
+
+  <ng-content />
+</button>
