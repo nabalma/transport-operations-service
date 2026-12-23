@@ -20,6 +20,15 @@
     }
   },
 
+  "noAccess": {
+    "title": "No modules available",
+    "description": "You are signed in, but no modules are assigned to your account.",
+    "help": "Contact your administrator to request access.",
+    "refresh": "Refresh my access",
+    "refreshing": "Refreshing…",
+    "accessChecked": "Your access has been checked. No modules have been assigned to your account yet."
+  },
+
   "userMenu": {
     "profile": "My profile",
     "logout": "Sign out"
