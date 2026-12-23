@@ -20,12 +20,14 @@ export class AuthService {
     return this.authApi.authMeRetrieve();
   }
 
+  // Actualiser les informations de l'utilisateur connecté.
+  refreshCurrentUser() {
+    return this.getCurrentUser().pipe(tap((user) => this.currentUser.set(user)));
+  }
+
   // Restaurer les informations de l'utilisateur au démarrage.
   restoreSession() {
-    return this.getCurrentUser().pipe(
-      tap((user) => this.currentUser.set(user)),
-      catchError(() => of(null)),
-    );
+    return this.refreshCurrentUser().pipe(catchError(() => of(null)));
   }
   // Connecter l'utilisateur avec ses identifiants.
   login(credentials: Login) {
