@@ -1,0 +1,32 @@
+.alert {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 14px 20px;
+  border: 1px solid;
+  border-radius: 8px;
+
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: left;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+}
+
+.alert-info {
+  background-color: var(--bg-info);
+  color: var(--text-info);
+  border-color: var(--border-info);
+}
+
+.alert-error {
+  background-color: var(--bg-error);
+  color: var(--text-error);
+  border-color: var(--border-error);
+}
