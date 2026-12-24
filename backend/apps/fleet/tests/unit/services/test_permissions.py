@@ -1,7 +1,7 @@
 import pytest
 from django.contrib.auth.models import AnonymousUser, Group
 
-from apps.fleet.constants import UserGroup
+from apps.accounts.constants import UserGroup
 from apps.fleet.services.permissions import can_access_fleet, get_accessible_menus
 
 

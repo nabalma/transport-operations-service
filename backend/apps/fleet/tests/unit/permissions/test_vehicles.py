@@ -3,7 +3,7 @@ from types import SimpleNamespace
 import pytest
 from django.contrib.auth.models import Group, User
 
-from apps.fleet.constants import UserGroup
+from apps.accounts.constants import UserGroup
 from apps.fleet.permissions.vehicles import VehiclePermission
 
 

@@ -3,9 +3,6 @@ from .availabilities import (
     VehicleAvailabilityEvaluationPermission,
     VehicleAvailabilityEvaluationReasonPermission,
 )
-from .base import (
-    BaseGroupPermission,
-)
 from .carriers import (
     CarrierPermission,
 )
@@ -35,9 +32,6 @@ from .vehicles import (
 )
 
 __all__ = [
-    # Base
-    "BaseGroupPermission",
-
     # Carriers
     "CarrierPermission",
 

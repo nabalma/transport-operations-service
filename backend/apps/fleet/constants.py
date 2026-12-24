@@ -383,15 +383,6 @@ class EvidenceOwnerType(models.TextChoices):
 # ---------------------------------------------
 # PERMISSIONS
 # ---------------------------------------------
-
-# -- UserGroup
-class UserGroup:
-    INSPECTOR = "Inspector"
-    SUPERVISOR = "Supervisor"
-    FLEET_MANAGER = "Fleet Manager"
-    MANAGER = "Manager"
-
-
 # InspectionScoringPolicyStatus
 # Defines the lifecycle status of a scoring policy.
 class InspectionScoringPolicyStatus(models.TextChoices):

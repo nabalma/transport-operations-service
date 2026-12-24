@@ -5,8 +5,9 @@ from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APIClient
 
+from apps.accounts.constants import UserGroup
 from apps.fleet import models
-from apps.fleet.constants import DefectStatus, EvidenceOwnerType, UserGroup
+from apps.fleet.constants import DefectStatus, EvidenceOwnerType
 
 # Autoriser les tests de ce fichier à utiliser la base de données de test.
 pytestmark = pytest.mark.django_db
