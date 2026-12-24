@@ -14,6 +14,7 @@ class VehiclePermission(BaseGroupPermission):
                 UserGroup.MANAGER,
                 UserGroup.INSPECTOR,
                 UserGroup.FLEET_MANAGER,
+                UserGroup.OPERATIONS_MANAGER,
             ]
 
         if request.method in ["POST", "PUT", "PATCH", "DELETE"]:
