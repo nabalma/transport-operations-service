@@ -1,4 +1,4 @@
-import { Service, inject, signal } from '@angular/core';
+import { Service, inject, signal, computed } from '@angular/core';
 import { AuthService as AuthApiService } from '@app/api/orval/auth';
 
 import type { CurrentUser, Login } from '@app/api/orval/models';
@@ -14,6 +14,12 @@ export class AuthService {
   private readonly currentUser = signal<CurrentUser | null>(null);
 
   readonly user = this.currentUser.asReadonly();
+
+  // Récupérer les modules accessibles à l'utilisateur.
+  readonly modules = computed(() => this.user()?.modules ?? []);
+
+  // Vérifier si l'utilisateur possède plusieurs modules.
+  readonly hasMultipleModules = computed(() => this.modules().length > 1);
 
   // Récupérer les informations de l'utilisateur connecté.
   getCurrentUser() {

@@ -53,5 +53,9 @@
     "selectModule": "Select a module",
     "fleet": "Fleet",
     "trips": "Trips"
+  },
+
+  "breadcrumb": {
+    "workspace": "Workspace"
   }
 }

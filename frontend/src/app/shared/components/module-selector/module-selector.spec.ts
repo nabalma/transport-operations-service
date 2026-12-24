@@ -1,4 +1,5 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+import { createAuthServiceMock } from '@app/testing/mocks/auth-service.mock';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { provideTranslateService, TranslateService } from '@ngx-translate/core';
@@ -32,9 +33,7 @@ describe('ModuleSelector', () => {
   };
 
   // Simuler le service d'authentification.
-  const fakeAuthService = {
-    user: signal<CurrentUser | null>(fakeUser),
-  };
+  let fakeAuthService: ReturnType<typeof createAuthServiceMock>;
 
   // Modifier les modules accessibles à l'utilisateur.
   function setModules(modules: string[]): void {
@@ -64,7 +63,7 @@ describe('ModuleSelector', () => {
 
   beforeEach(async () => {
     // Réinitialiser l'utilisateur avant chaque test.
-    fakeAuthService.user.set(fakeUser);
+    fakeAuthService = createAuthServiceMock(fakeUser);
 
     await TestBed.configureTestingModule({
       imports: [ModuleSelector],
