@@ -5,10 +5,10 @@ from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APIClient
 
+from apps.accounts.constants import UserGroup
 from apps.fleet import models
 from apps.fleet.constants import (
     EvidenceOwnerType,
-    UserGroup,
     VehicleDocumentType,
     VehicleScope,
 )

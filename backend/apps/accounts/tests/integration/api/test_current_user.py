@@ -4,7 +4,7 @@ from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APIClient
 
-from apps.fleet.constants import UserGroup
+from apps.accounts.constants import UserGroup
 
 
 # Retourner null lorsqu'aucun utilisateur n'est connecté.
