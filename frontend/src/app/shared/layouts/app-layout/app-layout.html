@@ -1,7 +1,15 @@
 <app-header />
 
-<main>
-  <router-outlet />
-</main>
+<div class="layout-body">
+  @if (user()?.modules?.length) {
+    <app-sidebar />
+  }
 
-<app-footer />
+  <div class="layout-content">
+    <main>
+      <router-outlet />
+    </main>
+
+    <app-footer />
+  </div>
+</div>

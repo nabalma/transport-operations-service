@@ -46,5 +46,12 @@
   "theme": {
     "switchToLight": "Switch to light mode",
     "switchToDark": "Switch to dark mode"
+  },
+
+  "modules": {
+    "activeModule": "Active module",
+    "selectModule": "Select a module",
+    "fleet": "Fleet",
+    "trips": "Trips"
   }
 }

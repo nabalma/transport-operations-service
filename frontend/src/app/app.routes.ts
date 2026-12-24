@@ -7,6 +7,7 @@ import { authGuard } from '@app/core/guards/auth.guard';
 import { moduleGuard } from '@app/core/guards/module.guard';
 import { guestGuard } from '@app/core/guards/guest.guard';
 import { AppLayout } from '@app/shared/layouts/app-layout/app-layout';
+import { TripsDashboard } from '@app/features/trips/pages/trips-dashboard/trips-dashboard';
 
 export const routes: Routes = [
   {
@@ -31,6 +32,11 @@ export const routes: Routes = [
         path: 'fleet',
         component: FleetDashboard,
         canActivate: [moduleGuard('fleet')],
+      },
+      {
+        path: 'trips',
+        component: TripsDashboard,
+        canActivate: [moduleGuard('trips')],
       },
     ],
   },

@@ -1,0 +1,36 @@
+<p class="module-label">{{ 'modules.activeModule' | translate }}</p>
+
+@if (modules().length === 1) {
+  <div class="module-item">
+    <app-tanker-truck />
+    <span>{{ 'modules.' + modules()[0] | translate }}</span>
+  </div>
+} @else if (hasMultipleModules()) {
+  <div appDropdown #menu="dropdown">
+    <button
+      #trigger
+      type="button"
+      class="module-item"
+      (click)="menu.toggle(trigger)"
+      [attr.aria-expanded]="menu.isOpen()"
+    >
+      @if (activeModule(); as module) {
+        <span>{{ 'modules.' + module | translate }}</span>
+      } @else {
+        <span>{{ 'modules.selectModule' | translate }}</span>
+      }
+
+      <svg lucideChevronDown class="chevron" [class.open]="menu.isOpen()" aria-hidden="true"></svg>
+    </button>
+
+    @if (menu.isOpen()) {
+      <div class="module-dropdown">
+        @for (module of modules(); track module) {
+          <button type="button" class="module-option" (click)="menu.close(); selectModule(module)">
+            {{ 'modules.' + module | translate }}
+          </button>
+        }
+      </div>
+    }
+  </div>
+}
