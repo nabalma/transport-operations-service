@@ -2,7 +2,7 @@
 
 @if (modules().length === 1) {
   <div class="module-item">
-    <app-tanker-truck />
+    <app-module-icon [module]="modules()[0]" />
     <span>{{ 'modules.' + modules()[0] | translate }}</span>
   </div>
 } @else if (hasMultipleModules()) {
@@ -15,6 +15,7 @@
       [attr.aria-expanded]="menu.isOpen()"
     >
       @if (activeModule(); as module) {
+        <app-module-icon [module]="module" />
         <span>{{ 'modules.' + module | translate }}</span>
       } @else {
         <span>{{ 'modules.selectModule' | translate }}</span>
@@ -27,6 +28,7 @@
       <div class="module-dropdown">
         @for (module of modules(); track module) {
           <button type="button" class="module-option" (click)="menu.close(); selectModule(module)">
+            <app-module-icon [module]="module" />
             {{ 'modules.' + module | translate }}
           </button>
         }

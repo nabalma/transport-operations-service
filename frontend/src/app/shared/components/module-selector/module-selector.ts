@@ -1,14 +1,14 @@
 import { Component, computed, inject } from '@angular/core';
 import { AuthService } from '@app/core/auth/auth.service';
 import { TranslatePipe } from '@ngx-translate/core';
-import { TankerTruck } from '@app/shared/icons/tanker-truck/tanker-truck';
 import { Router } from '@angular/router';
 import { LucideChevronDown } from '@lucide/angular';
 import { DropdownDirective } from '@app/shared/directives/dropdown/dropdown.directive';
 import { NavigationService } from '@app/core/navigation/navigation.service';
+import { ModuleIcon } from '@app/shared/components/module-icon/module-icon';
 
 @Component({
-  imports: [TranslatePipe, TankerTruck, LucideChevronDown, DropdownDirective],
+  imports: [TranslatePipe, ModuleIcon, LucideChevronDown, DropdownDirective],
   selector: 'app-module-selector',
   styleUrl: './module-selector.scss',
   templateUrl: './module-selector.html',
