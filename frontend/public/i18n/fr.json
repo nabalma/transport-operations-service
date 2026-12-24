@@ -46,5 +46,12 @@
   "theme": {
     "switchToLight": "Passer au mode jour",
     "switchToDark": "Passer au mode nuit"
+  },
+
+  "modules": {
+    "activeModule": "Module actif",
+    "selectModule": "Choisir un module",
+    "fleet": "Flotte",
+    "trips": "Trajets"
   }
 }
