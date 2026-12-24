@@ -1,0 +1,13 @@
+:host {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 32px;
+  color: var(--color-primary);
+}
+
+app-tanker-truck {
+  display: flex;
+  transform: scale(1.2);
+}

@@ -1,0 +1,11 @@
+@switch (module()) {
+  @case ('fleet') {
+    <app-tanker-truck />
+  }
+  @case ('trips') {
+    <svg lucideRoute aria-hidden="true"></svg>
+  }
+  @default {
+    <svg lucideLayoutGrid aria-hidden="true"></svg>
+  }
+}
