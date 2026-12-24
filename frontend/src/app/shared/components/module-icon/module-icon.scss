@@ -4,10 +4,17 @@
   justify-content: center;
   width: 40px;
   height: 32px;
+  flex-shrink: 0;
   color: var(--color-primary);
+}
+
+svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.8;
 }
 
 app-tanker-truck {
   display: flex;
-  transform: scale(1.2);
+  transform: scale(1, 1.2);
 }

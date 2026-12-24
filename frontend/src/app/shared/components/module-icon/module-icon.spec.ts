@@ -20,39 +20,28 @@ describe('ModuleIcon', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should display the tanker truck icon for the fleet module', () => {
+  it.each([
+    ['fleet', 'app-tanker-truck'],
+    ['trips', 'svg[lucideRoute]'],
+    ['drivers', 'svg[lucideIdCard]'],
+    ['customers', 'svg[lucideUsers]'],
+    ['documents', 'svg[lucideFolderOpen]'],
+    ['finance', 'svg[lucideWallet]'],
+    ['hsse', 'svg[lucideHardHat]'],
+    ['compliance', 'svg[lucideShieldCheck]'],
+    ['audit', 'svg[lucideFileSearch]'],
+    ['organization', 'svg[lucideNetwork]'],
+    ['accounts', 'svg[lucideUserRoundCog]'],
+    ['unknown', 'svg[lucideLayoutGrid]'],
+  ])('should display the correct icon for the %s module', (module, selector) => {
     // Arrange
-    fixture.componentRef.setInput('module', 'fleet');
+    fixture.componentRef.setInput('module', module);
 
     // Act
     fixture.detectChanges();
 
     // Assert
     const element: HTMLElement = fixture.nativeElement;
-    expect(element.querySelector('app-tanker-truck')).not.toBeNull();
-  });
-
-  it('should display the route icon for the trips module', () => {
-    // Arrange
-    fixture.componentRef.setInput('module', 'trips');
-
-    // Act
-    fixture.detectChanges();
-
-    // Assert
-    const element: HTMLElement = fixture.nativeElement;
-    expect(element.querySelector('svg[lucideRoute]')).not.toBeNull();
-  });
-
-  it('should display the default icon for an unknown module', () => {
-    // Arrange
-    fixture.componentRef.setInput('module', 'unknown');
-
-    // Act
-    fixture.detectChanges();
-
-    // Assert
-    const element: HTMLElement = fixture.nativeElement;
-    expect(element.querySelector('svg[lucideLayoutGrid]')).not.toBeNull();
+    expect(element.querySelector(selector)).not.toBeNull();
   });
 });
