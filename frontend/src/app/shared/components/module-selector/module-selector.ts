@@ -18,9 +18,8 @@ export class ModuleSelector {
   private readonly router = inject(Router);
   private readonly navigationService = inject(NavigationService);
 
-  protected readonly user = this.authService.user;
-  protected readonly modules = computed(() => this.user()?.modules ?? []);
-  protected readonly hasMultipleModules = computed(() => this.modules().length > 1);
+  protected readonly modules = this.authService.modules;
+  protected readonly hasMultipleModules = this.authService.hasMultipleModules;
 
   protected readonly activeModule = computed(() => {
     const path = this.navigationService.segments()[0];
