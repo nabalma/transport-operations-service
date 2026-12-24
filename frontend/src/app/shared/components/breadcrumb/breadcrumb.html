@@ -1,0 +1,21 @@
+@if (items().length > 0) {
+  <nav class="breadcrumb">
+    <ol>
+      @for (item of items(); track item.url; let last = $last) {
+        <li>
+          @if (!last) {
+            <a [routerLink]="item.url">
+              {{ item.label | translate }}
+            </a>
+
+            <span aria-hidden="true">/</span>
+          } @else {
+            <span aria-current="page">
+              {{ item.label | translate }}
+            </span>
+          }
+        </li>
+      }
+    </ol>
+  </nav>
+}
