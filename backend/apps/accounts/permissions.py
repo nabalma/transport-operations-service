@@ -44,5 +44,3 @@ def get_accessible_menus(user, permissions):
             menus.append(name)
 
     return menus
-
-
