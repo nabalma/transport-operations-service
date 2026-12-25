@@ -1,8 +1,12 @@
 import pytest
 from django.contrib.auth.models import AnonymousUser, Group
 
-from apps.accounts.constants import UserGroup
-from apps.fleet.services.permissions import can_access_fleet, get_accessible_menus
+from apps.accounts.constants import FleetMenu, UserGroup
+from apps.fleet.services.permissions import (
+    FLEET_PERMISSIONS,
+    can_access_fleet,
+    get_accessible_menus,
+)
 
 
 def test_anonymous_user_cannot_access_fleet():
@@ -60,3 +64,13 @@ def test_superuser_without_group_cannot_access_fleet(user):
     # Assert
     assert access is False
     assert menus == []
+
+
+# Vérifier que chaque menu du catalogue possède une permission associée.
+def test_all_fleet_menus_have_permissions():
+    # Arrange
+    declared_menus = set(FleetMenu)
+    configured_menus = set(FLEET_PERMISSIONS)
+
+    # Assert
+    assert declared_menus == configured_menus
