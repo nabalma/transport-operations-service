@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { AuthService } from '@app/core/auth/auth.service';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Router } from '@angular/router';
@@ -21,11 +21,7 @@ export class ModuleSelector {
   protected readonly modules = this.authService.modules;
   protected readonly hasMultipleModules = this.authService.hasMultipleModules;
 
-  protected readonly activeModule = computed(() => {
-    const path = this.navigationService.segments()[0];
-
-    return this.modules().find((module) => module === path);
-  });
+  protected readonly activeModule = this.navigationService.activeModule;
 
   protected selectModule(module: string): void {
     this.router.navigateByUrl(`/${module}`);
