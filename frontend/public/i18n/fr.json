@@ -54,8 +54,42 @@
     "fleet": "Flotte",
     "trips": "Trajets"
   },
+  "menus": {
+    "title": "Menu",
+    "overview": "Vue d’ensemble",
+    "carriers": "Transporteurs",
+    "vehicles": "Véhicules",
+    "vehicle_documents": "Documents des véhicules",
+    "memberships": "Adhésions",
+    "inspections": "Inspections",
+    "defects": "Défauts",
+    "maintenance": "Maintenance",
+    "preventive_maintenance": "Maintenance préventive",
+    "corrective_maintenance": "Maintenance corrective",
+    "maintenance_history": "Historique des maintenances",
+    "downtimes": "Immobilisations",
+    "availability": "Disponibilité",
+    "settings": "Paramètres",
+    "trips": "Liste des trajets"
+  },
 
   "breadcrumb": {
     "workspace": "Espace de travail"
+  },
+  "maintenance": {
+    "description": "Gérez les opérations de maintenance de la flotte.",
+    "navigation": "Navigation de la maintenance",
+    "placeholder": "Cette page sera développée ici."
+  },
+  "fleet": {
+    "dashboard": {
+      "title": "Tableau de bord Flotte"
+    }
+  },
+  "trips": {
+    "dashboard": {
+      "title": "Tableau de bord des trajets"
+    },
+    "placeholder": "La liste des trajets sera développée ici."
   }
 }
