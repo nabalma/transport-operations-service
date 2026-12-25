@@ -10,7 +10,7 @@ class InspectionPermission(BaseGroupPermission):
 
     def _get_allowed_groups(self, request, view):
         if request.method in SAFE_METHODS:
-            return [UserGroup.INSPECTOR,UserGroup.SUPERVISOR,UserGroup.FLEET_MANAGER,]
+            return [UserGroup.INSPECTOR,UserGroup.SUPERVISOR,UserGroup.FLEET_MANAGER,UserGroup.OPERATIONS_MANAGER]
 
         if request.method == "POST":
             return [UserGroup.INSPECTOR,UserGroup.SUPERVISOR,]

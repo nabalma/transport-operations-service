@@ -119,6 +119,7 @@ class DefectPermission(BaseGroupPermission):
                 UserGroup.SUPERVISOR,
                 UserGroup.INSPECTOR,
                 UserGroup.FLEET_MANAGER,
+                UserGroup.OPERATIONS_MANAGER
             ]
 
         return [
