@@ -1,9 +1,10 @@
+from apps.accounts.constants import TripsMenu
 from apps.accounts.permissions import get_accessible_menus as resolve_menus
 from apps.trips.permissions import TripPermission
 
 # Associer chaque sous-menu à sa classe de permission.
 TRIPS_PERMISSIONS = {
-    "trips": TripPermission,
+    TripsMenu.TRIPS: TripPermission,
 }
 
 
