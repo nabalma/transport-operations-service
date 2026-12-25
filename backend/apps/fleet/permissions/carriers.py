@@ -14,6 +14,8 @@ class CarrierPermission(BaseGroupPermission):
                 UserGroup.SUPERVISOR,
                 UserGroup.INSPECTOR,
                 UserGroup.FLEET_MANAGER,
+                UserGroup.OPERATIONS_MANAGER,
+                UserGroup.TRIP_MANAGER,
             ]
 
         return [

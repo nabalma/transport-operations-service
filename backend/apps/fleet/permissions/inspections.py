@@ -26,6 +26,13 @@ class InspectionConfigurationPermission(BaseGroupPermission):
 
     def _get_allowed_groups(self, request, view):
         if request.method in SAFE_METHODS:
-            return [UserGroup.INSPECTOR,UserGroup.SUPERVISOR,UserGroup.FLEET_MANAGER,UserGroup.MANAGER]
+            return [
+                UserGroup.MANAGER,
+                UserGroup.SUPERVISOR,
+                UserGroup.FLEET_MANAGER,
+                UserGroup.INSPECTOR,
+                UserGroup.OPERATIONS_MANAGER,
+                UserGroup.TRIP_MANAGER,
+            ]
 
         return [UserGroup.SUPERVISOR,]

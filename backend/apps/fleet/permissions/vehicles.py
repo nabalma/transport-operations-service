@@ -32,7 +32,10 @@ class VehicleAgePolicyConfigurationPermission(BaseGroupPermission):
             return [
                 UserGroup.MANAGER,
                 UserGroup.SUPERVISOR,
-                UserGroup.FLEET_MANAGER
+                UserGroup.FLEET_MANAGER,
+                UserGroup.INSPECTOR,
+                UserGroup.OPERATIONS_MANAGER,
+                UserGroup.TRIP_MANAGER,
             ]
 
         return [

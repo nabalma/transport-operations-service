@@ -13,6 +13,8 @@ class DowntimePermission(BaseGroupPermission):
                 UserGroup.MANAGER,
                 UserGroup.FLEET_MANAGER,
                 UserGroup.INSPECTOR,
+                UserGroup.OPERATIONS_MANAGER,
+                UserGroup.TRIP_MANAGER,
             ]
 
         return [
@@ -29,6 +31,8 @@ class ReturnToServicePermission(BaseGroupPermission):
                 UserGroup.MANAGER,
                 UserGroup.FLEET_MANAGER,
                 UserGroup.INSPECTOR,
+                UserGroup.OPERATIONS_MANAGER,
+                UserGroup.TRIP_MANAGER,
             ]
 
         return [
