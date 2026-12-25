@@ -3,6 +3,51 @@
  * Do not edit manually.
  * OpenAPI spec version: 0.0.0
  */
+/**
+ * * `carriers` - carriers
+ * * `vehicles` - vehicles
+ * * `vehicle_documents` - vehicle_documents
+ * * `memberships` - memberships
+ * * `inspections` - inspections
+ * * `defects` - defects
+ * * `preventive_maintenance` - preventive_maintenance
+ * * `corrective_maintenance` - corrective_maintenance
+ * * `maintenance_history` - maintenance_history
+ * * `downtimes` - downtimes
+ * * `availability` - availability
+ * * `settings` - settings
+ */
+export type FleetEnum = (typeof FleetEnum)[keyof typeof FleetEnum];
+
+export const FleetEnum = {
+  carriers: 'carriers',
+  vehicles: 'vehicles',
+  vehicle_documents: 'vehicle_documents',
+  memberships: 'memberships',
+  inspections: 'inspections',
+  defects: 'defects',
+  preventive_maintenance: 'preventive_maintenance',
+  corrective_maintenance: 'corrective_maintenance',
+  maintenance_history: 'maintenance_history',
+  downtimes: 'downtimes',
+  availability: 'availability',
+  settings: 'settings',
+} as const;
+
+/**
+ * * `trips` - trips
+ */
+export type TripsEnum = (typeof TripsEnum)[keyof typeof TripsEnum];
+
+export const TripsEnum = {
+  trips: 'trips',
+} as const;
+
+export interface AccessibleMenus {
+  fleet?: FleetEnum[];
+  trips?: TripsEnum[];
+}
+
 export type BlankEnum = (typeof BlankEnum)[keyof typeof BlankEnum];
 
 export const BlankEnum = {
@@ -87,6 +132,17 @@ export const CreationSourceEnum = {
   USER: 'USER',
 } as const;
 
+/**
+ * * `fleet` - fleet
+ * * `trips` - trips
+ */
+export type ModulesEnum = (typeof ModulesEnum)[keyof typeof ModulesEnum];
+
+export const ModulesEnum = {
+  fleet: 'fleet',
+  trips: 'trips',
+} as const;
+
 export interface CurrentUser {
   readonly id: number;
   /** Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
@@ -94,7 +150,8 @@ export interface CurrentUser {
   readonly first_name: string;
   readonly last_name: string;
   readonly groups: readonly string[];
-  readonly modules: readonly string[];
+  readonly modules: readonly ModulesEnum[];
+  readonly menus: AccessibleMenus;
 }
 
 /**

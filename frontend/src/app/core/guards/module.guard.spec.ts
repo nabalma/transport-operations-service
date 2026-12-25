@@ -2,7 +2,8 @@ import { TestBed } from '@angular/core/testing';
 import { ActivatedRouteSnapshot, Router, RouterStateSnapshot } from '@angular/router';
 
 import { AuthService } from '@app/core/auth/auth.service';
-import type { CurrentUser } from '@app/api/orval/models';
+import type { CurrentUser, ModulesEnum } from '@app/api/orval/models';
+import { createFakeUser } from '@app/testing/fixtures/user.fixture';
 import { moduleGuard } from './module.guard';
 
 describe('moduleGuard', () => {
@@ -15,16 +16,11 @@ describe('moduleGuard', () => {
   };
 
   // Simuler un utilisateur connecté sans module par défaut.
-  const fakeUser: CurrentUser = {
-    id: 3,
-    username: 'fleet_manager',
-    first_name: '',
-    last_name: '',
-    groups: ['Fleet Manager'],
+  const fakeUser = createFakeUser({
     modules: [],
-  };
+  });
   // Exécuter le Guard pour le module demandé.
-  function executeGuard(moduleName: string) {
+  function executeGuard(moduleName: ModulesEnum) {
     const guard = moduleGuard(moduleName);
 
     return TestBed.runInInjectionContext(() =>
@@ -78,13 +74,14 @@ describe('moduleGuard', () => {
     expect(result).toEqual(router.createUrlTree(['/trips']));
   });
 
-  // Rediriger vers l’espace de travail si plusieurs autres modules sont accessibles.
-  it('should redirect to workspace when multiple modules are available', () => {
-    const router = TestBed.inject(Router);
-    currentUser = { ...fakeUser, modules: ['trips', 'drivers'] };
+  // Autoriser l'accès lorsque le module demandé fait partie des modules accessibles.
+  it('should allow access when the user has multiple modules including the requested one', () => {
+    currentUser = createFakeUser({
+      modules: ['fleet', 'trips'],
+    });
 
     const result = executeGuard('fleet');
 
-    expect(result).toEqual(router.createUrlTree(['/workspace']));
+    expect(result).toBe(true);
   });
 });

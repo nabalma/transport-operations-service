@@ -55,7 +55,42 @@
     "trips": "Trips"
   },
 
+  "menus": {
+    "title": "Menu",
+    "overview": "Overview",
+    "carriers": "Carriers",
+    "vehicles": "Vehicles",
+    "vehicle_documents": "Vehicle documents",
+    "memberships": "Memberships",
+    "inspections": "Inspections",
+    "defects": "Defects",
+    "maintenance": "Maintenance",
+    "preventive_maintenance": "Preventive maintenance",
+    "corrective_maintenance": "Corrective maintenance",
+    "maintenance_history": "Maintenance history",
+    "downtimes": "Downtime",
+    "availability": "Availability",
+    "settings": "Settings",
+    "trips": "Trip list"
+  },
+
   "breadcrumb": {
     "workspace": "Workspace"
+  },
+  "maintenance": {
+    "description": "Manage the fleet maintenance operations.",
+    "navigation": "Maintenance navigation",
+    "placeholder": "This page will be developed here."
+  },
+  "fleet": {
+    "dashboard": {
+      "title": "Fleet dashboard"
+    }
+  },
+  "trips": {
+    "dashboard": {
+      "title": "Trips dashboard"
+    },
+    "placeholder": "The trips list will be developed here."
   }
 }

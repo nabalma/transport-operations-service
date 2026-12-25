@@ -1,0 +1,26 @@
+<section class="maintenance-page">
+  <header class="page-header">
+    <div>
+      <h1>{{ 'menus.maintenance' | translate }}</h1>
+      <p>{{ 'maintenance.description' | translate }}</p>
+    </div>
+  </header>
+
+  <nav class="maintenance-tabs" [attr.aria-label]="'maintenance.navigation' | translate">
+    <a routerLink="preventive" routerLinkActive="active" ariaCurrentWhenActive="page">
+      {{ 'menus.preventive_maintenance' | translate }}
+    </a>
+
+    <a routerLink="corrective" routerLinkActive="active" ariaCurrentWhenActive="page">
+      {{ 'menus.corrective_maintenance' | translate }}
+    </a>
+
+    <a routerLink="history" routerLinkActive="active" ariaCurrentWhenActive="page">
+      {{ 'menus.maintenance_history' | translate }}
+    </a>
+  </nav>
+
+  <section class="maintenance-content">
+    <router-outlet />
+  </section>
+</section>

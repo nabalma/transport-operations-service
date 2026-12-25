@@ -11,6 +11,8 @@ import type { CurrentUser } from '@app/api/orval/models';
 import { Router } from '@angular/router';
 import { vi } from 'vitest';
 
+import { createFakeUser } from '@app/testing/fixtures/user.fixture';
+
 describe('Login', () => {
   let component: Login;
   let fixture: ComponentFixture<Login>;
@@ -20,14 +22,11 @@ describe('Login', () => {
   let submitButton: HTMLButtonElement;
 
   // Simuler un utilisateur connecté ayant accès au module Fleet.
-  const fakeUser: CurrentUser = {
+  const fakeUser = createFakeUser({
     id: 3,
-    username: 'fleet_manager',
     first_name: '',
     last_name: '',
-    groups: ['Fleet Manager'],
-    modules: ['fleet'],
-  };
+  });
 
   // Simuler la navigation pendant les tests.
   const fakeRouter = {

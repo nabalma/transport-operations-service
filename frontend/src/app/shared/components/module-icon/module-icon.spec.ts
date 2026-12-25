@@ -1,5 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ModuleIcon } from './module-icon';
+import { By } from '@angular/platform-browser';
+import { LucideDynamicIcon } from '@lucide/angular';
+import { MODULE_ICONS, DEFAULT_MODULE_ICON } from '@app/core/constants/modules';
 
 describe('ModuleIcon', () => {
   let component: ModuleIcon;
@@ -20,20 +23,30 @@ describe('ModuleIcon', () => {
     expect(component).toBeTruthy();
   });
 
+  // Vérifier l'affichage du camion-citerne personnalisé.
+  it('should display the tanker truck for the fleet module', () => {
+    fixture.componentRef.setInput('module', 'fleet');
+    fixture.detectChanges();
+
+    const element: HTMLElement = fixture.nativeElement;
+
+    expect(element.querySelector('app-tanker-truck')).not.toBeNull();
+  });
+
+  // Vérifier les icônes Lucide des différents modules.
   it.each([
-    ['fleet', 'app-tanker-truck'],
-    ['trips', 'svg[lucideRoute]'],
-    ['drivers', 'svg[lucideIdCard]'],
-    ['customers', 'svg[lucideUsers]'],
-    ['documents', 'svg[lucideFolderOpen]'],
-    ['finance', 'svg[lucideWallet]'],
-    ['hsse', 'svg[lucideHardHat]'],
-    ['compliance', 'svg[lucideShieldCheck]'],
-    ['audit', 'svg[lucideFileSearch]'],
-    ['organization', 'svg[lucideNetwork]'],
-    ['accounts', 'svg[lucideUserRoundCog]'],
-    ['unknown', 'svg[lucideLayoutGrid]'],
-  ])('should display the correct icon for the %s module', (module, selector) => {
+    ['trips', MODULE_ICONS.trips],
+    ['drivers', MODULE_ICONS.drivers],
+    ['customers', MODULE_ICONS.customers],
+    ['documents', MODULE_ICONS.documents],
+    ['finance', MODULE_ICONS.finance],
+    ['hsse', MODULE_ICONS.hsse],
+    ['compliance', MODULE_ICONS.compliance],
+    ['audit', MODULE_ICONS.audit],
+    ['organization', MODULE_ICONS.organization],
+    ['accounts', MODULE_ICONS.accounts],
+    ['unknown', DEFAULT_MODULE_ICON],
+  ] as const)('should display the configured icon for the %s module', (module, expectedIcon) => {
     // Arrange
     fixture.componentRef.setInput('module', module);
 
@@ -41,7 +54,9 @@ describe('ModuleIcon', () => {
     fixture.detectChanges();
 
     // Assert
-    const element: HTMLElement = fixture.nativeElement;
-    expect(element.querySelector(selector)).not.toBeNull();
+    const icon = fixture.debugElement.query(By.directive(LucideDynamicIcon));
+
+    expect(icon).not.toBeNull();
+    expect(icon.injector.get(LucideDynamicIcon).lucideIcon()).toBe(expectedIcon);
   });
 });

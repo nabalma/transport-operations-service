@@ -4,6 +4,7 @@ import { ActivatedRouteSnapshot, Router, RouterStateSnapshot } from '@angular/ro
 import { AuthService } from '@app/core/auth/auth.service';
 import type { CurrentUser } from '@app/api/orval/models';
 import { guestGuard } from './guest.guard';
+import { createFakeUser } from '@app/testing/fixtures/user.fixture';
 
 describe('guestGuard', () => {
   // Représenter l'utilisateur actuellement connecté.
@@ -15,14 +16,9 @@ describe('guestGuard', () => {
   };
 
   // Simuler un utilisateur connecté sans module par défaut.
-  const fakeUser: CurrentUser = {
-    id: 3,
-    username: 'fleet_manager',
-    first_name: '',
-    last_name: '',
-    groups: ['Fleet Manager'],
+  const fakeUser = createFakeUser({
     modules: [],
-  };
+  });
 
   // Exécuter le Guard dans l'environnement de test Angular.
   function executeGuard() {

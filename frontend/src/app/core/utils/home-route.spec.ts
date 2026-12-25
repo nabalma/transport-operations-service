@@ -12,7 +12,7 @@ describe('getHomeRoute', () => {
   });
 
   // Rediriger vers l’espace de travail lorsque plusieurs modules sont accessibles.
-  it('should return the modules page when multiple modules are available', () => {
-    expect(getHomeRoute(['fleet', 'finance'])).toBe('/workspace');
+  it('should return workspace when multiple modules are available', () => {
+    expect(getHomeRoute(['fleet', 'trips'])).toBe('/workspace');
   });
 });

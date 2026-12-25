@@ -18,6 +18,9 @@ export class AuthService {
   // Récupérer les modules accessibles à l'utilisateur.
   readonly modules = computed(() => this.user()?.modules ?? []);
 
+  // Récupérer les menus accessibles à l'utilisateur.
+  readonly menus = computed<CurrentUser['menus']>(() => this.user()?.menus ?? {});
+
   // Vérifier si l'utilisateur possède plusieurs modules.
   readonly hasMultipleModules = computed(() => this.modules().length > 1);
 

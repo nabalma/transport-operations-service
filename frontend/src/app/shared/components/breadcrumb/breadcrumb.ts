@@ -19,9 +19,8 @@ export class Breadcrumb {
   private readonly authService = inject(AuthService);
   private readonly navigationService = inject(NavigationService);
 
-  private readonly modules = this.authService.modules;
+  private readonly activeModule = this.navigationService.activeModule;
   private readonly hasMultipleModules = this.authService.hasMultipleModules;
-  private readonly segments = this.navigationService.segments;
 
   protected readonly items = computed<BreadcrumbItem[]>(() => {
     const items: BreadcrumbItem[] = [];
@@ -33,9 +32,9 @@ export class Breadcrumb {
       });
     }
 
-    const module = this.segments()[0];
+    const module = this.activeModule();
 
-    if (module && this.modules().includes(module)) {
+    if (module) {
       items.push({
         label: `modules.${module}`,
         url: `/${module}`,

@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TripsDashboard } from './trips-dashboard';
+import { provideTranslateService } from '@ngx-translate/core';
 
 describe('TripsDashboard', () => {
   let component: TripsDashboard;
@@ -8,6 +9,7 @@ describe('TripsDashboard', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [TripsDashboard],
+      providers: [provideTranslateService()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(TripsDashboard);
