@@ -1,25 +1,36 @@
 from django.contrib.auth import authenticate, login
 from rest_framework.exceptions import ValidationError
 
-from apps.fleet.services.permissions import can_access_fleet
-from apps.trips.services.permissions import can_access_trips
+from apps.accounts.constants import Module
+from apps.fleet.services.permissions import (
+    get_accessible_menus as get_accessible_fleet_menus,
+)
+from apps.trips.services.permissions import (
+    get_accessible_menus as get_accessible_trips_menus,
+)
 
-# Associer chaque module à sa fonction de vérification d'accès.
-MODULE_ACCESS_CHECKS = {
-    "fleet": can_access_fleet,
-    "trips": can_access_trips,
+# Associer chaque module à sa fonction de récupération des menus accessibles.
+MODULE_MENU_RESOLVERS = {
+    Module.FLEET: get_accessible_fleet_menus,
+    Module.TRIPS: get_accessible_trips_menus,
 }
 
+# Récupérer les menus accessibles pour chaque module.
+def get_accessible_menus(user):
+    menus = {}
 
-# Récupérer les modules accessibles à l'utilisateur.
+    for module, get_menus in MODULE_MENU_RESOLVERS.items():
+        accessible_menus = get_menus(user)
+
+        if accessible_menus:
+            menus[module] = accessible_menus
+
+    return menus
+
+
+# Déduire les modules accessibles à partir des menus.
 def get_accessible_modules(user):
-    modules = []
-
-    for name, can_access in MODULE_ACCESS_CHECKS.items():
-        if can_access(user):
-            modules.append(name)
-
-    return modules
+    return list(get_accessible_menus(user))
 
 
 # Vérifier les identifiants et ouvrir la session de l'utilisateur.

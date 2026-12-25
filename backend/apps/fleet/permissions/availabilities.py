@@ -13,6 +13,8 @@ class VehicleAvailabilityEvaluationPermission(BaseGroupPermission):
                 UserGroup.MANAGER,
                 UserGroup.FLEET_MANAGER,
                 UserGroup.INSPECTOR,
+                UserGroup.OPERATIONS_MANAGER,
+                UserGroup.TRIP_MANAGER,
             ]
 
         return [
@@ -34,6 +36,8 @@ class VehicleAvailabilityEvaluationReasonPermission(BaseGroupPermission):
                 UserGroup.MANAGER,
                 UserGroup.FLEET_MANAGER,
                 UserGroup.INSPECTOR,
+                UserGroup.OPERATIONS_MANAGER,
+                UserGroup.TRIP_MANAGER,
             ]
 
         return [

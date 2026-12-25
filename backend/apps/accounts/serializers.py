@@ -1,9 +1,26 @@
 from django.contrib.auth import get_user_model
 from rest_framework import serializers
 
-from .services import get_accessible_modules
+from .constants import MODULE_MENU_CATALOGS, Module
+from .services import get_accessible_menus
 
 User = get_user_model()
+
+# Décrire les menus possibles pour chaque module.
+class AccessibleMenusSerializer(serializers.Serializer):
+
+    def get_fields(self):
+        fields = {}
+
+        for module, menu_catalog in MODULE_MENU_CATALOGS.items():
+            fields[module.value] = serializers.ListField(
+                child=serializers.ChoiceField(
+                    choices=[menu.value for menu in menu_catalog],
+                ),
+                required=False,
+            )
+
+        return fields
 
 # Informations de l'utilisateur actuellement connecté.
 class CurrentUserSerializer(serializers.ModelSerializer):
@@ -13,10 +30,25 @@ class CurrentUserSerializer(serializers.ModelSerializer):
         read_only=True,
         slug_field="name",
     )
-    modules = serializers.SerializerMethodField()
-    # Récupérer les modules accessibles à l'utilisateur connecté.
-    def get_modules(self, obj) -> list[str]:
-        return get_accessible_modules(obj)
+
+    modules = serializers.ListField(
+        child=serializers.ChoiceField(
+            choices=[module.value for module in Module],
+        ),
+        read_only=True,
+    )
+
+    menus = AccessibleMenusSerializer(read_only=True)
+
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        menus = get_accessible_menus(instance)
+
+        data["modules"] = list(menus)
+        data["menus"] = menus
+
+        return data
+
     class Meta:
         model = User
         fields = [
@@ -26,6 +58,7 @@ class CurrentUserSerializer(serializers.ModelSerializer):
             "last_name",
             "groups",
             "modules",
+            "menus",
         ]
         read_only_fields = fields
 
