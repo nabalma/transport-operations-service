@@ -1,15 +1,15 @@
 from django.contrib.auth import authenticate, login
 from rest_framework.exceptions import ValidationError
 
+from apps.accounts.constants import Module
 from apps.fleet.services.permissions import can_access_fleet
 from apps.trips.services.permissions import can_access_trips
 
 # Associer chaque module à sa fonction de vérification d'accès.
 MODULE_ACCESS_CHECKS = {
-    "fleet": can_access_fleet,
-    "trips": can_access_trips,
+    Module.FLEET: can_access_fleet,
+    Module.TRIPS: can_access_trips,
 }
-
 
 # Récupérer les modules accessibles à l'utilisateur.
 def get_accessible_modules(user):
