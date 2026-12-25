@@ -10,6 +10,8 @@ import { HTTP_ERRORS } from '@app/core/constants/http-errors';
 
 import type { CurrentUser } from '@app/api/orval/models';
 
+import { createFakeUser } from '@app/testing/fixtures/user.fixture';
+
 describe('NoAccess', () => {
   let component: NoAccess;
   let fixture: ComponentFixture<NoAccess>;
@@ -17,14 +19,13 @@ describe('NoAccess', () => {
   let refreshButton: HTMLButtonElement;
 
   // Simuler un utilisateur connecté sans module accessible.
-  const fakeUser: CurrentUser = {
-    id: 1,
+  const fakeUser = createFakeUser({
     username: 'admin1234',
     first_name: '',
     last_name: '',
     groups: [],
     modules: [],
-  };
+  });
 
   // Définir la réponse simulée du backend.
   let refreshResponse: Observable<CurrentUser | null>;

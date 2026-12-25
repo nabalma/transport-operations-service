@@ -5,6 +5,8 @@ import { AuthService } from '@app/core/auth/auth.service';
 import type { CurrentUser } from '@app/api/orval/models';
 import { authGuard } from './auth.guard';
 
+import { createFakeUser } from '@app/testing/fixtures/user.fixture';
+
 describe('authGuard', () => {
   // Représenter l'utilisateur actuellement connecté.
   let currentUser: CurrentUser | null;
@@ -32,14 +34,7 @@ describe('authGuard', () => {
   // Autoriser la navigation lorsque l'utilisateur est connecté.
   it('should allow access when the user is authenticated', () => {
     // Arrange
-    currentUser = {
-      id: 3,
-      username: 'fleet_manager',
-      first_name: '',
-      last_name: '',
-      groups: ['Fleet Manager'],
-      modules: ['fleet'],
-    };
+    currentUser = createFakeUser();
 
     // Act
     const result = executeGuard();

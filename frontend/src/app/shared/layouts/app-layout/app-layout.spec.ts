@@ -12,24 +12,19 @@ import { AuthService } from '@app/core/auth/auth.service';
 
 import type { CurrentUser } from '@app/api/orval/models';
 
+import { createFakeUser } from '@app/testing/fixtures/user.fixture';
+
 describe('AppLayout', () => {
   let component: AppLayout;
   let fixture: ComponentFixture<AppLayout>;
 
   // Simuler un utilisateur connecté.
-  const fakeUser: CurrentUser = {
-    id: 3,
-    username: 'fleet_manager',
-    first_name: 'Robert',
-    last_name: 'Desmarais',
-    groups: ['Fleet Manager'],
-    modules: ['fleet'],
-  };
+  const fakeUser = createFakeUser({ id: 3 });
 
   let fakeAuthService: ReturnType<typeof createAuthServiceMock>;
 
   // Modifier les modules accessibles à l'utilisateur.
-  function setModules(modules: string[]): void {
+  function setModules(modules: CurrentUser['modules']): void {
     fakeAuthService.user.set({
       ...fakeUser,
       modules,

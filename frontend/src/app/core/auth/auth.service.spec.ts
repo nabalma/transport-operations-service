@@ -8,6 +8,8 @@ import { AuthService } from './auth.service';
 
 import { HTTP_ERRORS } from '@app/core/constants/http-errors';
 
+import { createFakeUser } from '@app/testing/fixtures/user.fixture';
+
 describe('AuthService', () => {
   let service: AuthService;
   let httpTesting: HttpTestingController;
@@ -19,14 +21,11 @@ describe('AuthService', () => {
   };
 
   // Simuler les informations retournées par Django.
-  const currentUser: CurrentUser = {
+  const currentUser = createFakeUser({
     id: 3,
-    username: 'fleet_manager',
     first_name: '',
     last_name: '',
-    groups: ['Fleet Manager'],
-    modules: ['fleet'],
-  };
+  });
 
   // Préparer l'environnement avant chaque test.
   beforeEach(() => {

@@ -9,6 +9,8 @@ import { AuthService } from '@app/core/auth/auth.service';
 import { createAuthServiceMock } from '@app/testing/mocks/auth-service.mock';
 import type { CurrentUser } from '@app/api/orval/models';
 
+import { createFakeUser } from '@app/testing/fixtures/user.fixture';
+
 // Créer une page temporaire pour tester la navigation.
 @Component({
   template: '',
@@ -24,17 +26,15 @@ describe('Breadcrumb', () => {
   let fakeAuthService: ReturnType<typeof createAuthServiceMock>;
 
   // Simuler un utilisateur disposant de plusieurs modules.
-  const fakeUser: CurrentUser = {
+  const fakeUser = createFakeUser({
     id: 3,
     username: 'operations_manager',
-    first_name: 'Robert',
-    last_name: 'Desmarais',
     groups: ['Operations Manager'],
     modules: ['fleet', 'trips'],
-  };
+  });
 
   // Modifier les modules accessibles à l'utilisateur.
-  function setModules(modules: string[]): void {
+  function setModules(modules: CurrentUser['modules']): void {
     fakeAuthService.user.set({
       ...fakeUser,
       modules,

@@ -11,6 +11,8 @@ import { HTTP_ERRORS } from '@app/core/constants/http-errors';
 
 import type { CurrentUser } from '@app/api/orval/models';
 
+import { createFakeUser } from '@app/testing/fixtures/user.fixture';
+
 describe('UserMenu', () => {
   let component: UserMenu;
   let fixture: ComponentFixture<UserMenu>;
@@ -18,14 +20,7 @@ describe('UserMenu', () => {
   let menuButton: HTMLButtonElement;
 
   // Simuler un utilisateur connecté.
-  const fakeUser: CurrentUser = {
-    id: 3,
-    username: 'fleet_manager',
-    first_name: 'Robert',
-    last_name: 'Desmarais',
-    groups: ['Fleet Manager'],
-    modules: ['fleet'],
-  };
+  const fakeUser = createFakeUser({ id: 3 });
 
   // Simuler la réponse du backend lors de la déconnexion.
   let logoutResponse: Observable<void>;
