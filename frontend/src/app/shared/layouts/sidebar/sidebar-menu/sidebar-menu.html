@@ -1,0 +1,31 @@
+@if (moduleConfig(); as config) {
+  <p class="menu-label">{{ 'menus.title' | translate }}</p>
+
+  <ul>
+    <li>
+      <a
+        class="menu-item"
+        [routerLink]="config.route"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+      >
+        <svg [lucideIcon]="overview.icon" aria-hidden="true"></svg>
+        <span>{{ overview.label | translate }}</span>
+      </a>
+    </li>
+    @for (menu of menuItems(); track menu[0]) {
+      <li [title]="menu[1].label | translate">
+        <a
+          class="menu-item"
+          [routerLink]="menu[1].route"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+        >
+          <svg [lucideIcon]="menu[1].icon" aria-hidden="true"></svg>
+          <span>{{ menu[1].label | translate }}</span>
+        </a>
+      </li>
+    }
+  </ul>
+}
