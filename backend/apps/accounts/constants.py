@@ -42,3 +42,10 @@ class FleetMenu(StrEnum):
 # Identifiants des menus du module Trajets.
 class TripsMenu(StrEnum):
     TRIPS = "trips"
+
+
+# Associer chaque module à son catalogue complet de menus.
+MODULE_MENU_CATALOGS = {
+    Module.FLEET: FleetMenu,
+    Module.TRIPS: TripsMenu,
+}
