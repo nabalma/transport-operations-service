@@ -21,6 +21,7 @@ class CarrierStatus(models.TextChoices):
 # -------------------------------------------------------------------
 class VehicleStatus(models.TextChoices):
     AWAITING_FLEET_ENTRY = "AWAITING_FLEET_ENTRY", "Awaiting fleet entry"
+    ENTRY_REJECTED = "ENTRY_REJECTED", "Entry rejected"
     ACTIVE = "ACTIVE", "Active"
     INACTIVE = "INACTIVE", "Inactive"
     OUT_OF_SERVICE = "OUT_OF_SERVICE", "Out of service"
