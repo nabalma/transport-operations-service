@@ -9,18 +9,18 @@ from apps.fleet.serializers import CarrierSerializer
 from .mixins import AuditUserMixin, SoftDeleteMixin
 
 
-class CarrierViewSet(AuditUserMixin,SoftDeleteMixin,ModelViewSet):
-   queryset = Carrier.objects.annotate(
-    vehicle_count=Count(
-        "vehicles",
-        filter=Q(
-            vehicles__is_deleted=False,
-            vehicles__status__in=[
-                VehicleStatus.ACTIVE,
-                VehicleStatus.AWAITING_FLEET_ENTRY,
+class CarrierViewSet(AuditUserMixin, SoftDeleteMixin, ModelViewSet):
+    queryset = Carrier.objects.filter(is_deleted=False).annotate(
+        vehicle_count=Count(
+            "vehicles",
+            filter=Q(
+                vehicles__is_deleted=False,
+                vehicles__status__in=[
+                    VehicleStatus.ACTIVE,
+                    VehicleStatus.AWAITING_FLEET_ENTRY,
                 ],
             ),
         )
     )
-   serializer_class = CarrierSerializer
-   permission_classes = [CarrierPermission]
+    serializer_class = CarrierSerializer
+    permission_classes = [CarrierPermission]
