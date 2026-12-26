@@ -24,6 +24,6 @@ describe('Carriers', () => {
   it('should display the carriers title', () => {
     const element: HTMLElement = fixture.nativeElement;
 
-    expect(element.querySelector('h2')?.textContent).toContain('fleet.carriers.title');
+    expect(element.querySelector('h1')?.textContent).toContain('fleet.carriers.title');
   });
 });
