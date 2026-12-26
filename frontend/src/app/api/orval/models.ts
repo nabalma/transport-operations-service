@@ -67,6 +67,7 @@ export const CarrierStatusEnum = {
 
 export interface Carrier {
   readonly id: string;
+  readonly vehicle_count: number;
   readonly created_at: string;
   readonly updated_at: string;
   is_deleted?: boolean;
@@ -963,6 +964,7 @@ export interface MaintenanceWorkOrderItemCreateInput {
 
 export interface PatchedCarrier {
   readonly id?: string;
+  readonly vehicle_count?: number;
   readonly created_at?: string;
   readonly updated_at?: string;
   is_deleted?: boolean;
@@ -1692,6 +1694,7 @@ export interface VehicleDocumentSummary {
 
 /**
  * * `AWAITING_FLEET_ENTRY` - Awaiting fleet entry
+ * * `ENTRY_REJECTED` - Entry rejected
  * * `ACTIVE` - Active
  * * `INACTIVE` - Inactive
  * * `OUT_OF_SERVICE` - Out of service
@@ -1700,6 +1703,7 @@ export type VehicleStatusEnum = (typeof VehicleStatusEnum)[keyof typeof VehicleS
 
 export const VehicleStatusEnum = {
   AWAITING_FLEET_ENTRY: 'AWAITING_FLEET_ENTRY',
+  ENTRY_REJECTED: 'ENTRY_REJECTED',
   ACTIVE: 'ACTIVE',
   INACTIVE: 'INACTIVE',
   OUT_OF_SERVICE: 'OUT_OF_SERVICE',

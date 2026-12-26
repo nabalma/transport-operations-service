@@ -40,6 +40,18 @@
       "network": "Impossible de joindre le serveur. Vérifiez votre connexion Internet.",
       "server": "Le serveur est temporairement indisponible. Veuillez réessayer plus tard.",
       "unexpected": "Une erreur inattendue est survenue. Veuillez réessayer."
+    },
+    "status": {
+      "ACTIVE": "Actif",
+      "INACTIVE": "Inactif",
+      "ENTRY_REJECTED": "Entrée refusée",
+      "OPEN": "Ouvert",
+      "IN_PROGRESS": "En cours",
+      "CLOSED": "Fermé",
+      "PENDING": "En attente",
+      "APPROVED": "Approuvé",
+      "CANCELLED": "Annulé",
+      "AWAITING_FLEET_ENTRY": "En attente d’entrée"
     }
   },
 

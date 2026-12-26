@@ -300,26 +300,16 @@ tbody tr:last-child td {
   border-bottom: 0;
 }
 
-.status-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  min-height: 28px;
-  padding: 0.25rem 0.7rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-.status-active {
-  background-color: color-mix(in srgb, var(--color-primary) 15%, transparent);
-  color: var(--color-primary);
+.status-inactive {
+  background-color: var(--bg-error);
+  color: var(--text-error);
+  border: 1px solid var(--border-error);
 
   &::before {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background-color: var(--color-primary);
+    background-color: var(--text-error);
     content: '';
   }
 }
