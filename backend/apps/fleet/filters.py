@@ -1,6 +1,6 @@
 import django_filters
 
-from apps.fleet.models import Vehicle
+from apps.fleet.models import Carrier, Vehicle
 
 #============================
 # VEHICLES
@@ -16,3 +16,12 @@ class VehicleFilter(django_filters.FilterSet):
             #En cas de plusieurs filtres    #?id=ecdo-4856-rts&carrier=edsc-4589-edolu    
           
         }
+        
+
+class CarrierFilter(django_filters.FilterSet):
+    class Meta:
+        model = Carrier
+        fields = {
+            "name": ["icontains"],
+            "status": ["exact"],
+        }       

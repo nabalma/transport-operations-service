@@ -1,7 +1,9 @@
 from django.db.models import Count, Q
+from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.viewsets import ModelViewSet
 
 from apps.fleet.constants import VehicleStatus
+from apps.fleet.filters import CarrierFilter
 from apps.fleet.models import Carrier
 from apps.fleet.permissions import CarrierPermission
 from apps.fleet.serializers import CarrierSerializer
@@ -24,3 +26,5 @@ class CarrierViewSet(AuditUserMixin, SoftDeleteMixin, ModelViewSet):
     )
     serializer_class = CarrierSerializer
     permission_classes = [CarrierPermission]
+    filter_backends = [DjangoFilterBackend]
+    filterset_class = CarrierFilter
