@@ -1,2 +1,11 @@
 <app-module-selector />
-<app-sidebar-menu />
+
+<div class="sidebar-menu-container">
+  <app-sidebar-menu />
+</div>
+
+@if (activeModuleConfig(); as config) {
+  <div class="sidebar-illustration">
+    <img [src]="config.illustration" alt="" aria-hidden="true" />
+  </div>
+}
