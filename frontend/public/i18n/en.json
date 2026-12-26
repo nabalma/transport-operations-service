@@ -84,12 +84,12 @@
   },
   "fleet": {
     "dashboard": {
-      "title": "Fleet Module"
+      "title": "Fleet - Module"
     }
   },
   "trips": {
     "dashboard": {
-      "title": "Trips Module"
+      "title": "Trips - Module"
     },
     "placeholder": "The trips list will be developed here."
   }
