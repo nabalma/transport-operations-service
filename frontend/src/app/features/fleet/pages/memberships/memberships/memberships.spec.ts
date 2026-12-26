@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Memberships } from './memberships';
+import { provideTranslateService } from '@ngx-translate/core';
 
 describe('Memberships', () => {
   let component: Memberships;
@@ -8,6 +9,7 @@ describe('Memberships', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Memberships],
+      providers: [provideTranslateService()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Memberships);
@@ -17,5 +19,10 @@ describe('Memberships', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+  it('should display the memberships title', () => {
+    const element: HTMLElement = fixture.nativeElement;
+
+    expect(element.querySelector('h2')?.textContent).toContain('fleet.memberships.title');
   });
 });

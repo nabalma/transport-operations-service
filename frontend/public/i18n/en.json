@@ -82,9 +82,48 @@
     "navigation": "Maintenance navigation",
     "placeholder": "This page will be developed here."
   },
+  "workspace": {
+    "placeholder": "Workspace"
+  },
   "fleet": {
     "dashboard": {
       "title": "Fleet - Module"
+    },
+    "carriers": {
+      "title": "Carriers",
+      "placeholder": "This page will be developed here."
+    },
+    "vehicles": {
+      "title": "Vehicle list",
+      "placeholder": "The vehicle page will be developed here."
+    },
+    "vehicleDocuments": {
+      "title": "Vehicle documents",
+      "placeholder": "The vehicle documents page will be developed here."
+    },
+    "memberships": {
+      "title": "Memberships",
+      "placeholder": "The memberships page will be developed here."
+    },
+    "inspections": {
+      "title": "Inspections",
+      "placeholder": "The inspections page will be developed here."
+    },
+    "defects": {
+      "title": "Defects",
+      "placeholder": "The defects page will be developed here."
+    },
+    "downtimes": {
+      "title": "Downtime",
+      "placeholder": "The downtime page will be developed here."
+    },
+    "availability": {
+      "title": "Availability",
+      "placeholder": "The availability page will be developed here."
+    },
+    "settings": {
+      "title": "Vehicle operations settings",
+      "placeholder": "The settings page will be developed here."
     }
   },
   "trips": {
