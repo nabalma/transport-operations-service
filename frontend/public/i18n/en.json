@@ -91,7 +91,25 @@
     },
     "carriers": {
       "title": "Carriers",
-      "placeholder": "This page will be developed here."
+      "description": "Manage carriers and their associated fleets.",
+      "create": "New carrier",
+      "placeholder": "This page will be developed here.",
+      "stats": {
+        "carriers": "carriers",
+        "vehicles": "associated vehicles"
+      },
+      "search": "Search for a carrier",
+      "allStatuses": "All statuses",
+      "table": {
+        "carrier": "Carrier",
+        "phone": "Phone",
+        "email": "Email",
+        "status": "Status",
+        "vehicles": "Vehicles",
+        "updatedAt": "Last update",
+        "actions": "Actions",
+        "active": "Active"
+      }
     },
     "vehicles": {
       "title": "Vehicle list",

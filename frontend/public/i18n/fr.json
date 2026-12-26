@@ -91,7 +91,25 @@
     },
     "carriers": {
       "title": "Transporteurs",
-      "placeholder": "Cette page sera développée ici."
+      "description": "Gérez les transporteurs et leurs flottes associées.",
+      "create": "Nouveau transporteur",
+      "placeholder": "Cette page sera développée ici.",
+      "stats": {
+        "carriers": "transporteurs",
+        "vehicles": "véhicules associés"
+      },
+      "search": "Rechercher un transporteur",
+      "allStatuses": "Tous les statuts",
+      "table": {
+        "carrier": "Transporteur",
+        "phone": "Téléphone",
+        "email": "Courriel",
+        "status": "Statut",
+        "vehicles": "Véhicules",
+        "updatedAt": "Dernière mise à jour",
+        "actions": "Actions",
+        "active": "Actif"
+      }
     },
     "vehicles": {
       "title": "Liste des véhicules",
