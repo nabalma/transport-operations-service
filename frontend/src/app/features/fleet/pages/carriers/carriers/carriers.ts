@@ -6,9 +6,9 @@ import {
   LucideEye,
   LucidePlus,
   LucideSearch,
+  LucideChevronDown,
 } from '@lucide/angular';
 import { TankerTruck } from '@app/shared/icons/tanker-truck/tanker-truck';
-import { LucideChevronDown } from '@lucide/angular';
 import { DropdownDirective } from '@app/shared/directives/dropdown/dropdown.directive';
 
 @Component({
