@@ -1,2 +1,140 @@
-<h2>{{ 'fleet.carriers.title' | translate }}</h2>
-<p>{{ 'fleet.carriers.placeholder' | translate }}</p>
+<section class="page-header">
+  <div>
+    <h1>{{ 'fleet.carriers.title' | translate }}</h1>
+    <p>{{ 'fleet.carriers.description' | translate }}</p>
+  </div>
+
+  <button type="button" class="primary-action">
+    <svg lucidePlus aria-hidden="true"></svg>
+    {{ 'fleet.carriers.create' | translate }}
+  </button>
+</section>
+
+<section class="stats-grid">
+  <article class="stat-card">
+    <svg lucideBuilding class="stat-icon stat-icon-building" aria-hidden="true"></svg>
+    <div>
+      <span class="stat-value">2</span>
+      <span class="stat-label">
+        {{ 'fleet.carriers.stats.carriers' | translate }}
+      </span>
+    </div>
+  </article>
+
+  <article class="stat-card">
+    <app-tanker-truck class="stat-icon stat-icon-truck" />
+
+    <div>
+      <span class="stat-value">11</span>
+      <span class="stat-label">
+        {{ 'fleet.carriers.stats.vehicles' | translate }}
+      </span>
+    </div>
+  </article>
+</section>
+
+<section class="filters">
+  <label class="search-field">
+    <svg lucideSearch aria-hidden="true"></svg>
+
+    <span class="visually-hidden">
+      {{ 'fleet.carriers.search' | translate }}
+    </span>
+
+    <input type="search" [placeholder]="'fleet.carriers.search' | translate" />
+  </label>
+
+  <div appDropdown #statusMenu="dropdown" class="status-dropdown">
+    <button
+      #statusTrigger
+      type="button"
+      class="status-trigger"
+      (click)="statusMenu.toggle(statusTrigger)"
+      [attr.aria-expanded]="statusMenu.isOpen()"
+    >
+      <span>{{ 'fleet.carriers.allStatuses' | translate }}</span>
+
+      <svg
+        lucideChevronDown
+        class="status-chevron"
+        [class.open]="statusMenu.isOpen()"
+        aria-hidden="true"
+      ></svg>
+    </button>
+
+    @if (statusMenu.isOpen()) {
+      <div class="status-options">
+        <button type="button" class="status-option" (click)="statusMenu.close()">
+          {{ 'fleet.carriers.allStatuses' | translate }}
+        </button>
+
+        <button type="button" class="status-option" (click)="statusMenu.close()">Actif</button>
+
+        <button type="button" class="status-option" (click)="statusMenu.close()">Inactif</button>
+      </div>
+    }
+  </div>
+</section>
+<section class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>{{ 'fleet.carriers.table.carrier' | translate }}</th>
+        <th>{{ 'fleet.carriers.table.phone' | translate }}</th>
+        <th>{{ 'fleet.carriers.table.email' | translate }}</th>
+        <th>{{ 'fleet.carriers.table.status' | translate }}</th>
+        <th>{{ 'fleet.carriers.table.vehicles' | translate }}</th>
+        <th>{{ 'fleet.carriers.table.updatedAt' | translate }}</th>
+        <th>{{ 'fleet.carriers.table.actions' | translate }}</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td>TransPétrole</td>
+        <td>+221 77 000 00 00</td>
+        <td>contact@transpetrole.example</td>
+        <td>
+          <span class="status-badge status-active">
+            {{ 'fleet.carriers.table.active' | translate }}
+          </span>
+        </td>
+        <td>7</td>
+        <td>15 janvier 2026</td>
+        <td class="actions-cell">
+          <button type="button" class="view-action">
+            <svg lucideEye aria-hidden="true"></svg>
+            <span>Voir</span>
+          </button>
+
+          <button type="button" class="more-action" aria-label="Plus d’actions">
+            <svg lucideEllipsis aria-hidden="true"></svg>
+          </button>
+        </td>
+      </tr>
+
+      <tr>
+        <td>PétroLog</td>
+        <td>+221 78 000 00 00</td>
+        <td>contact@petrolog.example</td>
+        <td>
+          <span class="status-badge status-active">
+            {{ 'fleet.carriers.table.active' | translate }}
+          </span>
+        </td>
+        <td>4</td>
+        <td>12 janvier 2026</td>
+        <td class="actions-cell">
+          <button type="button" class="view-action">
+            <svg lucideEye aria-hidden="true"></svg>
+            <span>Voir</span>
+          </button>
+
+          <button type="button" class="more-action" aria-label="Plus d’actions">
+            <svg lucideEllipsis aria-hidden="true"></svg>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
