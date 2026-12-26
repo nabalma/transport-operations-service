@@ -83,12 +83,12 @@
   },
   "fleet": {
     "dashboard": {
-      "title": "Tableau de bord Flotte"
+      "title": "Module - Flotte"
     }
   },
   "trips": {
     "dashboard": {
-      "title": "Tableau de bord des trajets"
+      "title": "Module - Trajets"
     },
     "placeholder": "La liste des trajets sera développée ici."
   }
