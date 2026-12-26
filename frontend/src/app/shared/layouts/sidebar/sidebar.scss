@@ -1,7 +1,31 @@
 :host {
-  display: block;
+  display: flex;
+  flex-direction: column;
   width: 250px;
+  height: 100%;
+  min-height: 0;
   flex-shrink: 0;
   background-color: var(--bg-surface);
   border-right: 1px solid var(--border-color);
+}
+
+.sidebar-menu-container {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.sidebar-illustration {
+  flex-shrink: 0;
+  padding: 0.5rem;
+  overflow: hidden;
+
+  img {
+    display: block;
+    width: 100%;
+    max-height: 90px;
+    object-fit: contain;
+    object-position: bottom;
+  }
 }

@@ -42,6 +42,7 @@ export interface MenuConfig {
 export interface ModuleConfig<M extends ModulesEnum> {
   readonly label: string;
   readonly icon: LucideIcon | typeof TankerTruck;
+  readonly illustration: string;
   readonly route: string;
   readonly menus: Readonly<Record<MenuId<M>, MenuConfig>>;
 }
@@ -76,6 +77,7 @@ export const MODULES: {
   fleet: {
     label: 'modules.fleet',
     icon: MODULE_ICONS.fleet,
+    illustration: '/images/sidebar/fleet-illustration.png',
     route: '/fleet',
     menus: {
       carriers: {
@@ -143,6 +145,7 @@ export const MODULES: {
   trips: {
     label: 'modules.trips',
     icon: MODULE_ICONS.trips,
+    illustration: '/images/sidebar/trips-illustration.png',
     route: '/trips',
     menus: {
       trips: {
