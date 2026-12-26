@@ -6,6 +6,7 @@ from apps.fleet.constants import (
     VehicleAgePolicyTarget,
     VehicleMembershipRequestStatus,
     VehicleMembershipStatus,
+    VehicleStatus,
 )
 from apps.fleet.models import Vehicle, VehicleMembership, VehicleMembershipRequest
 from apps.fleet.selectors import _get_vehicle_or_error
@@ -376,6 +377,17 @@ def reject_vehicle_membership_request(*,membership_request_id,rejected_by,decisi
     membership_request.decided_at = timezone.now()
     membership_request.decision_comment = decision_comment
     membership_request.updated_by = rejected_by
+
+    vehicle = membership_request.vehicle
+    vehicle.status = VehicleStatus.ENTRY_REJECTED
+    vehicle.updated_by = rejected_by
+    vehicle.save(
+        update_fields=[
+            "status",
+            "updated_by",
+            "updated_at",
+        ]
+    )
 
     membership_request.save(
         update_fields=[
