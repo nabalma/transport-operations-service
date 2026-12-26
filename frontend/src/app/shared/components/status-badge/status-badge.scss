@@ -1,0 +1,65 @@
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 28px;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+
+  &::before {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    content: '';
+  }
+}
+
+.status-success {
+  background-color: color-mix(in srgb, var(--color-primary) 15%, transparent);
+  color: var(--color-primary);
+
+  &::before {
+    background-color: var(--color-primary);
+  }
+}
+
+.status-warning {
+  background-color: color-mix(in srgb, var(--color-sun) 18%, transparent);
+  color: #a16207;
+
+  &::before {
+    background-color: var(--color-sun);
+  }
+}
+
+.status-info {
+  background-color: var(--bg-info);
+  color: var(--text-info);
+
+  &::before {
+    background-color: var(--text-info);
+  }
+}
+
+.status-neutral {
+  background-color: color-mix(in srgb, var(--text-secondary) 12%, transparent);
+  color: var(--text-secondary);
+  border-color: var(--border-color);
+
+  &::before {
+    background-color: var(--text-secondary);
+  }
+}
+
+.status-error {
+  background-color: var(--bg-error);
+  color: var(--text-error);
+  border-color: var(--border-error);
+
+  &::before {
+    background-color: var(--text-error);
+  }
+}
