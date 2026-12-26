@@ -14,6 +14,7 @@ class CarrierSummarySerializer(serializers.ModelSerializer):
 
 # --- Carrier 
 class CarrierSerializer(serializers.ModelSerializer):
+    vehicle_count = serializers.IntegerField(read_only=True)
     class Meta:
         model = Carrier
         fields = "__all__"
