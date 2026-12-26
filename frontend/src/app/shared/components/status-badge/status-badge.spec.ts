@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { StatusBadge } from './status-badge';
+import { provideTranslateService } from '@ngx-translate/core';
 
 describe('StatusBadge', () => {
   let component: StatusBadge;
@@ -8,6 +9,7 @@ describe('StatusBadge', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [StatusBadge],
+      providers: [provideTranslateService()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(StatusBadge);
