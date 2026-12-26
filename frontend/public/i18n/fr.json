@@ -81,9 +81,49 @@
     "navigation": "Navigation de la maintenance",
     "placeholder": "Cette page sera développée ici."
   },
+  "workspace": {
+    "placeholder": "Espace de travail"
+  },
+
   "fleet": {
     "dashboard": {
       "title": "Module - Flotte"
+    },
+    "carriers": {
+      "title": "Transporteurs",
+      "placeholder": "Cette page sera développée ici."
+    },
+    "vehicles": {
+      "title": "Liste des véhicules",
+      "placeholder": "La page des véhicules sera développée ici."
+    },
+    "vehicleDocuments": {
+      "title": "Documents des véhicules",
+      "placeholder": "La page des documents sera développée ici."
+    },
+    "memberships": {
+      "title": "Adhésions",
+      "placeholder": "La page des adhésions sera développée ici."
+    },
+    "inspections": {
+      "title": "Inspections",
+      "placeholder": "La page des inspections sera développée ici."
+    },
+    "defects": {
+      "title": "Défauts",
+      "placeholder": "La page des défauts sera développée ici."
+    },
+    "downtimes": {
+      "title": "Immobilisations",
+      "placeholder": "La page des immobilisations sera développée ici."
+    },
+    "availability": {
+      "title": "Disponibilités",
+      "placeholder": "La page des disponibilités sera développée ici."
+    },
+    "settings": {
+      "title": "Configuration des opérations des véhicules",
+      "placeholder": "La page des paramètres sera développée ici."
     }
   },
   "trips": {
