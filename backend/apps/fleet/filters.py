@@ -16,7 +16,6 @@ class VehicleFilter(django_filters.FilterSet):
             #En cas de plusieurs filtres    #?id=ecdo-4856-rts&carrier=edsc-4589-edolu    
           
         }
-        
 
 class CarrierFilter(django_filters.FilterSet):
     class Meta:
@@ -24,4 +23,4 @@ class CarrierFilter(django_filters.FilterSet):
         fields = {
             "name": ["icontains"],
             "status": ["exact"],
-        }       
+        }
