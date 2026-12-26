@@ -1,5 +1,7 @@
+from django.db.models import Count, Q
 from rest_framework.viewsets import ModelViewSet
 
+from apps.fleet.constants import VehicleStatus
 from apps.fleet.models import Carrier
 from apps.fleet.permissions import CarrierPermission
 from apps.fleet.serializers import CarrierSerializer
@@ -8,6 +10,17 @@ from .mixins import AuditUserMixin, SoftDeleteMixin
 
 
 class CarrierViewSet(AuditUserMixin,SoftDeleteMixin,ModelViewSet):
-    queryset = Carrier.objects.prefetch_related("vehicles")
-    serializer_class = CarrierSerializer
-    permission_classes = [CarrierPermission]
+   queryset = Carrier.objects.annotate(
+    vehicle_count=Count(
+        "vehicles",
+        filter=Q(
+            vehicles__is_deleted=False,
+            vehicles__status__in=[
+                VehicleStatus.ACTIVE,
+                VehicleStatus.AWAITING_FLEET_ENTRY,
+                ],
+            ),
+        )
+    )
+   serializer_class = CarrierSerializer
+   permission_classes = [CarrierPermission]
