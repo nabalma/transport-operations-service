@@ -962,6 +962,15 @@ export interface MaintenanceWorkOrderItemCreateInput {
   description?: string;
 }
 
+export interface PaginatedCarrierList {
+  count: number;
+  /** @nullable */
+  next?: string | null;
+  /** @nullable */
+  previous?: string | null;
+  results: Carrier[];
+}
+
 export interface PatchedCarrier {
   readonly id?: string;
   readonly vehicle_count?: number;
@@ -1954,6 +1963,10 @@ export interface VehicleMembershipRequest {
 
 export type FleetCarriersListParams = {
   name__icontains?: string;
+  /** A page number within the paginated result set. */
+  page?: number;
+  /** Number of results to return per page. */
+  page_size?: number;
   /**
    * * `ACTIVE` - Active
    * * `INACTIVE` - Inactive

@@ -17,8 +17,8 @@ export class CarriersService {
       .fleetCarriersList(params)
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
-        next: (carriers) => {
-          this.carriers.set(carriers);
+        next: (response) => {
+          this.carriers.set(response.results);
         },
         error: () => {
           // L'intercepteur global gère déjà les erreurs réseau et serveur.
