@@ -59,7 +59,8 @@
       "next": "Suivant",
       "page": "Page",
       "of": "sur"
-    }
+    },
+    "cancel": "Annuler"
   },
 
   "theme": {
@@ -127,7 +128,12 @@
         "vehicles": "Véhicules",
         "updatedAt": "Dernière mise à jour",
         "actions": "Actions",
-        "active": "Actif"
+        "view": "Voir",
+        "active": "Actif",
+        "edit": "Modifier",
+        "deactivate": "Désactiver",
+        "reactivate": "Réactiver",
+        "delete": "Supprimer"
       },
       "pagination": {
         "previous": "Précédent",
@@ -156,6 +162,24 @@
         "tanker": "Citerne",
         "status": "Statut",
         "empty": "Aucun véhicule associé au transporteur."
+      },
+      "empty": "Aucun transporteur trouvé.",
+      "confirmation": {
+        "deactivate": {
+          "title": "Désactiver le transporteur ?",
+          "message": "Le transporteur ne pourra plus être utilisé pour de nouvelles opérations.",
+          "confirm": "Désactiver"
+        },
+        "reactivate": {
+          "title": "Réactiver le transporteur ?",
+          "message": "Le transporteur pourra de nouveau être utilisé pour de nouvelles opérations.",
+          "confirm": "Réactiver"
+        },
+        "delete": {
+          "title": "Supprimer le transporteur ?",
+          "message": "Le transporteur sera supprimé de manière logique. Son historique sera conservé.",
+          "confirm": "Supprimer"
+        }
       }
     },
     "vehicles": {

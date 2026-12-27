@@ -59,7 +59,8 @@
       "next": "Next",
       "page": "Page",
       "of": "of"
-    }
+    },
+    "cancel": "Cancel"
   },
 
   "theme": {
@@ -127,7 +128,12 @@
         "vehicles": "Vehicles",
         "updatedAt": "Last update",
         "actions": "Actions",
-        "active": "Active"
+        "view": "View",
+        "active": "Active",
+        "edit": "Edit",
+        "deactivate": "Deactivate",
+        "reactivate": "Reactivate",
+        "delete": "Delete"
       },
       "pagination": {
         "previous": "Previous",
@@ -156,6 +162,24 @@
         "tanker": "Tanker",
         "status": "Status",
         "empty": "No vehicles associated with the carrier."
+      },
+      "empty": "No carriers found.",
+      "confirmation": {
+        "deactivate": {
+          "title": "Deactivate carrier?",
+          "message": "The carrier will no longer be available for new operations.",
+          "confirm": "Deactivate"
+        },
+        "reactivate": {
+          "title": "Reactivate carrier?",
+          "message": "The carrier will be available for new operations again.",
+          "confirm": "Reactivate"
+        },
+        "delete": {
+          "title": "Delete carrier?",
+          "message": "The carrier will be soft-deleted. Its history will be preserved.",
+          "confirm": "Delete"
+        }
       }
     },
     "vehicles": {

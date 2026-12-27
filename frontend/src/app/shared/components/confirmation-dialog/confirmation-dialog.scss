@@ -1,0 +1,67 @@
+.confirmation-dialog {
+  width: min(90vw, 30rem);
+  max-width: 30rem;
+  padding: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 0 16px 40px rgb(11 27 54 / 20%);
+}
+
+.confirmation-dialog::backdrop {
+  background-color: rgb(11 27 54 / 45%);
+}
+
+.dialog-content {
+  padding: 1.5rem;
+}
+
+h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1.25rem;
+}
+
+p {
+  margin: 1rem 0 0;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.dialog-actions button {
+  min-height: 40px;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cancel-button {
+  border: 1px solid var(--border-color);
+  background-color: transparent;
+  color: var(--text-primary);
+}
+
+.confirm-button {
+  border: 0;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.confirmation-dialog.danger .confirm-button {
+  background-color: var(--text-error);
+}
+
+.dialog-actions button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
