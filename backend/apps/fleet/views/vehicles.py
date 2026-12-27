@@ -11,6 +11,7 @@ from apps.fleet.models import (
     VehicleDocument,
     VehicleMembership,
 )
+from apps.fleet.pagination import VehiclePagination
 from apps.fleet.permissions import (
     VehicleAgePolicyConfigurationPermission,
     VehicleMembershipPermission,
@@ -49,7 +50,7 @@ from apps.fleet.services.vehicles import create_vehicle
 from shared.downloads import download_file
 
 from .mixins import AuditUserMixin, SoftDeleteMixin
-from apps.fleet.pagination import VehiclePagination
+
 
 class VehicleAgePolicyConfigurationViewSet(AuditUserMixin,ModelViewSet,):
     queryset = VehicleAgePolicyConfiguration.objects.all()
