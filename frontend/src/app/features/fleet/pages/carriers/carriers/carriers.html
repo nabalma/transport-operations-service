@@ -122,10 +122,10 @@
           <td>{{ carrier.vehicle_count }}</td>
           <td>{{ carrier.updated_at | date: 'dd/MM/yyyy' }}</td>
           <td class="actions-cell">
-            <button type="button" class="view-action">
+            <a class="view-action" [routerLink]="['/fleet/carriers', carrier.id]">
               <svg lucideEye aria-hidden="true"></svg>
               <span>Voir</span>
-            </button>
+            </a>
 
             <button type="button" class="more-action" aria-label="Plus d’actions">
               <svg lucideEllipsis aria-hidden="true"></svg>

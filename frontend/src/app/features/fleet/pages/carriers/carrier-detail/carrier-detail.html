@@ -1,0 +1,46 @@
+@if (loading()) {
+  <p>{{ 'fleet.carriers.detail.loading' | translate }}</p>
+} @else if (carrier(); as carrier) {
+  <section class="carrier-detail">
+    <a class="back-action" routerLink="/fleet/carriers">
+      <span aria-hidden="true">←</span>
+      {{ 'fleet.carriers.detail.back' | translate }}
+    </a>
+
+    <header class="carrier-detail__header">
+      <div>
+        <h1>{{ carrier.name }}</h1>
+        <p>{{ 'fleet.carriers.detail.subtitle' | translate }}</p>
+      </div>
+
+      <app-status-badge [status]="carrier.status ?? 'UNKNOWN'" />
+    </header>
+
+    <section class="carrier-detail__contact">
+      <h2>{{ 'fleet.carriers.detail.contact' | translate }}</h2>
+
+      <dl>
+        <div>
+          <dt>{{ 'fleet.carriers.detail.phone' | translate }}</dt>
+          <dd>{{ carrier.contact_phone || '—' }}</dd>
+        </div>
+
+        <div>
+          <dt>{{ 'fleet.carriers.detail.email' | translate }}</dt>
+          <dd>{{ carrier.contact_email || '—' }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="carrier-detail__vehicles">
+      <h2>{{ 'fleet.carriers.detail.vehicles' | translate }}</h2>
+
+      <p>
+        {{ carrier.vehicle_count ?? 0 }}
+        {{ 'fleet.carriers.detail.vehicleCount' | translate }}
+      </p>
+    </section>
+  </section>
+} @else {
+  <p>{{ 'fleet.carriers.detail.notFound' | translate }}</p>
+}

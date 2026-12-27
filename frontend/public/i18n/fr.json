@@ -127,6 +127,17 @@
         "next": "Suivant",
         "page": "Page",
         "of": "sur"
+      },
+      "detail": {
+        "subtitle": "Fiche du transporteur",
+        "contact": "Coordonnées",
+        "phone": "Téléphone",
+        "email": "Courriel",
+        "vehicles": "Véhicules associés",
+        "vehicleCount": "véhicule(s)",
+        "loading": "Chargement du transporteur...",
+        "notFound": "Transporteur introuvable",
+        "back": "Retour aux transporteurs"
       }
     },
     "vehicles": {
