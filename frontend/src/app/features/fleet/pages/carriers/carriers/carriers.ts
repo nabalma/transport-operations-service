@@ -1,4 +1,4 @@
-import { Component, inject, computed } from '@angular/core';
+import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import {
   LucideBuilding,
@@ -13,6 +13,9 @@ import { DropdownDirective } from '@app/shared/directives/dropdown/dropdown.dire
 import { CarriersService } from './services/carriers.service';
 import { DatePipe } from '@angular/common';
 import { StatusBadge } from '@app/shared/components/status-badge/status-badge';
+import type { FleetCarriersListStatus } from '@app/api/orval/models';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { debounceTime, distinctUntilChanged, Subject } from 'rxjs';
 
 @Component({
   imports: [
@@ -34,6 +37,17 @@ import { StatusBadge } from '@app/shared/components/status-badge/status-badge';
 })
 export class Carriers {
   private readonly carriersService = inject(CarriersService);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly searchInput$ = new Subject<string>();
+
+  readonly searchTerm = signal('');
+  readonly selectedStatus = signal<FleetCarriersListStatus | undefined>(undefined);
+
+  readonly selectedStatusLabel = computed(() => {
+    const status = this.selectedStatus();
+
+    return status ? `common.status.${status}` : 'fleet.carriers.allStatuses';
+  });
 
   readonly carriers = this.carriersService.carriers;
   readonly loading = this.carriersService.loading;
@@ -43,7 +57,31 @@ export class Carriers {
     this.carriers().reduce((total, carrier) => total + (carrier.vehicle_count ?? 0), 0),
   );
 
+  onSearch(value: string): void {
+    this.searchInput$.next(value.trim());
+  }
+
+  onStatusChange(status: FleetCarriersListStatus | undefined): void {
+    this.selectedStatus.set(status);
+
+    this.carriersService.load({
+      name__icontains: this.searchTerm() || undefined,
+      status,
+    });
+  }
+
   constructor() {
+    this.searchInput$
+      .pipe(debounceTime(300), distinctUntilChanged(), takeUntilDestroyed(this.destroyRef))
+      .subscribe((searchTerm) => {
+        this.searchTerm.set(searchTerm);
+
+        this.carriersService.load({
+          name__icontains: searchTerm || undefined,
+          status: this.selectedStatus(),
+        });
+      });
+
     this.carriersService.load();
   }
 }

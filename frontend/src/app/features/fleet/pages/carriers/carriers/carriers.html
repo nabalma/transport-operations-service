@@ -41,7 +41,12 @@
       {{ 'fleet.carriers.search' | translate }}
     </span>
 
-    <input type="search" [placeholder]="'fleet.carriers.search' | translate" />
+    <input
+      #searchInput
+      type="search"
+      [placeholder]="'fleet.carriers.search' | translate"
+      (input)="onSearch(searchInput.value)"
+    />
   </label>
 
   <div appDropdown #statusMenu="dropdown" class="status-dropdown">
@@ -52,7 +57,7 @@
       (click)="statusMenu.toggle(statusTrigger)"
       [attr.aria-expanded]="statusMenu.isOpen()"
     >
-      <span>{{ 'fleet.carriers.allStatuses' | translate }}</span>
+      <span>{{ selectedStatusLabel() | translate }}</span>
 
       <svg
         lucideChevronDown
@@ -64,13 +69,29 @@
 
     @if (statusMenu.isOpen()) {
       <div class="status-options">
-        <button type="button" class="status-option" (click)="statusMenu.close()">
+        <button
+          type="button"
+          class="status-option"
+          (click)="onStatusChange(undefined); statusMenu.close()"
+        >
           {{ 'fleet.carriers.allStatuses' | translate }}
         </button>
 
-        <button type="button" class="status-option" (click)="statusMenu.close()">Actif</button>
+        <button
+          type="button"
+          class="status-option"
+          (click)="onStatusChange('ACTIVE'); statusMenu.close()"
+        >
+          Actif
+        </button>
 
-        <button type="button" class="status-option" (click)="statusMenu.close()">Inactif</button>
+        <button
+          type="button"
+          class="status-option"
+          (click)="onStatusChange('INACTIVE'); statusMenu.close()"
+        >
+          Inactif
+        </button>
       </div>
     }
   </div>
