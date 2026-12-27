@@ -11,6 +11,7 @@ describe('CarrierVehicles', () => {
   let fixture: ComponentFixture<CarrierVehicles>;
 
   const carrierVehiclesServiceMock = {
+    carrier: signal(null),
     vehicles: signal([]),
     loading: signal(false),
     loadByCarrier: vi.fn(),
