@@ -5,8 +5,10 @@ import { CarrierVehiclesService } from './services/carrier-vehicles.service';
 import { StatusBadge } from '@app/shared/components/status-badge/status-badge';
 import { TranslatePipe } from '@ngx-translate/core';
 
+import { BackLink } from '@app/shared/components/back-link/back-link';
+
 @Component({
-  imports: [StatusBadge, TranslatePipe],
+  imports: [StatusBadge, TranslatePipe, BackLink],
   selector: 'app-carrier-vehicles',
   styleUrl: './carrier-vehicles.scss',
   templateUrl: './carrier-vehicles.html',
