@@ -49,7 +49,7 @@ from apps.fleet.services.vehicles import create_vehicle
 from shared.downloads import download_file
 
 from .mixins import AuditUserMixin, SoftDeleteMixin
-
+from apps.fleet.pagination import VehiclePagination
 
 class VehicleAgePolicyConfigurationViewSet(AuditUserMixin,ModelViewSet,):
     queryset = VehicleAgePolicyConfiguration.objects.all()
@@ -70,6 +70,7 @@ class VehicleViewSet(
    queryset = list_vehicles()
    serializer_class = VehicleSerializer
    permission_classes=[VehiclePermission]
+   pagination_class = VehiclePagination
 
    filter_backends = [DjangoFilterBackend]
    filterset_class = VehicleFilter
