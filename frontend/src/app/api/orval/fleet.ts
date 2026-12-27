@@ -23,6 +23,7 @@ import type {
   DowntimeCause,
   DowntimeCreateInput,
   EvidenceUpload,
+  FleetCarriersListParams,
   FleetVehiclesListParams,
   Inspection,
   InspectionChapter,
@@ -242,20 +243,32 @@ function paramsToObject(params: object | undefined): object {
 @Injectable({ providedIn: 'root' })
 export class FleetService {
   private readonly http = inject(HttpClient);
-  fleetCarriersList<TData = Carrier[]>(options?: HttpClientBodyOptions): Observable<TData>;
   fleetCarriersList<TData = Carrier[]>(
+    params?: FleetCarriersListParams,
+    options?: HttpClientBodyOptions,
+  ): Observable<TData>;
+  fleetCarriersList<TData = Carrier[]>(
+    params?: FleetCarriersListParams,
     options?: HttpClientEventOptions,
   ): Observable<HttpEvent<TData>>;
   fleetCarriersList<TData = Carrier[]>(
+    params?: FleetCarriersListParams,
     options?: HttpClientResponseOptions,
   ): Observable<AngularHttpResponse<TData>>;
   fleetCarriersList<TData = Carrier[]>(
+    params?: FleetCarriersListParams,
     options?: HttpClientObserveOptions,
   ): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
+    const filteredParams = filterParams(
+      { ...params, ...paramsToObject(options?.params) },
+      new Set<string>([]),
+    );
+
     if (options?.observe === 'events') {
       return this.http.get<TData>(`/api/fleet/carriers/`, {
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'events',
+        params: filteredParams,
       });
     }
 
@@ -263,12 +276,14 @@ export class FleetService {
       return this.http.get<TData>(`/api/fleet/carriers/`, {
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'response',
+        params: filteredParams,
       });
     }
 
     return this.http.get<TData>(`/api/fleet/carriers/`, {
       ...(options as Omit<NonNullable<typeof options>, 'observe'>),
       observe: 'body',
+      params: filteredParams,
     });
   }
   fleetCarriersCreate<TData = Carrier>(

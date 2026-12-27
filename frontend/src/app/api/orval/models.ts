@@ -1952,6 +1952,23 @@ export interface VehicleMembershipRequest {
   decided_by?: number | null;
 }
 
+export type FleetCarriersListParams = {
+  name__icontains?: string;
+  /**
+   * * `ACTIVE` - Active
+   * * `INACTIVE` - Inactive
+   */
+  status?: FleetCarriersListStatus;
+};
+
+export type FleetCarriersListStatus =
+  (typeof FleetCarriersListStatus)[keyof typeof FleetCarriersListStatus];
+
+export const FleetCarriersListStatus = {
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE',
+} as const;
+
 export type FleetVehiclesListParams = {
   carrier?: string;
   display_registration?: string;

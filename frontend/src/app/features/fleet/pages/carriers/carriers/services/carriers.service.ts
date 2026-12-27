@@ -1,5 +1,5 @@
 import { Service, inject, signal } from '@angular/core';
-import type { Carrier } from '@app/api/orval/models';
+import type { Carrier, FleetCarriersListParams } from '@app/api/orval/models';
 import { FleetService } from '@app/api/orval/fleet';
 import { finalize } from 'rxjs';
 
@@ -10,11 +10,11 @@ export class CarriersService {
   readonly carriers = signal<Carrier[]>([]);
   readonly loading = signal(false);
 
-  load(): void {
+  load(params?: FleetCarriersListParams): void {
     this.loading.set(true);
 
     this.fleetApi
-      .fleetCarriersList()
+      .fleetCarriersList(params)
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
         next: (carriers) => {
