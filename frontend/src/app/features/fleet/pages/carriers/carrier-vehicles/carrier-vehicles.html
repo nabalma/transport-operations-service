@@ -2,6 +2,7 @@
   <p>{{ 'fleet.carriers.vehicles.loading' | translate }}</p>
 } @else {
   <section class="carrier-vehicles">
+    <app-back-link labelKey="fleet.carriers.detail.back" />
     <header class="carrier-vehicles__header">
       <div class="carrier-title">
         <app-status-badge [status]="carrier()?.status ?? 'UNKNOWN'" />

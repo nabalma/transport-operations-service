@@ -2,18 +2,18 @@
   <p>{{ 'fleet.carriers.detail.loading' | translate }}</p>
 } @else if (carrier(); as carrier) {
   <section class="carrier-detail">
-    <a class="back-action" routerLink="/fleet/carriers">
-      <span aria-hidden="true">←</span>
-      {{ 'fleet.carriers.detail.back' | translate }}
-    </a>
+    <app-back-link labelKey="fleet.carriers.detail.back" />
 
     <header class="carrier-detail__header">
       <div>
-        <h1>{{ carrier.name }}</h1>
+        <div class="carrier-detail__title-row">
+          <h1>{{ carrier.name }}</h1>
+
+          <app-status-badge [status]="carrier.status ?? 'UNKNOWN'" />
+        </div>
+
         <p>{{ 'fleet.carriers.detail.subtitle' | translate }}</p>
       </div>
-
-      <app-status-badge [status]="carrier.status ?? 'UNKNOWN'" />
     </header>
 
     <section class="carrier-detail__contact">

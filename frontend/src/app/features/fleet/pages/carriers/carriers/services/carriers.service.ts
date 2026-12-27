@@ -7,7 +7,7 @@ import { finalize } from 'rxjs';
 export class CarriersService {
   private readonly fleetApi = inject(FleetService);
   private currentParams: FleetCarriersListParams = {};
-  readonly pageSize = 1;
+  readonly pageSize = 5;
 
   readonly carriers = signal<Carrier[]>([]);
   readonly loading = signal(false);
