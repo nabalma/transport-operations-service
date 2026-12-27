@@ -16,6 +16,7 @@ import { StatusBadge } from '@app/shared/components/status-badge/status-badge';
 import type { FleetCarriersListStatus } from '@app/api/orval/models';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { debounceTime, distinctUntilChanged, Subject } from 'rxjs';
+import { RouterLink } from '@angular/router';
 
 @Component({
   imports: [
@@ -30,6 +31,7 @@ import { debounceTime, distinctUntilChanged, Subject } from 'rxjs';
     DropdownDirective,
     DatePipe,
     StatusBadge,
+    RouterLink,
   ],
   selector: 'app-carriers',
   styleUrl: './carriers.scss',

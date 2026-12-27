@@ -127,6 +127,17 @@
         "next": "Next",
         "page": "Page",
         "of": "of"
+      },
+      "detail": {
+        "subtitle": "Carrier details",
+        "contact": "Contact information",
+        "phone": "Phone",
+        "email": "Email",
+        "vehicles": "Associated vehicles",
+        "vehicleCount": "vehicle(s)",
+        "loading": "Loading carrier...",
+        "notFound": "Carrier not found",
+        "back": "Back to carriers"
       }
     },
     "vehicles": {
