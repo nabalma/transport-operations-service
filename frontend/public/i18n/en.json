@@ -53,6 +53,12 @@
       "CANCELLED": "Cancelled",
       "AWAITING_FLEET_ENTRY": "Awaiting fleet entry",
       "OUT_OF_SERVICE": "Out of service"
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page",
+      "of": "of"
     }
   },
 

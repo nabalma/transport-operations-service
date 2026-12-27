@@ -1,0 +1,21 @@
+<nav class="pagination" aria-label="Pagination">
+  <button
+    type="button"
+    class="pagination-button"
+    [disabled]="!canGoPrevious()"
+    (click)="goToPrevious()"
+  >
+    {{ 'common.pagination.previous' | translate }}
+  </button>
+
+  <span class="pagination-info">
+    {{ 'common.pagination.page' | translate }}
+    {{ currentPage() }}
+    {{ 'common.pagination.of' | translate }}
+    {{ totalPages() }}
+  </span>
+
+  <button type="button" class="pagination-button" [disabled]="!canGoNext()" (click)="goToNext()">
+    {{ 'common.pagination.next' | translate }}
+  </button>
+</nav>

@@ -53,6 +53,12 @@
       "CANCELLED": "Annulé",
       "AWAITING_FLEET_ENTRY": "En attente d’entrée",
       "OUT_OF_SERVICE": "Hors service"
+    },
+    "pagination": {
+      "previous": "Précédent",
+      "next": "Suivant",
+      "page": "Page",
+      "of": "sur"
     }
   },
 
