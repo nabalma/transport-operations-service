@@ -51,7 +51,8 @@
       "PENDING": "En attente",
       "APPROVED": "Approuvé",
       "CANCELLED": "Annulé",
-      "AWAITING_FLEET_ENTRY": "En attente d’entrée"
+      "AWAITING_FLEET_ENTRY": "En attente d’entrée",
+      "OUT_OF_SERVICE": "Hors service"
     }
   },
 
@@ -137,7 +138,18 @@
         "vehicleCount": "véhicule(s)",
         "loading": "Chargement du transporteur...",
         "notFound": "Transporteur introuvable",
-        "back": "Retour aux transporteurs"
+        "back": "Retour aux transporteurs",
+        "viewVehicles": "Voir les véhicules associés"
+      },
+      "vehicles": {
+        "loading": "Chargement des véhicules...",
+        "title": "Véhicules associés",
+        "description": "Liste des véhicules du transporteur",
+        "registration": "Immatriculation",
+        "tractor": "Tracteur",
+        "tanker": "Citerne",
+        "status": "Statut",
+        "empty": "Aucun véhicule associé au transporteur."
       }
     },
     "vehicles": {
