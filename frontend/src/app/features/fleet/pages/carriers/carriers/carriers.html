@@ -124,7 +124,7 @@
           <td class="actions-cell">
             <a class="view-action" [routerLink]="['/fleet/carriers', carrier.id]">
               <svg lucideEye aria-hidden="true"></svg>
-              <span>Voir</span>
+              <span>{{ 'fleet.carriers.table.view' | translate }}</span>
             </a>
 
             <div appDropdown #carrierMenu="dropdown" class="carrier-actions-menu">
@@ -141,6 +141,28 @@
 
               @if (carrierMenu.isOpen()) {
                 <div class="carrier-actions-options">
+                  <button type="button" class="carrier-action-option" (click)="carrierMenu.close()">
+                    {{ 'fleet.carriers.table.edit' | translate }}
+                  </button>
+
+                  @if (carrier.status === 'INACTIVE') {
+                    <button
+                      type="button"
+                      class="carrier-action-option"
+                      (click)="carrierMenu.close(); openConfirmationDialog('reactivate')"
+                    >
+                      {{ 'fleet.carriers.table.reactivate' | translate }}
+                    </button>
+                  } @else {
+                    <button
+                      type="button"
+                      class="carrier-action-option"
+                      (click)="carrierMenu.close(); openConfirmationDialog('deactivate')"
+                    >
+                      {{ 'fleet.carriers.table.deactivate' | translate }}
+                    </button>
+                  }
+
                   <a
                     class="carrier-action-option"
                     [routerLink]="['/fleet/carriers', carrier.id, 'vehicles']"
@@ -148,6 +170,14 @@
                   >
                     {{ 'fleet.carriers.detail.viewVehicles' | translate }}
                   </a>
+
+                  <button
+                    type="button"
+                    class="carrier-action-option danger-action"
+                    (click)="carrierMenu.close(); openConfirmationDialog('delete')"
+                  >
+                    {{ 'fleet.carriers.table.delete' | translate }}
+                  </button>
                 </div>
               }
             </div>
@@ -155,7 +185,7 @@
         </tr>
       } @empty {
         <tr>
-          <td colspan="7">Aucun transporteur trouvé.</td>
+          <td colspan="7">{{ 'fleet.carriers.empty' | translate }}</td>
         </tr>
       }
     </tbody>
@@ -166,4 +196,14 @@
   [totalItems]="totalCount()"
   [pageSize]="pageSize"
   (pageChange)="onPageChange($event)"
+/>
+<app-confirmation-dialog
+  [isOpen]="isConfirmationDialogOpen()"
+  [type]="confirmationConfig().type"
+  [title]="confirmationConfig().title | translate"
+  [message]="confirmationConfig().message | translate"
+  [confirmLabel]="confirmationConfig().confirmLabel | translate"
+  [cancelLabel]="'common.cancel' | translate"
+  (cancelled)="confirmationAction.set(null)"
+  (confirmed)="confirmationAction.set(null)"
 />

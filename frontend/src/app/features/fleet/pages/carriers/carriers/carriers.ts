@@ -18,6 +18,12 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { debounceTime, distinctUntilChanged, Subject } from 'rxjs';
 import { RouterLink } from '@angular/router';
 import { Pagination } from '@app/shared/components/pagination/pagination';
+import {
+  ConfirmationDialog,
+  type ConfirmationDialogType,
+} from '@app/shared/components/confirmation-dialog/confirmation-dialog';
+
+type CarrierConfirmationAction = 'deactivate' | 'reactivate' | 'delete';
 
 @Component({
   imports: [
@@ -34,6 +40,7 @@ import { Pagination } from '@app/shared/components/pagination/pagination';
     StatusBadge,
     RouterLink,
     Pagination,
+    ConfirmationDialog,
   ],
   selector: 'app-carriers',
   styleUrl: './carriers.scss',
@@ -46,6 +53,35 @@ export class Carriers {
 
   readonly searchTerm = signal('');
   readonly selectedStatus = signal<FleetCarriersListStatus | undefined>(undefined);
+
+  readonly confirmationAction = signal<CarrierConfirmationAction | null>(null);
+  readonly isConfirmationDialogOpen = computed(() => this.confirmationAction() !== null);
+
+  readonly confirmationConfig = computed(() => {
+    if (this.confirmationAction() === 'delete') {
+      return {
+        type: 'danger' as ConfirmationDialogType,
+        title: 'fleet.carriers.confirmation.delete.title',
+        message: 'fleet.carriers.confirmation.delete.message',
+        confirmLabel: 'fleet.carriers.confirmation.delete.confirm',
+      };
+    }
+    if (this.confirmationAction() === 'reactivate') {
+      return {
+        type: 'info' as ConfirmationDialogType,
+        title: 'fleet.carriers.confirmation.reactivate.title',
+        message: 'fleet.carriers.confirmation.reactivate.message',
+        confirmLabel: 'fleet.carriers.confirmation.reactivate.confirm',
+      };
+    }
+
+    return {
+      type: 'warning' as ConfirmationDialogType,
+      title: 'fleet.carriers.confirmation.deactivate.title',
+      message: 'fleet.carriers.confirmation.deactivate.message',
+      confirmLabel: 'fleet.carriers.confirmation.deactivate.confirm',
+    };
+  });
 
   readonly selectedStatusLabel = computed(() => {
     const status = this.selectedStatus();
@@ -80,6 +116,10 @@ export class Carriers {
 
   onPageChange(page: number): void {
     this.carriersService.loadPage(page);
+  }
+
+  openConfirmationDialog(action: CarrierConfirmationAction): void {
+    this.confirmationAction.set(action);
   }
 
   constructor() {

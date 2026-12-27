@@ -394,11 +394,18 @@ app-tanker-truck {
 
 .carrier-action-option {
   display: block;
+  box-sizing: border-box;
+  width: 100%;
   padding: 0.7rem 0.8rem;
+  margin: 0;
+  border: 0;
   border-radius: 0.5rem;
+  background: transparent;
   color: var(--text-primary);
   font: inherit;
+  text-align: left;
   text-decoration: none;
+  cursor: pointer;
   transition: background-color 0.2s;
 
   &:hover,
@@ -406,6 +413,15 @@ app-tanker-truck {
     background-color: var(--bg-hover);
     outline: none;
   }
+}
+
+.danger-action {
+  color: var(--text-error);
+}
+
+.danger-action:hover,
+.danger-action:focus-visible {
+  background-color: var(--bg-error);
 }
 
 @media (max-width: 768px) {

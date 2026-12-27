@@ -1,0 +1,25 @@
+<dialog
+  #dialog
+  class="confirmation-dialog"
+  [class.info]="type() === 'info'"
+  [class.warning]="type() === 'warning'"
+  [class.danger]="type() === 'danger'"
+  aria-modal="true"
+  (cancel)="onCancel($event)"
+>
+  <div class="dialog-content">
+    <h2>{{ title() }}</h2>
+
+    <p>{{ message() }}</p>
+
+    <div class="dialog-actions">
+      <button type="button" class="cancel-button" (click)="cancelled.emit()">
+        {{ cancelLabel() }}
+      </button>
+
+      <button type="button" class="confirm-button" (click)="confirmed.emit()">
+        {{ confirmLabel() }}
+      </button>
+    </div>
+  </div>
+</dialog>
