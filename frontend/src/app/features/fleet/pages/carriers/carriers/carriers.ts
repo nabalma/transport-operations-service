@@ -51,6 +51,11 @@ export class Carriers {
 
   readonly carriers = this.carriersService.carriers;
   readonly loading = this.carriersService.loading;
+  readonly totalCount = this.carriersService.totalCount;
+  readonly nextPage = this.carriersService.nextPage;
+  readonly previousPage = this.carriersService.previousPage;
+  readonly currentPage = this.carriersService.currentPage;
+
   readonly carrierCount = computed(() => this.carriers().length);
 
   readonly vehicleCount = computed(() =>
@@ -68,6 +73,18 @@ export class Carriers {
       name__icontains: this.searchTerm() || undefined,
       status,
     });
+  }
+
+  goToNextPage(): void {
+    if (this.nextPage()) {
+      this.carriersService.loadPage(this.currentPage() + 1);
+    }
+  }
+
+  goToPreviousPage(): void {
+    if (this.previousPage() && this.currentPage() > 1) {
+      this.carriersService.loadPage(this.currentPage() - 1);
+    }
   }
 
   constructor() {
