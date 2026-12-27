@@ -140,3 +140,27 @@
     </tbody>
   </table>
 </section>
+<section class="pagination" aria-label="Pagination">
+  <button
+    type="button"
+    class="pagination-button"
+    [disabled]="!previousPage() || loading()"
+    (click)="goToPreviousPage()"
+  >
+    {{ 'fleet.carriers.pagination.previous' | translate }}
+  </button>
+
+  <span class="pagination-info">
+    {{ 'fleet.carriers.pagination.page' | translate }}
+    {{ currentPage() }}
+  </span>
+
+  <button
+    type="button"
+    class="pagination-button"
+    [disabled]="!nextPage() || loading()"
+    (click)="goToNextPage()"
+  >
+    {{ 'fleet.carriers.pagination.next' | translate }}
+  </button>
+</section>

@@ -121,6 +121,12 @@
         "updatedAt": "Last update",
         "actions": "Actions",
         "active": "Active"
+      },
+      "pagination": {
+        "previous": "Previous",
+        "next": "Next",
+        "page": "Page",
+        "of": "of"
       }
     },
     "vehicles": {
