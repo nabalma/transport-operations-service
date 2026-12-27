@@ -127,9 +127,30 @@
               <span>Voir</span>
             </a>
 
-            <button type="button" class="more-action" aria-label="Plus d’actions">
-              <svg lucideEllipsis aria-hidden="true"></svg>
-            </button>
+            <div appDropdown #carrierMenu="dropdown" class="carrier-actions-menu">
+              <button
+                #carrierMenuTrigger
+                type="button"
+                class="more-action"
+                aria-label="Plus d’actions"
+                [attr.aria-expanded]="carrierMenu.isOpen()"
+                (click)="carrierMenu.toggle(carrierMenuTrigger)"
+              >
+                <svg lucideEllipsis aria-hidden="true"></svg>
+              </button>
+
+              @if (carrierMenu.isOpen()) {
+                <div class="carrier-actions-options">
+                  <a
+                    class="carrier-action-option"
+                    [routerLink]="['/fleet/carriers', carrier.id, 'vehicles']"
+                    (click)="carrierMenu.close()"
+                  >
+                    {{ 'fleet.carriers.detail.viewVehicles' | translate }}
+                  </a>
+                </div>
+              }
+            </div>
           </td>
         </tr>
       } @empty {

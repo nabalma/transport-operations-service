@@ -420,6 +420,40 @@ app-tanker-truck {
   }
 }
 
+.carrier-actions-menu {
+  position: relative;
+  display: inline-flex;
+}
+
+.carrier-actions-options {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  min-width: 220px;
+  padding: 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+  background-color: var(--bg-surface);
+  box-shadow: 0 8px 24px rgb(11 27 54 / 14%);
+}
+
+.carrier-action-option {
+  display: block;
+  padding: 0.7rem 0.8rem;
+  border-radius: 0.5rem;
+  color: var(--text-primary);
+  font: inherit;
+  text-decoration: none;
+  transition: background-color 0.2s;
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--bg-hover);
+    outline: none;
+  }
+}
+
 @media (max-width: 768px) {
   .page-header {
     flex-direction: column;

@@ -51,7 +51,8 @@
       "PENDING": "Pending",
       "APPROVED": "Approved",
       "CANCELLED": "Cancelled",
-      "AWAITING_FLEET_ENTRY": "Awaiting fleet entry"
+      "AWAITING_FLEET_ENTRY": "Awaiting fleet entry",
+      "OUT_OF_SERVICE": "Out of service"
     }
   },
 
@@ -137,7 +138,18 @@
         "vehicleCount": "vehicle(s)",
         "loading": "Loading carrier...",
         "notFound": "Carrier not found",
-        "back": "Back to carriers"
+        "back": "Back to carriers",
+        "viewVehicles": "View associated vehicles"
+      },
+      "vehicles": {
+        "loading": "Loading vehicles...",
+        "title": "Associated vehicles",
+        "description": "List of vehicles for the carrier",
+        "registration": "Registration",
+        "tractor": "Tractor",
+        "tanker": "Tanker",
+        "status": "Status",
+        "empty": "No vehicles associated with the carrier."
       }
     },
     "vehicles": {

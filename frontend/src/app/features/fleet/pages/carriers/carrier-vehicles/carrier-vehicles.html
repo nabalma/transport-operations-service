@@ -1,0 +1,46 @@
+@if (loading()) {
+  <p>{{ 'fleet.carriers.vehicles.loading' | translate }}</p>
+} @else {
+  <section class="carrier-vehicles">
+    <header class="carrier-vehicles__header">
+      <div class="carrier-title">
+        <app-status-badge [status]="carrier()?.status ?? 'UNKNOWN'" />
+
+        <h1>
+          {{ carrier()?.name ?? ('fleet.carriers.vehicles.title' | translate) }}
+        </h1>
+      </div>
+      <p>{{ 'fleet.carriers.vehicles.description' | translate }}</p>
+    </header>
+
+    @if (vehicles().length > 0) {
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>{{ 'fleet.carriers.vehicles.registration' | translate }}</th>
+              <th>{{ 'fleet.carriers.vehicles.tractor' | translate }}</th>
+              <th>{{ 'fleet.carriers.vehicles.tanker' | translate }}</th>
+              <th>{{ 'fleet.carriers.vehicles.status' | translate }}</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (vehicle of vehicles(); track vehicle.id) {
+              <tr>
+                <td>{{ vehicle.display_registration }}</td>
+                <td>{{ vehicle.tractor_registration }}</td>
+                <td>{{ vehicle.tanker_registration }}</td>
+                <td>
+                  <app-status-badge [status]="vehicle.status" />
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <p>{{ 'fleet.carriers.vehicles.empty' | translate }}</p>
+    }
+  </section>
+}

@@ -1,0 +1,73 @@
+.carrier-vehicles {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.carrier-vehicles__header {
+  h1 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 2rem;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0.5rem 0 0;
+    color: var(--text-secondary);
+  }
+}
+
+.table-container {
+  overflow-x: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+  background-color: var(--bg-surface);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background-color: var(--bg-muted);
+}
+
+th,
+td {
+  padding: 1rem;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border-color);
+}
+
+th {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+td {
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+tbody tr {
+  transition: background-color 150ms ease;
+
+  &:hover {
+    background-color: var(--bg-hover);
+  }
+
+  &:last-child td {
+    border-bottom: 0;
+  }
+}
+
+.carrier-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
