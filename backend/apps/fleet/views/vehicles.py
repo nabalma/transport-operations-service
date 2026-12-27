@@ -11,6 +11,7 @@ from apps.fleet.models import (
     VehicleDocument,
     VehicleMembership,
 )
+from apps.fleet.pagination import VehiclePagination
 from apps.fleet.permissions import (
     VehicleAgePolicyConfigurationPermission,
     VehicleMembershipPermission,
@@ -70,6 +71,7 @@ class VehicleViewSet(
    queryset = list_vehicles()
    serializer_class = VehicleSerializer
    permission_classes=[VehiclePermission]
+   pagination_class = VehiclePagination
 
    filter_backends = [DjangoFilterBackend]
    filterset_class = VehicleFilter
