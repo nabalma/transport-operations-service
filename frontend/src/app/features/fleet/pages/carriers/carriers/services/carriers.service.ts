@@ -7,6 +7,7 @@ import { finalize } from 'rxjs';
 export class CarriersService {
   private readonly fleetApi = inject(FleetService);
   private currentParams: FleetCarriersListParams = {};
+  readonly pageSize = 1;
 
   readonly carriers = signal<Carrier[]>([]);
   readonly loading = signal(false);
@@ -16,12 +17,17 @@ export class CarriersService {
   readonly currentPage = signal(1);
 
   load(params?: FleetCarriersListParams): void {
-    this.currentParams = params ?? {};
-    this.currentPage.set(params?.page ?? 1);
+    const requestParams: FleetCarriersListParams = {
+      ...params,
+      page_size: this.pageSize,
+    };
+
+    this.currentParams = requestParams;
+    this.currentPage.set(requestParams.page ?? 1);
     this.loading.set(true);
 
     this.fleetApi
-      .fleetCarriersList(params)
+      .fleetCarriersList(requestParams)
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
         next: (response) => {

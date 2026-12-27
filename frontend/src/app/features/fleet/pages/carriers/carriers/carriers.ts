@@ -17,6 +17,7 @@ import type { FleetCarriersListStatus } from '@app/api/orval/models';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { debounceTime, distinctUntilChanged, Subject } from 'rxjs';
 import { RouterLink } from '@angular/router';
+import { Pagination } from '@app/shared/components/pagination/pagination';
 
 @Component({
   imports: [
@@ -32,6 +33,7 @@ import { RouterLink } from '@angular/router';
     DatePipe,
     StatusBadge,
     RouterLink,
+    Pagination,
   ],
   selector: 'app-carriers',
   styleUrl: './carriers.scss',
@@ -57,6 +59,7 @@ export class Carriers {
   readonly nextPage = this.carriersService.nextPage;
   readonly previousPage = this.carriersService.previousPage;
   readonly currentPage = this.carriersService.currentPage;
+  readonly pageSize = this.carriersService.pageSize;
 
   readonly carrierCount = computed(() => this.carriers().length);
 
@@ -87,6 +90,10 @@ export class Carriers {
     if (this.previousPage() && this.currentPage() > 1) {
       this.carriersService.loadPage(this.currentPage() - 1);
     }
+  }
+
+  onPageChange(page: number): void {
+    this.carriersService.loadPage(page);
   }
 
   constructor() {
