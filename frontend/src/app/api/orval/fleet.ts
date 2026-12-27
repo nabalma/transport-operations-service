@@ -42,6 +42,7 @@ import type {
   MaintenanceWorkOrderCompleteInput,
   MaintenanceWorkOrderItem,
   MaintenanceWorkOrderItemCreateInput,
+  PaginatedCarrierList,
   PatchedCarrier,
   PatchedDefect,
   PatchedDowntime,
@@ -243,19 +244,19 @@ function paramsToObject(params: object | undefined): object {
 @Injectable({ providedIn: 'root' })
 export class FleetService {
   private readonly http = inject(HttpClient);
-  fleetCarriersList<TData = Carrier[]>(
+  fleetCarriersList<TData = PaginatedCarrierList>(
     params?: FleetCarriersListParams,
     options?: HttpClientBodyOptions,
   ): Observable<TData>;
-  fleetCarriersList<TData = Carrier[]>(
+  fleetCarriersList<TData = PaginatedCarrierList>(
     params?: FleetCarriersListParams,
     options?: HttpClientEventOptions,
   ): Observable<HttpEvent<TData>>;
-  fleetCarriersList<TData = Carrier[]>(
+  fleetCarriersList<TData = PaginatedCarrierList>(
     params?: FleetCarriersListParams,
     options?: HttpClientResponseOptions,
   ): Observable<AngularHttpResponse<TData>>;
-  fleetCarriersList<TData = Carrier[]>(
+  fleetCarriersList<TData = PaginatedCarrierList>(
     params?: FleetCarriersListParams,
     options?: HttpClientObserveOptions,
   ): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
@@ -6768,7 +6769,7 @@ export class FleetService {
   }
 }
 
-export type FleetCarriersListClientResult = NonNullable<Carrier[]>;
+export type FleetCarriersListClientResult = NonNullable<PaginatedCarrierList>;
 export type FleetCarriersCreateClientResult = NonNullable<Carrier>;
 export type FleetCarriersRetrieveClientResult = NonNullable<Carrier>;
 export type FleetCarriersUpdateClientResult = NonNullable<Carrier>;

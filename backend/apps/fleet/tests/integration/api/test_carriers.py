@@ -58,7 +58,8 @@ def test_carriers_can_be_filtered_by_name(
     )
 
     assert response.status_code == 200
-    assert len(response.data) == 2
+    assert response.data["count"] == 2
+    assert len(response.data["results"]) == 2
 
 
 def test_carriers_can_be_filtered_by_status(
@@ -73,5 +74,19 @@ def test_carriers_can_be_filtered_by_status(
     )
 
     assert response.status_code == 200
-    assert len(response.data) == 1
-    assert response.data[0]["name"] == "TransPetrole"
+    assert response.data["count"] == 1
+    assert len(response.data["results"]) == 1
+
+
+def test_carriers_are_paginated(fleet_manager_client, carriers):
+    url = reverse("carrier-list")
+
+    response = fleet_manager_client.get(
+        url,
+        {"page": 1, "page_size": 1},
+    )
+
+    assert response.status_code == 200
+    assert response.data["count"] == 2
+    assert len(response.data["results"]) == 1
+    assert response.data["next"] is not None

@@ -32,7 +32,14 @@ describe('CarriersService', () => {
   ];
 
   beforeEach(() => {
-    fleetApiMock.fleetCarriersList.mockReturnValue(of(carriers));
+    fleetApiMock.fleetCarriersList.mockReturnValue(
+      of({
+        count: carriers.length,
+        next: null,
+        previous: null,
+        results: carriers,
+      }),
+    );
 
     TestBed.configureTestingModule({
       providers: [

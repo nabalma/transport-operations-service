@@ -5,6 +5,7 @@ from rest_framework.viewsets import ModelViewSet
 from apps.fleet.constants import VehicleStatus
 from apps.fleet.filters import CarrierFilter
 from apps.fleet.models import Carrier
+from apps.fleet.pagination import CarrierPagination
 from apps.fleet.permissions import CarrierPermission
 from apps.fleet.serializers import CarrierSerializer
 
@@ -23,8 +24,10 @@ class CarrierViewSet(AuditUserMixin, SoftDeleteMixin, ModelViewSet):
                 ],
             ),
         )
-    )
+    ).order_by("name")
+    
     serializer_class = CarrierSerializer
     permission_classes = [CarrierPermission]
     filter_backends = [DjangoFilterBackend]
     filterset_class = CarrierFilter
+    pagination_class = CarrierPagination
