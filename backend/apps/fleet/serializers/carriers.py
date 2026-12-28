@@ -62,3 +62,20 @@ class CarrierSerializer(serializers.ModelSerializer):
             "deleted_by",
             "deleted_reason",
         ]
+
+
+class CarrierCreateSerializer(CarrierSerializer):
+    class Meta:
+        model = Carrier
+        fields = [
+            "id",
+            "name",
+            "address",
+            "contact_phone",
+            "contact_email",
+            "status",
+        ]
+        read_only_fields = [
+            "id",
+            "status",
+        ]
