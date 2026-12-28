@@ -6,9 +6,10 @@ import { StatusBadge } from '@app/shared/components/status-badge/status-badge';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { BackLink } from '@app/shared/components/back-link/back-link';
+import { Pagination } from '@app/shared/components/pagination/pagination';
 
 @Component({
-  imports: [StatusBadge, TranslatePipe, BackLink],
+  imports: [StatusBadge, TranslatePipe, BackLink, Pagination],
   selector: 'app-carrier-vehicles',
   styleUrl: './carrier-vehicles.scss',
   templateUrl: './carrier-vehicles.html',
@@ -20,6 +21,18 @@ export class CarrierVehicles {
   readonly vehicles = this.carrierVehiclesService.vehicles;
   readonly carrier = this.carrierVehiclesService.carrier;
   readonly loading = this.carrierVehiclesService.loading;
+
+  readonly totalCount = this.carrierVehiclesService.totalCount;
+  readonly currentPage = this.carrierVehiclesService.currentPage;
+  readonly pageSize = this.carrierVehiclesService.pageSize;
+
+  onPageChange(page: number): void {
+    const carrierId = this.route.snapshot.paramMap.get('id');
+
+    if (carrierId) {
+      this.carrierVehiclesService.loadByCarrier(carrierId, page);
+    }
+  }
 
   constructor() {
     const carrierId = this.route.snapshot.paramMap.get('id');

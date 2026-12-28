@@ -4,7 +4,7 @@
     <p>{{ 'fleet.carriers.description' | translate }}</p>
   </div>
 
-  <button type="button" class="primary-action">
+  <button type="button" class="primary-action" [routerLink]="['/fleet/carriers/new']">
     <svg lucidePlus aria-hidden="true"></svg>
     {{ 'fleet.carriers.create' | translate }}
   </button>

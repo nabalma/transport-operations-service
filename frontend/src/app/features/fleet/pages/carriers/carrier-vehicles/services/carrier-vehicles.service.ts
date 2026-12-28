@@ -11,18 +11,28 @@ export class CarrierVehiclesService {
   readonly vehicles = signal<Vehicle[]>([]);
   readonly loading = signal(false);
 
-  loadByCarrier(carrierId: string): void {
+  readonly totalCount = signal(0);
+  readonly currentPage = signal(1);
+  readonly pageSize = 5;
+
+  loadByCarrier(carrierId: string, page = 1): void {
     this.loading.set(true);
+    this.currentPage.set(page);
 
     forkJoin({
       carrier: this.fleetApi.fleetCarriersRetrieve(carrierId),
-      vehicles: this.fleetApi.fleetVehiclesList({ carrier: carrierId }),
+      vehicles: this.fleetApi.fleetVehiclesList({
+        carrier: carrierId,
+        page,
+        page_size: this.pageSize,
+      }),
     })
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
         next: ({ carrier, vehicles }) => {
           this.carrier.set(carrier);
-          this.vehicles.set(vehicles);
+          this.vehicles.set(vehicles.results);
+          this.totalCount.set(vehicles.count);
         },
         error: () => {
           // L'intercepteur global gère les erreurs réseau et serveur.

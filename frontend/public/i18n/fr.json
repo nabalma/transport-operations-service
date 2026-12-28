@@ -180,6 +180,21 @@
           "message": "Le transporteur sera supprimé de manière logique. Son historique sera conservé.",
           "confirm": "Supprimer"
         }
+      },
+      "createPage": {
+        "title": "Nouveau transporteur",
+        "description": "Renseignez les informations du transporteur.",
+        "name": "Nom du transporteur",
+        "address": "Adresse",
+        "phone": "Téléphone",
+        "email": "Courriel",
+        "submit": "Créer le transporteur",
+        "submitting": "Création en cours...",
+        "errors": {
+          "nameRequired": "Le nom du transporteur est obligatoire.",
+          "nameTooLong": "Le nom ne peut pas dépasser 255 caractères.",
+          "emailInvalid": "Veuillez saisir une adresse courriel valide."
+        }
       }
     },
     "vehicles": {

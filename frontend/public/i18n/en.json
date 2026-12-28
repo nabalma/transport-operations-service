@@ -180,6 +180,21 @@
           "message": "The carrier will be soft-deleted. Its history will be preserved.",
           "confirm": "Delete"
         }
+      },
+      "createPage": {
+        "title": "New carrier",
+        "description": "Enter the carrier information.",
+        "name": "Carrier name",
+        "address": "Address",
+        "phone": "Phone",
+        "email": "Email",
+        "submit": "Create carrier",
+        "submitting": "Creating...",
+        "errors": {
+          "nameRequired": "Carrier name is required.",
+          "nameTooLong": "Name cannot exceed 255 characters.",
+          "emailInvalid": "Enter a valid email address."
+        }
       }
     },
     "vehicles": {

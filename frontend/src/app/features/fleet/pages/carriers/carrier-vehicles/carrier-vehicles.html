@@ -40,6 +40,12 @@
           </tbody>
         </table>
       </div>
+      <app-pagination
+        [currentPage]="currentPage()"
+        [totalItems]="totalCount()"
+        [pageSize]="pageSize"
+        (pageChange)="onPageChange($event)"
+      />
     } @else {
       <p>{{ 'fleet.carriers.vehicles.empty' | translate }}</p>
     }
