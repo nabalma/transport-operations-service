@@ -12,6 +12,7 @@ import type { Observable } from 'rxjs';
 
 import type {
   Carrier,
+  CarrierCreateInput,
   CreateInspection,
   Defect,
   DefectCreate,
@@ -43,6 +44,7 @@ import type {
   MaintenanceWorkOrderItem,
   MaintenanceWorkOrderItemCreateInput,
   PaginatedCarrierList,
+  PaginatedVehicleList,
   PatchedCarrier,
   PatchedDefect,
   PatchedDowntime,
@@ -288,36 +290,36 @@ export class FleetService {
     });
   }
   fleetCarriersCreate<TData = Carrier>(
-    carrier: NonReadonly<Carrier>,
+    carrierCreateInput: CarrierCreateInput,
     options?: HttpClientBodyOptions,
   ): Observable<TData>;
   fleetCarriersCreate<TData = Carrier>(
-    carrier: NonReadonly<Carrier>,
+    carrierCreateInput: CarrierCreateInput,
     options?: HttpClientEventOptions,
   ): Observable<HttpEvent<TData>>;
   fleetCarriersCreate<TData = Carrier>(
-    carrier: NonReadonly<Carrier>,
+    carrierCreateInput: CarrierCreateInput,
     options?: HttpClientResponseOptions,
   ): Observable<AngularHttpResponse<TData>>;
   fleetCarriersCreate<TData = Carrier>(
-    carrier: NonReadonly<Carrier>,
+    carrierCreateInput: CarrierCreateInput,
     options?: HttpClientObserveOptions,
   ): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
     if (options?.observe === 'events') {
-      return this.http.post<TData>(`/api/fleet/carriers/`, carrier, {
+      return this.http.post<TData>(`/api/fleet/carriers/`, carrierCreateInput, {
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'events',
       });
     }
 
     if (options?.observe === 'response') {
-      return this.http.post<TData>(`/api/fleet/carriers/`, carrier, {
+      return this.http.post<TData>(`/api/fleet/carriers/`, carrierCreateInput, {
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'response',
       });
     }
 
-    return this.http.post<TData>(`/api/fleet/carriers/`, carrier, {
+    return this.http.post<TData>(`/api/fleet/carriers/`, carrierCreateInput, {
       ...(options as Omit<NonNullable<typeof options>, 'observe'>),
       observe: 'body',
     });
@@ -6497,19 +6499,19 @@ export class FleetService {
       observe: 'body',
     });
   }
-  fleetVehiclesList<TData = Vehicle[]>(
+  fleetVehiclesList<TData = PaginatedVehicleList>(
     params?: FleetVehiclesListParams,
     options?: HttpClientBodyOptions,
   ): Observable<TData>;
-  fleetVehiclesList<TData = Vehicle[]>(
+  fleetVehiclesList<TData = PaginatedVehicleList>(
     params?: FleetVehiclesListParams,
     options?: HttpClientEventOptions,
   ): Observable<HttpEvent<TData>>;
-  fleetVehiclesList<TData = Vehicle[]>(
+  fleetVehiclesList<TData = PaginatedVehicleList>(
     params?: FleetVehiclesListParams,
     options?: HttpClientResponseOptions,
   ): Observable<AngularHttpResponse<TData>>;
-  fleetVehiclesList<TData = Vehicle[]>(
+  fleetVehiclesList<TData = PaginatedVehicleList>(
     params?: FleetVehiclesListParams,
     options?: HttpClientObserveOptions,
   ): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
@@ -6973,7 +6975,7 @@ export type FleetVehicleMembershipsRetrieveClientResult = NonNullable<VehicleMem
 export type FleetVehicleMembershipsUpdateClientResult = NonNullable<VehicleMembership>;
 export type FleetVehicleMembershipsPartialUpdateClientResult = NonNullable<VehicleMembership>;
 export type FleetVehicleMembershipsDestroyClientResult = NonNullable<void>;
-export type FleetVehiclesListClientResult = NonNullable<Vehicle[]>;
+export type FleetVehiclesListClientResult = NonNullable<PaginatedVehicleList>;
 export type FleetVehiclesCreateClientResult = NonNullable<Vehicle>;
 export type FleetVehiclesRetrieveClientResult = NonNullable<Vehicle>;
 export type FleetVehiclesDestroyClientResult = NonNullable<void>;
