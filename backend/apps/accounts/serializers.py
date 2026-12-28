@@ -25,6 +25,32 @@ class AccessibleMenusSerializer(serializers.Serializer):
 
         return fields
 
+
+# Décrire les permissions d'une ressource.
+class PermissionResourceSerializer(serializers.Serializer):
+    resource = serializers.CharField()
+    actions = serializers.ListField(
+        child=serializers.CharField(),
+    )
+
+
+# Décrire les permissions accessibles par module.
+class AccessiblePermissionsSerializer(serializers.Serializer):
+
+    def get_fields(self):
+        fields = {}
+
+        for module in Module:
+            fields[module.value] = serializers.DictField(
+                child=PermissionResourceSerializer(),
+                required=False,
+            )
+
+        return fields
+
+
+
+
 # Informations de l'utilisateur actuellement connecté.
 class CurrentUserSerializer(serializers.ModelSerializer):
 
@@ -42,8 +68,8 @@ class CurrentUserSerializer(serializers.ModelSerializer):
     )
 
     menus = AccessibleMenusSerializer(read_only=True)
-
-    permissions = serializers.JSONField(read_only=True)
+    
+    permissions = AccessiblePermissionsSerializer(read_only=True)
 
     def to_representation(self, instance):
         data = super().to_representation(instance)
