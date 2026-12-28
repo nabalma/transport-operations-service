@@ -7,12 +7,19 @@ from apps.fleet.filters import CarrierFilter
 from apps.fleet.models import Carrier
 from apps.fleet.pagination import CarrierPagination
 from apps.fleet.permissions import CarrierPermission
-from apps.fleet.serializers import CarrierSerializer
+from apps.fleet.serializers import CarrierCreateSerializer, CarrierSerializer
 
 from .mixins import AuditUserMixin, SoftDeleteMixin
 
 
 class CarrierViewSet(AuditUserMixin, SoftDeleteMixin, ModelViewSet):
+
+    def get_serializer_class(self):
+                if self.action == "create":
+                    return CarrierCreateSerializer
+                return CarrierSerializer
+
+
     queryset = Carrier.objects.filter(is_deleted=False).annotate(
         vehicle_count=Count(
             "vehicles",

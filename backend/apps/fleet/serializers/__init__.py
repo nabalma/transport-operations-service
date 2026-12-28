@@ -6,7 +6,10 @@ from .availabilities import (
     VehicleAvailabilityEvaluationSerializer,
     VehicleAvailabilityEvaluationSummarySerializer,
 )
-from .carriers import CarrierSerializer
+from .carriers import (
+    CarrierCreateSerializer,
+    CarrierSerializer,
+)
 from .defects import (
     DefectReleaseRequestSerializer,
     DefectReleaseRequestSubmitSerializer,
@@ -69,6 +72,7 @@ from .vehicles import (
 
 __all__ = [
     "CarrierSerializer",
+    "CarrierCreateSerializer",
     "CarrierSummarySerializer",
     "CorrectiveActionSerializer",
     "CorrectiveActionSummarySerializer",

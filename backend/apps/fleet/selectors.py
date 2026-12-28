@@ -44,6 +44,7 @@ def list_vehicles() -> QuerySet[Vehicle]:
             "vehicle_memberships",
             "documents",
         )
+         .order_by("display_registration", "id")
     )
 
 #====================
