@@ -23,6 +23,8 @@ import {
   type ConfirmationDialogType,
 } from '@app/shared/components/confirmation-dialog/confirmation-dialog';
 
+import { AuthService } from '@app/core/auth/auth.service';
+
 type CarrierConfirmationAction = 'deactivate' | 'reactivate' | 'delete';
 
 @Component({
@@ -56,6 +58,20 @@ export class Carriers {
 
   readonly confirmationAction = signal<CarrierConfirmationAction | null>(null);
   readonly isConfirmationDialogOpen = computed(() => this.confirmationAction() !== null);
+
+  private readonly authService = inject(AuthService);
+
+  readonly canCreateCarrier = computed(() =>
+    this.authService.hasPermission('fleet', 'fleet.carriers', 'create'),
+  );
+
+  readonly canUpdateCarrier = computed(() =>
+    this.authService.hasPermission('fleet', 'fleet.carriers', 'update'),
+  );
+
+  readonly canDeleteCarrier = computed(() =>
+    this.authService.hasPermission('fleet', 'fleet.carriers', 'destroy'),
+  );
 
   readonly confirmationConfig = computed(() => {
     if (this.confirmationAction() === 'delete') {
