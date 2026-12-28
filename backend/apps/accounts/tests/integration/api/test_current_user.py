@@ -41,6 +41,7 @@ def test_authenticated_user_without_group(django_user_model):
     assert response.data["groups"] == []
     assert response.data["modules"] == []
     assert response.data["menus"] == {}
+    assert response.data["permissions"] == {}
 
 
 
@@ -64,6 +65,15 @@ def test_fleet_manager_can_access_fleet_module(django_user_model):
     assert response.data["modules"] == ["fleet"]
     assert set(response.data["menus"]) == {"fleet"}
     assert set(response.data["menus"]["fleet"]) == set(FleetMenu)
+    assert "fleet" in response.data["permissions"]
+    assert "carriers" in response.data["permissions"]["fleet"]
+    carrier_permissions = response.data["permissions"]["fleet"]["carriers"]
+
+    assert carrier_permissions["resource"] == "fleet.carriers"
+    assert set(carrier_permissions["actions"]) == {
+        "list",
+        "retrieve",
+    }
 
 
 @pytest.mark.django_db

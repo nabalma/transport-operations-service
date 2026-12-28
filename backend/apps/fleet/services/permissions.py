@@ -177,9 +177,10 @@ def get_accessible_permissions(user):
             ):
                 accessible_actions.append(action)
 
-        accessible_permissions[prefix] = {
-            "resource": permission_data["resource"],
-            "actions": accessible_actions,
-        }
+            if accessible_actions:
+                accessible_permissions[prefix] = {
+                    "resource": permission_data["resource"],
+                    "actions": accessible_actions,
+                }
 
     return accessible_permissions
