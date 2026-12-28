@@ -75,6 +75,25 @@ def test_fleet_manager_can_access_fleet_module(django_user_model):
         "retrieve",
     }
 
+    maintenance_permissions = response.data["permissions"]["fleet"]
+
+    assert (
+        maintenance_permissions["maintenance-components"]["resource"]
+        == "fleet.maintenance_components"
+    )
+    assert (
+        maintenance_permissions["maintenance-work-order-items"]["resource"]
+        == "fleet.maintenance_work_order_items"
+    )
+    assert (
+        maintenance_permissions["maintenance-work-orders"]["resource"]
+        == "fleet.maintenance_work_orders"
+    )
+    assert (
+        maintenance_permissions["maintenance-schedules"]["resource"]
+        == "fleet.maintenance_schedules"
+    )
+
 
 @pytest.mark.django_db
 def test_superuser_without_group_has_no_accessible_modules(django_user_model):

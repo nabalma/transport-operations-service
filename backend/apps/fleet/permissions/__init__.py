@@ -16,7 +16,10 @@ from .defects import (
 )
 from .inspections import InspectionConfigurationPermission, InspectionPermission
 from .maintenances import (
+    MaintenanceComponentPermission,
     MaintenancePolicyPermission,
+    MaintenanceSchedulePermission,
+    MaintenanceWorkOrderItemPermission,
     MaintenanceWorkOrderPermission,
 )
 from .memberships import (
@@ -44,6 +47,10 @@ __all__ = [
     # Maintenances
     "MaintenancePolicyPermission",
     "MaintenanceWorkOrderPermission",
+    "MaintenanceComponentPermission",
+    "MaintenanceSchedulePermission",
+    "MaintenanceWorkOrderItemPermission",
+    
 
 
     # Operations
