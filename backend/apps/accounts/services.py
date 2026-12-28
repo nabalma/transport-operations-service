@@ -5,6 +5,9 @@ from apps.accounts.constants import Module
 from apps.fleet.services.permissions import (
     get_accessible_menus as get_accessible_fleet_menus,
 )
+from apps.fleet.services.permissions import (
+    get_accessible_permissions as get_accessible_fleet_permissions,
+)
 from apps.trips.services.permissions import (
     get_accessible_menus as get_accessible_trips_menus,
 )
@@ -26,6 +29,21 @@ def get_accessible_menus(user):
             menus[module] = accessible_menus
 
     return menus
+
+
+# Récupérer les permissions accessibles pour chaque module.
+def get_accessible_permissions(user):
+    permissions = {}
+
+    accessible_fleet_permissions = (
+        get_accessible_fleet_permissions(user)
+    )
+
+    if accessible_fleet_permissions:
+        permissions[Module.FLEET] = accessible_fleet_permissions
+
+    return permissions
+
 
 
 # Déduire les modules accessibles à partir des menus.

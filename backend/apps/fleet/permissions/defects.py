@@ -8,6 +8,7 @@ from apps.fleet.constants import DefectCreationSource
 
 # -- SubmitDefectReleaseRequestPermission
 class SubmitDefectReleaseRequestPermission(BaseGroupPermission):
+    resource = "fleet.defects"
 
     def _get_allowed_groups(self, request, view):
         if request.method in SAFE_METHODS:
@@ -24,8 +25,27 @@ class SubmitDefectReleaseRequestPermission(BaseGroupPermission):
 
 
 
-# -- GenerateWorkOrderPermission
-class GenerateWorkOrderPermission(BaseGroupPermission):
+# -- DefectGenerateWorkOrderPermission
+class DefectGenerateWorkOrderPermission(BaseGroupPermission):
+    resource = "fleet.defects"
+
+    def _get_allowed_groups(self, request, view):
+        if request.method in SAFE_METHODS:
+            return [
+                UserGroup.MANAGER,
+                UserGroup.SUPERVISOR,
+                UserGroup.INSPECTOR,
+                UserGroup.FLEET_MANAGER,
+            ]
+
+        return [
+            UserGroup.FLEET_MANAGER,
+        ]
+
+
+# -- MaintenanceScheduleGenerateWorkOrderPermission
+class MaintenanceScheduleGenerateWorkOrderPermission(BaseGroupPermission):
+    resource = "fleet.maintenance_schedules"
 
     def _get_allowed_groups(self, request, view):
         if request.method in SAFE_METHODS:
@@ -44,6 +64,7 @@ class GenerateWorkOrderPermission(BaseGroupPermission):
 
 
 class ValidateDefectReleaseRequestPermission(BaseGroupPermission):
+    resource = "fleet.defect_release_requests"
 
     def _get_allowed_groups(self, request, view):
         if request.method in SAFE_METHODS:
@@ -92,6 +113,7 @@ class ValidateDefectReleaseRequestPermission(BaseGroupPermission):
 
 
 class DefectReleaseRequestPermission(BaseGroupPermission):
+    resource = "fleet.defect_release_requests"
 
     def _get_allowed_groups(self, request, view):
         if request.method in SAFE_METHODS:
@@ -111,6 +133,7 @@ class DefectReleaseRequestPermission(BaseGroupPermission):
 
 # -- DefectPermission
 class DefectPermission(BaseGroupPermission):
+    resource = "fleet.defects"
 
     def _get_allowed_groups(self, request, view):
         if request.method in SAFE_METHODS:

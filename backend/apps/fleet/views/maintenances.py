@@ -15,8 +15,11 @@ from apps.fleet.models import (
     MaintenanceWorkOrderItem,
 )
 from apps.fleet.permissions import (
-    GenerateWorkOrderPermission,
+    MaintenanceComponentPermission,
     MaintenancePolicyPermission,
+    MaintenanceScheduleGenerateWorkOrderPermission,
+    MaintenanceSchedulePermission,
+    MaintenanceWorkOrderItemPermission,
     MaintenanceWorkOrderPermission,
 )
 from apps.fleet.serializers import (
@@ -81,7 +84,7 @@ class MaintenanceComponentViewSet(ModelViewSet):
     )
 
     serializer_class = MaintenanceComponentSerializer
-    permission_classes = [MaintenancePolicyPermission]
+    permission_classes = [MaintenanceComponentPermission]
 
     def perform_create(self, serializer):
         component = create_maintenance_component(
@@ -111,7 +114,7 @@ class MaintenanceWorkOrderItemViewSet(
     )
 
     serializer_class = MaintenanceWorkOrderItemSerializer
-    permission_classes = [MaintenanceWorkOrderPermission]
+    permission_classes = [MaintenanceWorkOrderItemPermission]
 
     queryset = (
     MaintenanceWorkOrderItem.objects
@@ -451,7 +454,7 @@ class MaintenanceScheduleViewSet(ModelViewSet):
     """
 
     serializer_class = MaintenanceScheduleSerializer
-    permission_classes = [MaintenanceWorkOrderPermission]
+    permission_classes = [MaintenanceSchedulePermission]
 
     http_method_names = (
     "get",
@@ -619,7 +622,7 @@ class MaintenanceScheduleViewSet(ModelViewSet):
     methods=["post"],
     url_path="generate-work-order",
     serializer_class=MaintenanceScheduleGenerateWorkOrderInputSerializer,
-    permission_classes=[GenerateWorkOrderPermission]
+    permission_classes=[MaintenanceScheduleGenerateWorkOrderPermission]
 )
     def generate_work_order(
     self,

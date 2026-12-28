@@ -7,15 +7,19 @@ from .carriers import (
     CarrierPermission,
 )
 from .defects import (
+    DefectGenerateWorkOrderPermission,
     DefectPermission,
     DefectReleaseRequestPermission,
-    GenerateWorkOrderPermission,
+    MaintenanceScheduleGenerateWorkOrderPermission,
     SubmitDefectReleaseRequestPermission,
     ValidateDefectReleaseRequestPermission,
 )
 from .inspections import InspectionConfigurationPermission, InspectionPermission
 from .maintenances import (
+    MaintenanceComponentPermission,
     MaintenancePolicyPermission,
+    MaintenanceSchedulePermission,
+    MaintenanceWorkOrderItemPermission,
     MaintenanceWorkOrderPermission,
 )
 from .memberships import (
@@ -43,6 +47,10 @@ __all__ = [
     # Maintenances
     "MaintenancePolicyPermission",
     "MaintenanceWorkOrderPermission",
+    "MaintenanceComponentPermission",
+    "MaintenanceSchedulePermission",
+    "MaintenanceWorkOrderItemPermission",
+    
 
 
     # Operations
@@ -62,7 +70,8 @@ __all__ = [
 
     # Defects
     "SubmitDefectReleaseRequestPermission",
-    "GenerateWorkOrderPermission",
+    "DefectGenerateWorkOrderPermission",
+    "MaintenanceScheduleGenerateWorkOrderPermission",
     "ValidateDefectReleaseRequestPermission",
     "DefectReleaseRequestPermission",
     "DefectPermission",

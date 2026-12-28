@@ -2,7 +2,10 @@ from django.contrib.auth import get_user_model
 from rest_framework import serializers
 
 from .constants import MODULE_MENU_CATALOGS, Module
-from .services import get_accessible_menus
+from .services import (
+    get_accessible_menus,
+    get_accessible_permissions,
+)
 
 User = get_user_model()
 
@@ -40,12 +43,16 @@ class CurrentUserSerializer(serializers.ModelSerializer):
 
     menus = AccessibleMenusSerializer(read_only=True)
 
+    permissions = serializers.JSONField(read_only=True)
+
     def to_representation(self, instance):
         data = super().to_representation(instance)
         menus = get_accessible_menus(instance)
+        permissions = get_accessible_permissions(instance)
 
         data["modules"] = list(menus)
         data["menus"] = menus
+        data["permissions"] = permissions
 
         return data
 
@@ -59,6 +66,7 @@ class CurrentUserSerializer(serializers.ModelSerializer):
             "groups",
             "modules",
             "menus",
+            "permissions",
         ]
         read_only_fields = fields
 

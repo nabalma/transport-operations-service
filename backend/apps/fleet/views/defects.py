@@ -11,9 +11,9 @@ from rest_framework.viewsets import ModelViewSet, ReadOnlyModelViewSet
 from apps.fleet.constants import EvidenceOwnerType
 from apps.fleet.models import DefectReleaseRequest
 from apps.fleet.permissions import (
+    DefectGenerateWorkOrderPermission,
     DefectPermission,
     DefectReleaseRequestPermission,
-    GenerateWorkOrderPermission,
     SubmitDefectReleaseRequestPermission,
     ValidateDefectReleaseRequestPermission,
 )
@@ -104,7 +104,7 @@ class DefectViewSet(AuditUserMixin,SoftDeleteMixin,EvidenceMixin,ModelViewSet,):
     methods=["post"],
     url_path="generate-work-order",
     serializer_class=DefectGenerateWorkOrderInputSerializer,
-    permission_classes=[GenerateWorkOrderPermission]
+    permission_classes=[DefectGenerateWorkOrderPermission]
     )
     def generate_work_order(
     self,
