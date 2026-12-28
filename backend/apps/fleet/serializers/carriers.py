@@ -64,18 +64,12 @@ class CarrierSerializer(serializers.ModelSerializer):
         ]
 
 
-class CarrierCreateSerializer(CarrierSerializer):
+class CarrierCreateInputSerializer(CarrierSerializer):
     class Meta:
         model = Carrier
         fields = [
-            "id",
             "name",
             "address",
             "contact_phone",
             "contact_email",
-            "status",
-        ]
-        read_only_fields = [
-            "id",
-            "status",
         ]
