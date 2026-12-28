@@ -6,6 +6,8 @@ from apps.accounts.permissions import BaseGroupPermission
 
 # -- VehicleMembershipPermission
 class VehicleMembershipPermission(BaseGroupPermission):
+    resource = "fleet.vehicle_memberships"
+
     def _get_allowed_groups(self, request, view):
         if request.method in SAFE_METHODS:
             return [
@@ -24,6 +26,8 @@ class VehicleMembershipPermission(BaseGroupPermission):
 
 # -- VehicleMembershipRequestPermission
 class VehicleMembershipRequestPermission(BaseGroupPermission):
+    resource = "fleet.vehicle_membership_requests"
+    
     def _get_allowed_groups(self, request, view):
 
         if request.method in SAFE_METHODS:

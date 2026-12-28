@@ -6,6 +6,7 @@ from apps.accounts.permissions import BaseGroupPermission
 
 # -- CarrierPermission
 class CarrierPermission(BaseGroupPermission):
+    resource = "fleet.carriers"
 
     def _get_allowed_groups(self, request, view):
         if request.method in SAFE_METHODS:

@@ -5,6 +5,7 @@ from apps.accounts.permissions import BaseGroupPermission
 
 
 class DowntimePermission(BaseGroupPermission):
+    resource = "fleet.downtimes"
 
     def _get_allowed_groups(self, request, view):
         if request.method in SAFE_METHODS:
@@ -23,6 +24,7 @@ class DowntimePermission(BaseGroupPermission):
         ]
 
 class ReturnToServicePermission(BaseGroupPermission):
+    resource = "fleet.return_to_services"
 
     def _get_allowed_groups(self, request, view):
         if request.method in SAFE_METHODS:

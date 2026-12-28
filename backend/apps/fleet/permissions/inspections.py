@@ -7,6 +7,7 @@ from apps.accounts.permissions import BaseGroupPermission
 
 
 class InspectionPermission(BaseGroupPermission):
+    resource = "fleet.inspections"
 
     def _get_allowed_groups(self, request, view):
         if request.method in SAFE_METHODS:
@@ -23,6 +24,7 @@ class InspectionPermission(BaseGroupPermission):
 
 # -- InspectionConfigurationPermission
 class InspectionConfigurationPermission(BaseGroupPermission):
+    resource = "fleet.inspection_scoring_policies"
 
     def _get_allowed_groups(self, request, view):
         if request.method in SAFE_METHODS:

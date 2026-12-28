@@ -5,6 +5,7 @@ from apps.accounts.permissions import BaseGroupPermission
 
 
 class VehicleAvailabilityEvaluationPermission(BaseGroupPermission):
+    resource = "fleet.vehicle_availability_evaluations"
 
     def _get_allowed_groups(self, request, view):
         if request.method in SAFE_METHODS:
@@ -28,6 +29,7 @@ class VehicleAvailabilityEvaluationPermission(BaseGroupPermission):
 
 
 class VehicleAvailabilityEvaluationReasonPermission(BaseGroupPermission):
+    resource = "fleet.vehicle_availability_evaluation_reasons"
 
     def _get_allowed_groups(self, request, view):
         if request.method in SAFE_METHODS:

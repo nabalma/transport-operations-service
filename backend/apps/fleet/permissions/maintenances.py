@@ -6,6 +6,8 @@ from apps.accounts.permissions import BaseGroupPermission
 
 # -- MaintenancePolicyPermission
 class MaintenancePolicyPermission(BaseGroupPermission):
+    resource = "fleet.maintenance_policies"
+
     def _get_allowed_groups(self, request, view):
         if request.method in SAFE_METHODS:
             return [
@@ -24,6 +26,8 @@ class MaintenancePolicyPermission(BaseGroupPermission):
 
 
 class MaintenanceWorkOrderPermission(BaseGroupPermission):
+    resource = "fleet.maintenance_work_orders"
+    
     def _get_allowed_groups(self, request, view):
         if request.method in SAFE_METHODS:
             return [
