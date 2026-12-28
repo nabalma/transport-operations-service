@@ -52,6 +52,29 @@ describe('AuthService', () => {
     expect(service.user()).toBeNull();
   });
 
+  it('should verify whether the user has a permission', async () => {
+    const userWithPermissions = createFakeUser({
+      permissions: {
+        fleet: {
+          carriers: {
+            resource: 'fleet.carriers',
+            actions: ['create'],
+          },
+        },
+      },
+    });
+
+    const result = firstValueFrom(service.refreshCurrentUser());
+
+    const request = httpTesting.expectOne('/api/auth/me/');
+    request.flush(userWithPermissions);
+
+    await result;
+
+    expect(service.hasPermission('fleet', 'fleet.carriers', 'create')).toBe(true);
+
+    expect(service.hasPermission('fleet', 'fleet.carriers', 'delete')).toBe(false);
+  });
   // Vérifier que la demande CSRF précède la connexion.
   it('should request the CSRF cookie before login', () => {
     // Act

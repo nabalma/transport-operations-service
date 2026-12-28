@@ -21,6 +21,26 @@ export class AuthService {
   // Récupérer les menus accessibles à l'utilisateur.
   readonly menus = computed<CurrentUser['menus']>(() => this.user()?.menus ?? {});
 
+  // Récupérer les permissions accessibles à l'utilisateur.
+  readonly permissions = computed<CurrentUser['permissions']>(() => this.user()?.permissions ?? {});
+
+  // Vérifier si l'utilisateur peut exécuter une action sur une ressource.
+  hasPermission(
+    module: keyof CurrentUser['permissions'],
+    resource: string,
+    action: string,
+  ): boolean {
+    const modulePermissions = this.permissions()[module];
+
+    if (!modulePermissions) {
+      return false;
+    }
+
+    return Object.values(modulePermissions).some(
+      (permission) => permission.resource === resource && permission.actions.includes(action),
+    );
+  }
+
   // Vérifier si l'utilisateur possède plusieurs modules.
   readonly hasMultipleModules = computed(() => this.modules().length > 1);
 
