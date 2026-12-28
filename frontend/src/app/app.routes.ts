@@ -88,6 +88,13 @@ export const routes: Routes = [
               ),
           },
           {
+            path: 'carriers/new',
+            loadComponent: () =>
+              import('@app/features/fleet/pages/carriers/carrier-create/carrier-create').then(
+                (component) => component.CarrierCreate,
+              ),
+          },
+          {
             path: 'carriers/:id/vehicles',
             loadComponent: () =>
               import('@app/features/fleet/pages/carriers/carrier-vehicles/carrier-vehicles').then(

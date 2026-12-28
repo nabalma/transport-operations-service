@@ -1,0 +1,83 @@
+<section class="carrier-create">
+  <app-back-link labelKey="fleet.carriers.detail.back" />
+
+  <header class="carrier-create__header">
+    <h1>{{ 'fleet.carriers.createPage.title' | translate }}</h1>
+    <p>{{ 'fleet.carriers.createPage.description' | translate }}</p>
+  </header>
+
+  <form [formGroup]="carrierForm" (ngSubmit)="onSubmit()">
+    <div class="form-field">
+      <label for="name">
+        {{ 'fleet.carriers.createPage.name' | translate }}
+      </label>
+
+      <input id="name" type="text" formControlName="name" autocomplete="organization" />
+
+      @if (carrierForm.controls.name.touched && carrierForm.controls.name.hasError('required')) {
+        <small class="form-error">
+          {{ 'fleet.carriers.createPage.errors.nameRequired' | translate }}
+        </small>
+      }
+
+      @if (carrierForm.controls.name.touched && carrierForm.controls.name.hasError('maxlength')) {
+        <small class="form-error">
+          {{ 'fleet.carriers.createPage.errors.nameTooLong' | translate }}
+        </small>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="address">
+        {{ 'fleet.carriers.createPage.address' | translate }}
+      </label>
+
+      <textarea
+        id="address"
+        formControlName="address"
+        rows="3"
+        autocomplete="street-address"
+      ></textarea>
+    </div>
+
+    <div class="form-field">
+      <label for="contactPhone">
+        {{ 'fleet.carriers.createPage.phone' | translate }}
+      </label>
+
+      <input id="contactPhone" type="tel" formControlName="contactPhone" autocomplete="tel" />
+    </div>
+
+    <div class="form-field">
+      <label for="contactEmail">
+        {{ 'fleet.carriers.createPage.email' | translate }}
+      </label>
+
+      <input id="contactEmail" type="email" formControlName="contactEmail" autocomplete="email" />
+
+      @if (
+        carrierForm.controls.contactEmail.touched &&
+        carrierForm.controls.contactEmail.hasError('email')
+      ) {
+        <small class="form-error">
+          {{ 'fleet.carriers.createPage.errors.emailInvalid' | translate }}
+        </small>
+      }
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="secondary-button" (click)="onCancel()">
+        {{ 'common.cancel' | translate }}
+      </button>
+
+      <button type="submit" class="primary-action" [disabled]="isLoading()">
+        {{
+          (isLoading()
+            ? 'fleet.carriers.createPage.submitting'
+            : 'fleet.carriers.createPage.submit'
+          ) | translate
+        }}
+      </button>
+    </div>
+  </form>
+</section>
