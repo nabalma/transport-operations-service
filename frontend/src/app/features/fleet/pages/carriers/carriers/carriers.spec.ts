@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Carriers } from './carriers';
 import { provideTranslateService } from '@ngx-translate/core';
 import { CarriersService } from './services/carriers.service';
+import { provideRouter } from '@angular/router';
 
 describe('Carriers', () => {
   let component: Carriers;
@@ -10,7 +11,7 @@ describe('Carriers', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Carriers],
-      providers: [provideTranslateService()],
+      providers: [provideTranslateService(), provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Carriers);

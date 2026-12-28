@@ -1,12 +1,23 @@
 import { TestBed } from '@angular/core/testing';
-import { CarrierCreate } from './carrier-create';
 
-describe('CarrierCreate', () => {
-  let service: CarrierCreate;
+import { FleetService } from '@app/api/orval/fleet';
+import { CarrierCreateService } from './carrier-create';
+
+describe('CarrierCreateService', () => {
+  let service: CarrierCreateService;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(CarrierCreate);
+    TestBed.configureTestingModule({
+      providers: [
+        CarrierCreateService,
+        {
+          provide: FleetService,
+          useValue: {},
+        },
+      ],
+    });
+
+    service = TestBed.inject(CarrierCreateService);
   });
 
   it('should be created', () => {
