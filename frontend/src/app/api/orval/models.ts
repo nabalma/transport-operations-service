@@ -48,6 +48,20 @@ export interface AccessibleMenus {
   trips?: TripsEnum[];
 }
 
+export interface PermissionResource {
+  resource: string;
+  actions: string[];
+}
+
+export type AccessiblePermissionsFleet = { [key: string]: PermissionResource };
+
+export type AccessiblePermissionsTrips = { [key: string]: PermissionResource };
+
+export interface AccessiblePermissions {
+  fleet?: AccessiblePermissionsFleet;
+  trips?: AccessiblePermissionsTrips;
+}
+
 export type BlankEnum = (typeof BlankEnum)[keyof typeof BlankEnum];
 
 export const BlankEnum = {
@@ -166,6 +180,7 @@ export interface CurrentUser {
   readonly groups: readonly string[];
   readonly modules: readonly ModulesEnum[];
   readonly menus: AccessibleMenus;
+  readonly permissions: AccessiblePermissions;
 }
 
 /**

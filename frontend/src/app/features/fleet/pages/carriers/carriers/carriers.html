@@ -4,10 +4,12 @@
     <p>{{ 'fleet.carriers.description' | translate }}</p>
   </div>
 
-  <button type="button" class="primary-action" [routerLink]="['/fleet/carriers/new']">
-    <svg lucidePlus aria-hidden="true"></svg>
-    {{ 'fleet.carriers.create' | translate }}
-  </button>
+  @if (canCreateCarrier()) {
+    <button type="button" class="primary-action" [routerLink]="['/fleet/carriers/new']">
+      <svg lucidePlus aria-hidden="true"></svg>
+      {{ 'fleet.carriers.create' | translate }}
+    </button>
+  }
 </section>
 
 <section class="stats-grid">
@@ -141,26 +143,33 @@
 
               @if (carrierMenu.isOpen()) {
                 <div class="carrier-actions-options">
-                  <button type="button" class="carrier-action-option" (click)="carrierMenu.close()">
-                    {{ 'fleet.carriers.table.edit' | translate }}
-                  </button>
-
-                  @if (carrier.status === 'INACTIVE') {
+                  @if (canUpdateCarrier()) {
                     <button
                       type="button"
                       class="carrier-action-option"
-                      (click)="carrierMenu.close(); openConfirmationDialog('reactivate')"
+                      (click)="carrierMenu.close()"
                     >
-                      {{ 'fleet.carriers.table.reactivate' | translate }}
+                      {{ 'fleet.carriers.table.edit' | translate }}
                     </button>
-                  } @else {
-                    <button
-                      type="button"
-                      class="carrier-action-option"
-                      (click)="carrierMenu.close(); openConfirmationDialog('deactivate')"
-                    >
-                      {{ 'fleet.carriers.table.deactivate' | translate }}
-                    </button>
+                  }
+                  @if (canUpdateCarrier()) {
+                    @if (carrier.status === 'INACTIVE') {
+                      <button
+                        type="button"
+                        class="carrier-action-option"
+                        (click)="carrierMenu.close(); openConfirmationDialog('reactivate')"
+                      >
+                        {{ 'fleet.carriers.table.reactivate' | translate }}
+                      </button>
+                    } @else {
+                      <button
+                        type="button"
+                        class="carrier-action-option"
+                        (click)="carrierMenu.close(); openConfirmationDialog('deactivate')"
+                      >
+                        {{ 'fleet.carriers.table.deactivate' | translate }}
+                      </button>
+                    }
                   }
 
                   <a
@@ -170,14 +179,15 @@
                   >
                     {{ 'fleet.carriers.detail.viewVehicles' | translate }}
                   </a>
-
-                  <button
-                    type="button"
-                    class="carrier-action-option danger-action"
-                    (click)="carrierMenu.close(); openConfirmationDialog('delete')"
-                  >
-                    {{ 'fleet.carriers.table.delete' | translate }}
-                  </button>
+                  @if (canDeleteCarrier()) {
+                    <button
+                      type="button"
+                      class="carrier-action-option danger-action"
+                      (click)="carrierMenu.close(); openConfirmationDialog('delete')"
+                    >
+                      {{ 'fleet.carriers.table.delete' | translate }}
+                    </button>
+                  }
                 </div>
               }
             </div>

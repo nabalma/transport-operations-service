@@ -10,6 +10,7 @@ export function createFakeUser(overrides: Partial<CurrentUser> = {}): CurrentUse
     groups: ['Fleet Manager'],
     modules: ['fleet'],
     menus: {},
+    permissions: {},
     ...overrides,
   };
 }
