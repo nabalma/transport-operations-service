@@ -33,7 +33,23 @@ class CarrierSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Carrier
-        fields = "__all__"
+        fields = [
+            "id",
+            "name",
+            "address",
+            "contact_phone",
+            "contact_email",
+            "status",
+            "vehicle_count",
+            "created_at",
+            "created_by",
+            "updated_at",
+            "updated_by",
+            "is_deleted",
+            "deleted_at",
+            "deleted_by",
+            "deleted_reason",
+        ]
         read_only_fields = [
             "id",
             "vehicle_count",
