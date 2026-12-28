@@ -5,7 +5,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import type { CarrierCreateInput } from '@app/api/orval/models';
 import { BackLink } from '@app/shared/components/back-link/back-link';
 import { getHttpErrorMessage, isGlobalError } from '@app/core/utils/http-error';
-import { CarrierCreateService } from './services/carrier-create';
+import { CarrierCreateService } from './services/carrier-create.service';
 
 @Component({
   imports: [ReactiveFormsModule, TranslatePipe, BackLink],
