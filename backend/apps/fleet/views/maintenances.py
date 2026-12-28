@@ -15,8 +15,8 @@ from apps.fleet.models import (
     MaintenanceWorkOrderItem,
 )
 from apps.fleet.permissions import (
-    GenerateWorkOrderPermission,
     MaintenancePolicyPermission,
+    MaintenanceScheduleGenerateWorkOrderPermission,
     MaintenanceWorkOrderPermission,
 )
 from apps.fleet.serializers import (
@@ -619,7 +619,7 @@ class MaintenanceScheduleViewSet(ModelViewSet):
     methods=["post"],
     url_path="generate-work-order",
     serializer_class=MaintenanceScheduleGenerateWorkOrderInputSerializer,
-    permission_classes=[GenerateWorkOrderPermission]
+    permission_classes=[MaintenanceScheduleGenerateWorkOrderPermission]
 )
     def generate_work_order(
     self,

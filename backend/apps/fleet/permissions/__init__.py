@@ -7,9 +7,10 @@ from .carriers import (
     CarrierPermission,
 )
 from .defects import (
+    DefectGenerateWorkOrderPermission,
     DefectPermission,
     DefectReleaseRequestPermission,
-    GenerateWorkOrderPermission,
+    MaintenanceScheduleGenerateWorkOrderPermission,
     SubmitDefectReleaseRequestPermission,
     ValidateDefectReleaseRequestPermission,
 )
@@ -62,7 +63,8 @@ __all__ = [
 
     # Defects
     "SubmitDefectReleaseRequestPermission",
-    "GenerateWorkOrderPermission",
+    "DefectGenerateWorkOrderPermission",
+    "MaintenanceScheduleGenerateWorkOrderPermission",
     "ValidateDefectReleaseRequestPermission",
     "DefectReleaseRequestPermission",
     "DefectPermission",
