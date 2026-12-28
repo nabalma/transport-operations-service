@@ -1,21 +1,26 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { CarrierCreate } from './carrier-create';
+import { TestBed } from '@angular/core/testing';
 
-describe('CarrierCreate', () => {
-  let component: CarrierCreate;
-  let fixture: ComponentFixture<CarrierCreate>;
+import { FleetService } from '@app/api/orval/fleet';
+import { CarrierCreateService } from './carrier-create';
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [CarrierCreate],
-    }).compileComponents();
+describe('CarrierCreateService', () => {
+  let service: CarrierCreateService;
 
-    fixture = TestBed.createComponent(CarrierCreate);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [
+        CarrierCreateService,
+        {
+          provide: FleetService,
+          useValue: {},
+        },
+      ],
+    });
+
+    service = TestBed.inject(CarrierCreateService);
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('should be created', () => {
+    expect(service).toBeTruthy();
   });
 });
