@@ -3,6 +3,7 @@ from rest_framework.exceptions import ValidationError
 
 from apps.fleet.constants import VehicleMembershipStatus
 from apps.fleet.models import (
+    Carrier,
     Defect,
     Evidence,
     Inspection,
@@ -81,6 +82,19 @@ def list_active_fleet_vehicles() -> QuerySet[Vehicle]:
             "documents",
         )
         .distinct()
+        .order_by("display_registration", "id")
+    )
+
+
+def list_active_fleet_carriers() -> QuerySet[Carrier]:
+    return (
+        Carrier.objects
+        .filter(
+            is_deleted=False,
+            vehicles__in=list_active_fleet_vehicles(),
+        )
+        .distinct()
+        .order_by("name", "id")
     )
 
 #====================

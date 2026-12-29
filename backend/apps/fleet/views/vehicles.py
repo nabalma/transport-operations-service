@@ -19,6 +19,7 @@ from apps.fleet.permissions import (
     VehiclePermission,
 )
 from apps.fleet.selectors import (
+    list_active_fleet_carriers,
     list_active_fleet_vehicles,
     list_vehicle_membership_requests,
     list_vehicles,
@@ -31,6 +32,8 @@ from apps.fleet.serializers import (
     VehicleMembershipSerializer,
     VehicleSerializer,
 )
+from apps.fleet.serializers.carriers import CarrierSummarySerializer
+
 from apps.fleet.serializers.availabilities import (
     VehicleAvailabilityEvaluationInputSerializer,
     VehicleAvailabilityEvaluationSerializer,
@@ -100,7 +103,16 @@ class VehicleViewSet(
 
         if page is not None:
             serializer = self.get_serializer(page, many=True)
-            return self.get_paginated_response(serializer.data)
+            response = self.get_paginated_response(serializer.data)
+
+            response.data["filters"] = {
+                "carriers": CarrierSummarySerializer(
+                    list_active_fleet_carriers(),
+                    many=True,
+                ).data,
+            }
+
+            return response
 
         serializer = self.get_serializer(queryset, many=True)
         return Response(serializer.data, status=status.HTTP_200_OK)
