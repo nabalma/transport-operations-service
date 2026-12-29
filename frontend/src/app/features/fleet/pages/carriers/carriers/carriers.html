@@ -129,68 +129,71 @@
               <span>{{ 'fleet.carriers.table.view' | translate }}</span>
             </a>
 
-            <div appDropdown #carrierMenu="dropdown" class="carrier-actions-menu">
-              <button
-                #carrierMenuTrigger
-                type="button"
-                class="more-action"
-                aria-label="Plus d’actions"
-                [attr.aria-expanded]="carrierMenu.isOpen()"
-                (click)="carrierMenu.toggle(carrierMenuTrigger)"
-              >
-                <svg lucideEllipsis aria-hidden="true"></svg>
-              </button>
+            @if (canShowCarrierActions()) {
+              <div appDropdown #carrierMenu="dropdown" class="carrier-actions-menu">
+                <button
+                  #carrierMenuTrigger
+                  type="button"
+                  class="more-action"
+                  aria-label="Plus d’actions"
+                  [attr.aria-expanded]="carrierMenu.isOpen()"
+                  (click)="carrierMenu.toggle(carrierMenuTrigger)"
+                >
+                  <svg lucideEllipsis aria-hidden="true"></svg>
+                </button>
 
-              @if (carrierMenu.isOpen()) {
-                <div class="carrier-actions-options">
-                  @if (canUpdateCarrier()) {
-                    <button
-                      type="button"
-                      class="carrier-action-option"
-                      (click)="carrierMenu.close()"
-                    >
-                      {{ 'fleet.carriers.table.edit' | translate }}
-                    </button>
-                  }
-                  @if (canUpdateCarrier()) {
-                    @if (carrier.status === 'INACTIVE') {
+                @if (carrierMenu.isOpen()) {
+                  <div class="carrier-actions-options">
+                    @if (canUpdateCarrier()) {
                       <button
                         type="button"
                         class="carrier-action-option"
-                        (click)="carrierMenu.close(); openConfirmationDialog('reactivate')"
+                        (click)="carrierMenu.close()"
                       >
-                        {{ 'fleet.carriers.table.reactivate' | translate }}
-                      </button>
-                    } @else {
-                      <button
-                        type="button"
-                        class="carrier-action-option"
-                        (click)="carrierMenu.close(); openConfirmationDialog('deactivate')"
-                      >
-                        {{ 'fleet.carriers.table.deactivate' | translate }}
+                        {{ 'fleet.carriers.table.edit' | translate }}
                       </button>
                     }
-                  }
-
-                  <a
-                    class="carrier-action-option"
-                    [routerLink]="['/fleet/carriers', carrier.id, 'vehicles']"
-                    (click)="carrierMenu.close()"
-                  >
-                    {{ 'fleet.carriers.detail.viewVehicles' | translate }}
-                  </a>
-                  @if (canDeleteCarrier()) {
-                    <button
-                      type="button"
-                      class="carrier-action-option danger-action"
-                      (click)="carrierMenu.close(); openConfirmationDialog('delete')"
-                    >
-                      {{ 'fleet.carriers.table.delete' | translate }}
-                    </button>
-                  }
-                </div>
-              }
-            </div>
+                    @if (canUpdateCarrier()) {
+                      @if (carrier.status === 'INACTIVE') {
+                        <button
+                          type="button"
+                          class="carrier-action-option"
+                          (click)="carrierMenu.close(); openConfirmationDialog('reactivate')"
+                        >
+                          {{ 'fleet.carriers.table.reactivate' | translate }}
+                        </button>
+                      } @else {
+                        <button
+                          type="button"
+                          class="carrier-action-option"
+                          (click)="carrierMenu.close(); openConfirmationDialog('deactivate')"
+                        >
+                          {{ 'fleet.carriers.table.deactivate' | translate }}
+                        </button>
+                      }
+                    }
+                    @if (canListVehicles()) {
+                      <a
+                        class="carrier-action-option"
+                        [routerLink]="['/fleet/carriers', carrier.id, 'vehicles']"
+                        (click)="carrierMenu.close()"
+                      >
+                        {{ 'fleet.carriers.detail.viewVehicles' | translate }}
+                      </a>
+                    }
+                    @if (canDeleteCarrier()) {
+                      <button
+                        type="button"
+                        class="carrier-action-option danger-action"
+                        (click)="carrierMenu.close(); openConfirmationDialog('delete')"
+                      >
+                        {{ 'fleet.carriers.table.delete' | translate }}
+                      </button>
+                    }
+                  </div>
+                }
+              </div>
+            }
           </td>
         </tr>
       } @empty {
