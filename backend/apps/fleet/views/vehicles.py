@@ -32,12 +32,11 @@ from apps.fleet.serializers import (
     VehicleMembershipSerializer,
     VehicleSerializer,
 )
-from apps.fleet.serializers.carriers import CarrierSummarySerializer
-
 from apps.fleet.serializers.availabilities import (
     VehicleAvailabilityEvaluationInputSerializer,
     VehicleAvailabilityEvaluationSerializer,
 )
+from apps.fleet.serializers.carriers import CarrierSummarySerializer
 from apps.fleet.serializers.operations import DowntimeSerializer
 from apps.fleet.serializers.vehicles import VehicleManualDowntimeInputSerializer
 from apps.fleet.services.availabilities import evaluate_vehicle_availability
