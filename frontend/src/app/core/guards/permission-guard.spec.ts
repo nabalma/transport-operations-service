@@ -1,7 +1,6 @@
 import { signal } from '@angular/core';
 import {
   ActivatedRouteSnapshot,
-  CanActivateFn,
   Router,
   RouterStateSnapshot,
   provideRouter,
