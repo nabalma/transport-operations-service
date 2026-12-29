@@ -96,7 +96,7 @@
           <th>{{ 'fleet.vehicles.table.carrier' | translate }}</th>
           <th>{{ 'fleet.vehicles.table.capacity' | translate }}</th>
           <th>{{ 'fleet.vehicles.table.status' | translate }}</th>
-          <th>{{ 'fleet.vehicles.table.couplingDate' | translate }}</th>
+          <th>{{ 'fleet.vehicles.table.entryDate' | translate }}</th>
         </tr>
       </thead>
 
@@ -118,7 +118,7 @@
             </td>
 
             <td>
-              {{ vehicle.vehicle_coupling_start_date | date: 'dd/MM/yyyy' }}
+              {{ getFleetEntryDate(vehicle.id) | date: 'dd/MM/yyyy' }}
             </td>
           </tr>
         }

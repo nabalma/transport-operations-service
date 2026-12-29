@@ -229,7 +229,7 @@
         "carrier": "Transporteur",
         "capacity": "Capacité",
         "status": "Statut",
-        "couplingDate": "Date d'association",
+        "entryDate": "Date d'entrée en flotte",
         "actions": "Actions",
         "view": "Voir le véhicule",
         "documents": "Voir les documents",

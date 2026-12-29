@@ -230,7 +230,7 @@
         "carrier": "Carrier",
         "capacity": "Capacity",
         "status": "Status",
-        "couplingDate": "Coupling date",
+        "entryDate": "Fleet entry date",
         "actions": "Actions",
         "view": "View vehicle",
         "documents": "View documents",

@@ -111,6 +111,7 @@ export const VehicleMembershipStatusEnum = {
 export interface VehicleMembershipSummary {
   membership_type?: MembershipTypeEnum;
   status?: VehicleMembershipStatusEnum;
+  entry_date: string;
 }
 
 /**
