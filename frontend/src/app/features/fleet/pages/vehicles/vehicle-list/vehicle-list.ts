@@ -55,6 +55,15 @@ export class VehicleList {
     );
   }
 
+  getFleetEntryDate(vehicleId: string): string | null {
+    const vehicle = this.vehicles().find((item) => item.id === vehicleId);
+
+    return (
+      vehicle?.vehicle_memberships.find((membership) => membership.status === 'ACTIVE')
+        ?.entry_date ?? null
+    );
+  }
+
   onSearchChange(value: string): void {
     this.searchTerm.set(value);
   }
