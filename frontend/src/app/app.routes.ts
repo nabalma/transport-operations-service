@@ -5,6 +5,7 @@ import { authGuard } from '@app/core/guards/auth.guard';
 import { moduleGuard } from '@app/core/guards/module.guard';
 import { guestGuard } from '@app/core/guards/guest.guard';
 import { AppLayout } from '@app/shared/layouts/app-layout/app-layout';
+import { permissionGuard } from '@app/core/guards/permission-guard';
 
 export const routes: Routes = [
   {
@@ -20,6 +21,13 @@ export const routes: Routes = [
       {
         path: 'no-access',
         component: NoAccess,
+      },
+      {
+        path: 'forbidden',
+        loadComponent: () =>
+          import('@app/features/auth/pages/forbidden/forbidden').then(
+            (component) => component.Forbidden,
+          ),
       },
       {
         path: 'workspace',
@@ -93,6 +101,7 @@ export const routes: Routes = [
               import('@app/features/fleet/pages/carriers/carrier-create/carrier-create').then(
                 (component) => component.CarrierCreate,
               ),
+            canActivate: [permissionGuard('fleet', 'fleet.carriers', 'create')],
           },
           {
             path: 'carriers/:id/vehicles',
@@ -100,6 +109,7 @@ export const routes: Routes = [
               import('@app/features/fleet/pages/carriers/carrier-vehicles/carrier-vehicles').then(
                 (component) => component.CarrierVehicles,
               ),
+            canActivate: [permissionGuard('fleet', 'fleet.vehicles', 'list')],
           },
           {
             path: 'carriers/:id',
