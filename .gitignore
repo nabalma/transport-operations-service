@@ -32,6 +32,11 @@ backend/htmlcov/
 backend/schema.yaml
 
 
+# Rapports de permissions générés à la demande
+backend/permission-catalog-*.json
+backend/user-permissions*.json
+
+
 # ============================================================
 # FRONTEND - JavaScript / TypeScript
 # ============================================================
