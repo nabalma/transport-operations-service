@@ -23,6 +23,6 @@ describe('VehicleList', () => {
   it('should display the vehicle list title', () => {
     const element: HTMLElement = fixture.nativeElement;
 
-    expect(element.querySelector('h2')?.textContent).toContain('fleet.vehicles.title');
+    expect(element.querySelector('h1')?.textContent).toContain('fleet.vehicles.title');
   });
 });
