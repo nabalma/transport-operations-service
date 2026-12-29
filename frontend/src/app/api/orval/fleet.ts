@@ -11,6 +11,7 @@ import { Injectable, inject } from '@angular/core';
 import type { Observable } from 'rxjs';
 
 import type {
+  ActiveFleetVehicleListResponse,
   Carrier,
   CarrierCreateInput,
   CreateInspection,
@@ -6740,14 +6741,16 @@ export class FleetService {
       observe: 'body',
     });
   }
-  fleetVehiclesInFleetRetrieve<TData = Vehicle>(options?: HttpClientBodyOptions): Observable<TData>;
-  fleetVehiclesInFleetRetrieve<TData = Vehicle>(
+  fleetVehiclesInFleetRetrieve<TData = ActiveFleetVehicleListResponse>(
+    options?: HttpClientBodyOptions,
+  ): Observable<TData>;
+  fleetVehiclesInFleetRetrieve<TData = ActiveFleetVehicleListResponse>(
     options?: HttpClientEventOptions,
   ): Observable<HttpEvent<TData>>;
-  fleetVehiclesInFleetRetrieve<TData = Vehicle>(
+  fleetVehiclesInFleetRetrieve<TData = ActiveFleetVehicleListResponse>(
     options?: HttpClientResponseOptions,
   ): Observable<AngularHttpResponse<TData>>;
-  fleetVehiclesInFleetRetrieve<TData = Vehicle>(
+  fleetVehiclesInFleetRetrieve<TData = ActiveFleetVehicleListResponse>(
     options?: HttpClientObserveOptions,
   ): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
     if (options?.observe === 'events') {
@@ -6982,4 +6985,4 @@ export type FleetVehiclesDestroyClientResult = NonNullable<void>;
 export type FleetVehiclesDowntimesManualCreateClientResult =
   NonNullable<VehicleManualDowntimeInput>;
 export type FleetVehiclesEvaluateAvailabilityCreateClientResult = NonNullable<void>;
-export type FleetVehiclesInFleetRetrieveClientResult = NonNullable<Vehicle>;
+export type FleetVehiclesInFleetRetrieveClientResult = NonNullable<ActiveFleetVehicleListResponse>;
