@@ -23,7 +23,11 @@
       (click)="carrierMenu.toggle(carrierTrigger)"
     >
       <span>
-        {{ 'fleet.vehicles.filters.allCarriers' | translate }}
+        @if (selectedCarrier(); as carrier) {
+          {{ carrier.name }}
+        } @else {
+          {{ 'fleet.vehicles.filters.allCarriers' | translate }}
+        }
       </span>
 
       <svg
@@ -38,12 +42,25 @@
       <div class="filter-options" role="menu">
         <button
           type="button"
-          class="filter-option selected"
+          class="filter-option"
           role="menuitem"
+          [class.selected]="selectedCarrierId() === null"
           (click)="onCarrierChange(null); carrierMenu.close()"
         >
           {{ 'fleet.vehicles.filters.allCarriers' | translate }}
         </button>
+
+        @for (carrier of carriers(); track carrier.id) {
+          <button
+            type="button"
+            class="filter-option"
+            role="menuitem"
+            [class.selected]="selectedCarrierId() === carrier.id"
+            (click)="onCarrierChange(carrier.id); carrierMenu.close()"
+          >
+            {{ carrier.name }}
+          </button>
+        }
       </div>
     }
   </div>
@@ -53,3 +70,59 @@
     (valueChange)="onSearchChange($event)"
   />
 </section>
+
+<section class="vehicles-summary" aria-live="polite">
+  <span> {{ totalCount() }} {{ 'fleet.vehicles.count' | translate }} </span>
+</section>
+
+@if (loading()) {
+  <p class="list-state">
+    {{ 'fleet.vehicles.states.loading' | translate }}
+  </p>
+} @else if (error()) {
+  <p class="list-state list-state-error">
+    {{ 'fleet.vehicles.states.error' | translate }}
+  </p>
+} @else if (vehicles().length === 0) {
+  <p class="list-state">
+    {{ 'fleet.vehicles.states.empty' | translate }}
+  </p>
+} @else {
+  <section class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>{{ 'fleet.vehicles.table.vehicle' | translate }}</th>
+          <th>{{ 'fleet.vehicles.table.carrier' | translate }}</th>
+          <th>{{ 'fleet.vehicles.table.capacity' | translate }}</th>
+          <th>{{ 'fleet.vehicles.table.status' | translate }}</th>
+          <th>{{ 'fleet.vehicles.table.couplingDate' | translate }}</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (vehicle of vehicles(); track vehicle.id) {
+          <tr>
+            <td>
+              <strong>{{ vehicle.display_registration }}</strong>
+            </td>
+
+            <td>
+              {{ getCarrierName(vehicle.carrier) }}
+            </td>
+
+            <td>{{ getTotalCapacity(vehicle.id) }} L</td>
+
+            <td>
+              <app-status-badge [status]="vehicle.status" />
+            </td>
+
+            <td>
+              {{ vehicle.vehicle_coupling_start_date | date: 'dd/MM/yyyy' }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+}

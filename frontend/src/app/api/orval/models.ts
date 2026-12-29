@@ -62,6 +62,151 @@ export interface AccessiblePermissions {
   trips?: AccessiblePermissionsTrips;
 }
 
+export interface CarrierSummary {
+  readonly id: string;
+  /** @maxLength 255 */
+  name: string;
+}
+
+export interface ActiveFleetVehicleListFilters {
+  readonly carriers: readonly CarrierSummary[];
+}
+
+export interface TankerCompartmentSummary {
+  /**
+   * @minimum 0
+   * @maximum 32767
+   */
+  compartment_number: number;
+  /**
+   * @minimum 0
+   * @maximum 2147483647
+   */
+  capacity_liters: number;
+}
+
+/**
+ * * `SPOT` - Spot
+ * * `CONTRACTUAL` - Contractual
+ */
+export type MembershipTypeEnum = (typeof MembershipTypeEnum)[keyof typeof MembershipTypeEnum];
+
+export const MembershipTypeEnum = {
+  SPOT: 'SPOT',
+  CONTRACTUAL: 'CONTRACTUAL',
+} as const;
+
+/**
+ * * `ACTIVE` - Active
+ * * `ENDED` - Ended
+ */
+export type VehicleMembershipStatusEnum =
+  (typeof VehicleMembershipStatusEnum)[keyof typeof VehicleMembershipStatusEnum];
+
+export const VehicleMembershipStatusEnum = {
+  ACTIVE: 'ACTIVE',
+  ENDED: 'ENDED',
+} as const;
+
+export interface VehicleMembershipSummary {
+  membership_type?: MembershipTypeEnum;
+  status?: VehicleMembershipStatusEnum;
+}
+
+/**
+ * * `PRODUCT_INSURANCE` - Assurance produit
+ * * `CIVIL_INSURANCE` - Assurance responsabilité civile
+ * * `TECHNICAL_INSPECTION` - Visite technique
+ * * `TANK_CERTIFICATE` - Certificat citerne
+ * * `APPROVAL_CERTIFICATE` - Agrément
+ * * `REGISTRATION_CERTIFICATE` - Carte grise
+ * * `OTHER` - Autre
+ */
+export type DocumentTypeEnum = (typeof DocumentTypeEnum)[keyof typeof DocumentTypeEnum];
+
+export const DocumentTypeEnum = {
+  PRODUCT_INSURANCE: 'PRODUCT_INSURANCE',
+  CIVIL_INSURANCE: 'CIVIL_INSURANCE',
+  TECHNICAL_INSPECTION: 'TECHNICAL_INSPECTION',
+  TANK_CERTIFICATE: 'TANK_CERTIFICATE',
+  APPROVAL_CERTIFICATE: 'APPROVAL_CERTIFICATE',
+  REGISTRATION_CERTIFICATE: 'REGISTRATION_CERTIFICATE',
+  OTHER: 'OTHER',
+} as const;
+
+export interface VehicleDocumentSummary {
+  document_type: DocumentTypeEnum;
+  /** @nullable */
+  expires_at?: string | null;
+}
+
+/**
+ * * `AWAITING_FLEET_ENTRY` - Awaiting fleet entry
+ * * `ENTRY_REJECTED` - Entry rejected
+ * * `ACTIVE` - Active
+ * * `INACTIVE` - Inactive
+ * * `OUT_OF_SERVICE` - Out of service
+ */
+export type VehicleStatusEnum = (typeof VehicleStatusEnum)[keyof typeof VehicleStatusEnum];
+
+export const VehicleStatusEnum = {
+  AWAITING_FLEET_ENTRY: 'AWAITING_FLEET_ENTRY',
+  ENTRY_REJECTED: 'ENTRY_REJECTED',
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE',
+  OUT_OF_SERVICE: 'OUT_OF_SERVICE',
+} as const;
+
+export interface Vehicle {
+  readonly id: string;
+  readonly tanker_compartments: readonly TankerCompartmentSummary[];
+  readonly vehicle_memberships: readonly VehicleMembershipSummary[];
+  readonly documents: readonly VehicleDocumentSummary[];
+  readonly created_at: string;
+  readonly updated_at: string;
+  readonly is_deleted: boolean;
+  /** @nullable */
+  readonly deleted_at: string | null;
+  /** @nullable */
+  readonly deleted_reason: string | null;
+  /** @maxLength 50 */
+  tractor_registration: string;
+  /**
+   * @minimum 0
+   * @maximum 32767
+   */
+  tractor_manufacture_year: number;
+  /** @maxLength 50 */
+  tanker_registration: string;
+  /**
+   * @minimum 0
+   * @maximum 32767
+   */
+  tanker_manufacture_year: number;
+  readonly display_registration: string;
+  vehicle_coupling_start_date: string;
+  /** @nullable */
+  vehicle_coupling_end_date?: string | null;
+  readonly status: VehicleStatusEnum;
+  /** @nullable */
+  readonly created_by: number | null;
+  /** @nullable */
+  readonly updated_by: number | null;
+  /** @nullable */
+  readonly deleted_by: number | null;
+  carrier: string;
+}
+
+export interface ActiveFleetVehicleListResponse {
+  count: number;
+  /** @nullable */
+  next?: string | null;
+  /** @nullable */
+  previous?: string | null;
+  readonly results: readonly Vehicle[];
+  readonly filters: ActiveFleetVehicleListFilters;
+}
+
 export type BlankEnum = (typeof BlankEnum)[keyof typeof BlankEnum];
 
 export const BlankEnum = {
@@ -119,12 +264,6 @@ export interface CarrierCreateInput {
    */
   contact_phone?: string | null;
   contact_email?: string | null;
-}
-
-export interface CarrierSummary {
-  readonly id: string;
-  /** @maxLength 255 */
-  name: string;
 }
 
 /**
@@ -377,27 +516,6 @@ export interface DefectSummary {
 }
 
 /**
- * * `PRODUCT_INSURANCE` - Assurance produit
- * * `CIVIL_INSURANCE` - Assurance responsabilité civile
- * * `TECHNICAL_INSPECTION` - Visite technique
- * * `TANK_CERTIFICATE` - Certificat citerne
- * * `APPROVAL_CERTIFICATE` - Agrément
- * * `REGISTRATION_CERTIFICATE` - Carte grise
- * * `OTHER` - Autre
- */
-export type DocumentTypeEnum = (typeof DocumentTypeEnum)[keyof typeof DocumentTypeEnum];
-
-export const DocumentTypeEnum = {
-  PRODUCT_INSURANCE: 'PRODUCT_INSURANCE',
-  CIVIL_INSURANCE: 'CIVIL_INSURANCE',
-  TECHNICAL_INSPECTION: 'TECHNICAL_INSPECTION',
-  TANK_CERTIFICATE: 'TANK_CERTIFICATE',
-  APPROVAL_CERTIFICATE: 'APPROVAL_CERTIFICATE',
-  REGISTRATION_CERTIFICATE: 'REGISTRATION_CERTIFICATE',
-  OTHER: 'OTHER',
-} as const;
-
-/**
  * * `OPEN` - Open
  * * `CLOSED` - Closed
  */
@@ -621,17 +739,6 @@ export interface InspectionCriterionResult {
   /** @nullable */
   readonly updated_by: number | null;
 }
-
-/**
- * * `SPOT` - Spot
- * * `CONTRACTUAL` - Contractual
- */
-export type MembershipTypeEnum = (typeof MembershipTypeEnum)[keyof typeof MembershipTypeEnum];
-
-export const MembershipTypeEnum = {
-  SPOT: 'SPOT',
-  CONTRACTUAL: 'CONTRACTUAL',
-} as const;
 
 /**
  * * `DRAFT` - Draft
@@ -997,99 +1104,6 @@ export interface PaginatedCarrierList {
   /** @nullable */
   previous?: string | null;
   results: Carrier[];
-}
-
-export interface TankerCompartmentSummary {
-  /**
-   * @minimum 0
-   * @maximum 32767
-   */
-  compartment_number: number;
-  /**
-   * @minimum 0
-   * @maximum 2147483647
-   */
-  capacity_liters: number;
-}
-
-/**
- * * `ACTIVE` - Active
- * * `ENDED` - Ended
- */
-export type VehicleMembershipStatusEnum =
-  (typeof VehicleMembershipStatusEnum)[keyof typeof VehicleMembershipStatusEnum];
-
-export const VehicleMembershipStatusEnum = {
-  ACTIVE: 'ACTIVE',
-  ENDED: 'ENDED',
-} as const;
-
-export interface VehicleMembershipSummary {
-  membership_type?: MembershipTypeEnum;
-  status?: VehicleMembershipStatusEnum;
-}
-
-export interface VehicleDocumentSummary {
-  document_type: DocumentTypeEnum;
-  /** @nullable */
-  expires_at?: string | null;
-}
-
-/**
- * * `AWAITING_FLEET_ENTRY` - Awaiting fleet entry
- * * `ENTRY_REJECTED` - Entry rejected
- * * `ACTIVE` - Active
- * * `INACTIVE` - Inactive
- * * `OUT_OF_SERVICE` - Out of service
- */
-export type VehicleStatusEnum = (typeof VehicleStatusEnum)[keyof typeof VehicleStatusEnum];
-
-export const VehicleStatusEnum = {
-  AWAITING_FLEET_ENTRY: 'AWAITING_FLEET_ENTRY',
-  ENTRY_REJECTED: 'ENTRY_REJECTED',
-  ACTIVE: 'ACTIVE',
-  INACTIVE: 'INACTIVE',
-  OUT_OF_SERVICE: 'OUT_OF_SERVICE',
-} as const;
-
-export interface Vehicle {
-  readonly id: string;
-  readonly tanker_compartments: readonly TankerCompartmentSummary[];
-  readonly vehicle_memberships: readonly VehicleMembershipSummary[];
-  readonly documents: readonly VehicleDocumentSummary[];
-  readonly created_at: string;
-  readonly updated_at: string;
-  readonly is_deleted: boolean;
-  /** @nullable */
-  readonly deleted_at: string | null;
-  /** @nullable */
-  readonly deleted_reason: string | null;
-  /** @maxLength 50 */
-  tractor_registration: string;
-  /**
-   * @minimum 0
-   * @maximum 32767
-   */
-  tractor_manufacture_year: number;
-  /** @maxLength 50 */
-  tanker_registration: string;
-  /**
-   * @minimum 0
-   * @maximum 32767
-   */
-  tanker_manufacture_year: number;
-  readonly display_registration: string;
-  vehicle_coupling_start_date: string;
-  /** @nullable */
-  vehicle_coupling_end_date?: string | null;
-  readonly status: VehicleStatusEnum;
-  /** @nullable */
-  readonly created_by: number | null;
-  /** @nullable */
-  readonly updated_by: number | null;
-  /** @nullable */
-  readonly deleted_by: number | null;
-  carrier: string;
 }
 
 export interface PaginatedVehicleList {
