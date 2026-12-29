@@ -117,6 +117,7 @@ export const routes: Routes = [
               import('@app/features/fleet/pages/carriers/carrier-detail/carrier-detail').then(
                 (component) => component.CarrierDetail,
               ),
+            canActivate: [permissionGuard('fleet', 'fleet.carriers', 'retrieve')],
           },
           {
             path: 'memberships',
