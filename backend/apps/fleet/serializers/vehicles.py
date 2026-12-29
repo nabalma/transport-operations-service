@@ -39,6 +39,7 @@ class VehicleMembershipSummarySerializer(serializers.ModelSerializer):
         fields = [
             "membership_type",
             "status",
+            "entry_date",
         ]
 
 
