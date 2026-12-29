@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Forbidden } from './forbidden';
+import { provideTranslateService } from '@ngx-translate/core';
 
 describe('Forbidden', () => {
   let component: Forbidden;
@@ -8,6 +9,7 @@ describe('Forbidden', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Forbidden],
+      providers: [provideTranslateService()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Forbidden);
