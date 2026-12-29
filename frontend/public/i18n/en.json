@@ -205,8 +205,60 @@
       }
     },
     "vehicles": {
-      "title": "Vehicle list",
-      "placeholder": "The vehicle page will be developed here."
+      "title": "Vehicles",
+      "description": "View and manage your fleet vehicles.",
+      "create": "Add vehicle",
+      "count": "vehicle(s)",
+
+      "scope": {
+        "label": "Show",
+        "inFleet": "Vehicles in fleet",
+        "all": "All vehicles"
+      },
+
+      "filters": {
+        "carrier": "Carrier",
+        "allCarriers": "All carriers",
+        "search": "Search by registration",
+        "reset": "Reset"
+      },
+
+      "table": {
+        "vehicle": "Vehicle",
+        "tractorRegistration": "Tractor",
+        "tankerRegistration": "Tanker",
+        "carrier": "Carrier",
+        "capacity": "Capacity",
+        "status": "Status",
+        "couplingDate": "Coupling date",
+        "actions": "Actions",
+        "view": "View vehicle",
+        "documents": "View documents",
+        "moreActions": "More actions"
+      },
+
+      "status": {
+        "awaitingFleetEntry": "Awaiting fleet entry",
+        "entryRejected": "Entry rejected",
+        "active": "Active",
+        "inactive": "Inactive",
+        "outOfService": "Out of service"
+      },
+
+      "states": {
+        "loading": "Loading vehicles...",
+        "empty": "No vehicles found.",
+        "emptyWithFilters": "No vehicles match the selected filters.",
+        "error": "Unable to load vehicles.",
+        "retry": "Try again"
+      },
+
+      "pagination": {
+        "previous": "Previous",
+        "next": "Next",
+        "page": "Page",
+        "of": "of"
+      }
     },
     "vehicleDocuments": {
       "title": "Vehicle documents",
