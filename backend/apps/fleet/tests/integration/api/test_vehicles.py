@@ -62,3 +62,48 @@ def test_vehicles_are_paginated(fleet_manager_client, vehicles):
     assert response.data["count"] == 3
     assert len(response.data["results"]) == 2
     assert response.data["next"] is not None
+
+
+def test_in_fleet_returns_only_carriers_with_active_fleet_vehicles(
+    fleet_manager_client,
+):
+    fleet_carrier = models.Carrier.objects.create(
+        name="Fleet Carrier",
+    )
+    orphan_carrier = models.Carrier.objects.create(
+        name="Orphan Carrier",
+    )
+
+    vehicle = models.Vehicle.objects.create(
+        carrier=fleet_carrier,
+        tractor_registration="TRACTOR-FLEET",
+        tanker_registration="TANKER-FLEET",
+        tractor_manufacture_year=2020,
+        tanker_manufacture_year=2021,
+        vehicle_coupling_start_date=date(2024, 1, 1),
+    )
+
+    models.VehicleMembership.objects.create(
+        vehicle=vehicle,
+        carrier=fleet_carrier,
+        entry_date=date(2024, 1, 1),
+        status="ACTIVE",
+        exit_date=None,
+    )
+
+    response = fleet_manager_client.get(
+        reverse("vehicle-in-fleet"),
+    )
+
+    assert response.status_code == 200
+    assert len(response.data["results"]) == 1
+    assert response.data["filters"]["carriers"] == [
+        {
+            "id": str(fleet_carrier.id),
+            "name": fleet_carrier.name,
+        }
+    ]
+    assert orphan_carrier.name not in [
+        carrier["name"]
+        for carrier in response.data["filters"]["carriers"]
+    ]
