@@ -1,0 +1,39 @@
+.forbidden-content {
+  text-align: center;
+}
+
+.forbidden-content h1 {
+  margin: 18px 0 12px;
+  font-size: clamp(26px, 2.5vw, 36px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.forbidden-content p {
+  margin: 0;
+  font-size: clamp(14px, 1.1vw, 16px);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.forbidden-content app-back-link {
+  display: inline-block;
+  margin-top: 24px;
+}
+
+.forbidden-content {
+  min-height: 100%;
+  padding: 24px;
+  text-align: center;
+}
+
+.forbidden-illustration {
+  display: block;
+  width: 60%;
+  max-width: 680px;
+  max-height: 38vh;
+  object-fit: contain;
+  margin: 0 auto;
+}

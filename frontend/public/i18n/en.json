@@ -29,6 +29,13 @@
     "accessChecked": "Your access has been checked. No modules have been assigned to your account yet."
   },
 
+  "forbidden": {
+    "title": "Access denied",
+    "description": "You are signed in, but you do not have permission to access this page.",
+    "help": "Contact your administrator.",
+    "back": "Back"
+  },
+
   "userMenu": {
     "profile": "My profile",
     "logout": "Sign out"

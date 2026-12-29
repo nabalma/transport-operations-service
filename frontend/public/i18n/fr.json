@@ -28,6 +28,12 @@
     "refreshing": "Actualisation en cours…",
     "accessChecked": "Vos accès ont été vérifiés. Aucun module ne vous a encore été attribué."
   },
+  "forbidden": {
+    "title": "Accès refusé",
+    "description": "Vous êtes connecté, mais vous n’avez pas la permission d’accéder à cette page.",
+    "help": "Contactez votre administrateur.",
+    "back": "Retour"
+  },
 
   "userMenu": {
     "profile": "Mon profil",
