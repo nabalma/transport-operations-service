@@ -73,6 +73,14 @@ export class Carriers {
     this.authService.hasPermission('fleet', 'fleet.carriers', 'destroy'),
   );
 
+  readonly canListVehicles = computed(() =>
+    this.authService.hasPermission('fleet', 'fleet.vehicles', 'list'),
+  );
+
+  readonly canShowCarrierActions = computed(
+    () => this.canUpdateCarrier() || this.canListVehicles() || this.canDeleteCarrier(),
+  );
+
   readonly confirmationConfig = computed(() => {
     if (this.confirmationAction() === 'delete') {
       return {
