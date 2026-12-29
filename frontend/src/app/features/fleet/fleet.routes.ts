@@ -18,6 +18,7 @@ export const fleetRoutes: Routes = [
           import('@app/features/fleet/pages/vehicles/vehicle-list/vehicle-list').then(
             (component) => component.VehicleList,
           ),
+        canActivate: [permissionGuard('fleet', 'fleet.vehicles', 'list')],
       },
       {
         path: 'vehicles/documents',
@@ -25,6 +26,7 @@ export const fleetRoutes: Routes = [
           import('@app/features/fleet/pages/vehicles/vehicle-documents/vehicle-documents').then(
             (component) => component.VehicleDocuments,
           ),
+        canActivate: [permissionGuard('fleet', 'fleet.vehicles', 'list')],
       },
       {
         path: 'maintenance',
@@ -93,6 +95,7 @@ export const fleetRoutes: Routes = [
           import('@app/features/fleet/pages/memberships/memberships/memberships').then(
             (component) => component.Memberships,
           ),
+        canActivate: [permissionGuard('fleet', 'fleet.vehicle_memberships', 'list')],
       },
       {
         path: 'inspections',
@@ -100,6 +103,7 @@ export const fleetRoutes: Routes = [
           import('@app/features/fleet/pages/inspections/inspections/inspections').then(
             (component) => component.Inspections,
           ),
+        canActivate: [permissionGuard('fleet', 'fleet.inspections', 'list')],
       },
       {
         path: 'defects',
@@ -114,6 +118,7 @@ export const fleetRoutes: Routes = [
           import('@app/features/fleet/pages/downtimes/downtimes/downtimes').then(
             (component) => component.Downtimes,
           ),
+        canActivate: [permissionGuard('fleet', 'fleet.downtimes', 'list')],
       },
       {
         path: 'availability',
@@ -121,6 +126,7 @@ export const fleetRoutes: Routes = [
           import('@app/features/fleet/pages/availability/availability/availability').then(
             (component) => component.Availability,
           ),
+        canActivate: [permissionGuard('fleet', 'fleet.vehicle_availability_evaluations', 'list')],
       },
       {
         path: 'settings',
