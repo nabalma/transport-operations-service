@@ -1,0 +1,16 @@
+<label class="search-field">
+  <svg lucideSearch aria-hidden="true"></svg>
+
+  <span class="visually-hidden">
+    {{ placeholder() }}
+  </span>
+
+  <input
+    #searchInput
+    type="search"
+    [value]="value()"
+    [placeholder]="placeholder()"
+    [attr.aria-label]="placeholder()"
+    (input)="valueChange.emit(searchInput.value)"
+  />
+</label>

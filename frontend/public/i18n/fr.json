@@ -204,8 +204,60 @@
       }
     },
     "vehicles": {
-      "title": "Liste des véhicules",
-      "placeholder": "La page des véhicules sera développée ici."
+      "title": "Véhicules",
+      "description": "Consultez et gérez les véhicules de votre flotte.",
+      "create": "Ajouter un véhicule",
+      "count": "véhicule(s)",
+
+      "scope": {
+        "label": "Afficher",
+        "inFleet": "Véhicules en flotte",
+        "all": "Tous les véhicules"
+      },
+
+      "filters": {
+        "carrier": "Transporteur",
+        "allCarriers": "Tous les transporteurs",
+        "search": "Rechercher une immatriculation",
+        "reset": "Réinitialiser"
+      },
+
+      "table": {
+        "vehicle": "Véhicule",
+        "tractorRegistration": "Tracteur",
+        "tankerRegistration": "Citerne",
+        "carrier": "Transporteur",
+        "capacity": "Capacité",
+        "status": "Statut",
+        "couplingDate": "Date d'association",
+        "actions": "Actions",
+        "view": "Voir le véhicule",
+        "documents": "Voir les documents",
+        "moreActions": "Plus d'actions"
+      },
+
+      "status": {
+        "awaitingFleetEntry": "En attente d'entrée en flotte",
+        "entryRejected": "Entrée refusée",
+        "active": "Actif",
+        "inactive": "Inactif",
+        "outOfService": "Hors service"
+      },
+
+      "states": {
+        "loading": "Chargement des véhicules...",
+        "empty": "Aucun véhicule trouvé.",
+        "emptyWithFilters": "Aucun véhicule ne correspond aux filtres sélectionnés.",
+        "error": "Impossible de charger les véhicules.",
+        "retry": "Réessayer"
+      },
+
+      "pagination": {
+        "previous": "Précédent",
+        "next": "Suivant",
+        "page": "Page",
+        "of": "sur"
+      }
     },
     "vehicleDocuments": {
       "title": "Documents des véhicules",

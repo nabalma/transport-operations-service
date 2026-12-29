@@ -1,2 +1,55 @@
-<h2>{{ 'fleet.vehicles.title' | translate }}</h2>
-<p>{{ 'fleet.vehicles.placeholder' | translate }}</p>
+<section class="page-header">
+  <div>
+    <div class="title-row">
+      <h1>{{ 'fleet.vehicles.title' | translate }}</h1>
+      <span class="fleet-scope-badge">
+        {{ 'fleet.vehicles.scope.inFleet' | translate }}
+      </span>
+    </div>
+    <p>
+      {{ 'fleet.vehicles.description' | translate }}
+    </p>
+  </div>
+</section>
+
+<section class="filters" aria-label="Filtres des véhicules">
+  <div appDropdown #carrierMenu="dropdown" class="carrier-dropdown">
+    <button
+      #carrierTrigger
+      type="button"
+      class="filter-trigger"
+      aria-haspopup="menu"
+      [attr.aria-expanded]="carrierMenu.isOpen()"
+      (click)="carrierMenu.toggle(carrierTrigger)"
+    >
+      <span>
+        {{ 'fleet.vehicles.filters.allCarriers' | translate }}
+      </span>
+
+      <svg
+        lucideChevronDown
+        class="filter-chevron"
+        [class.open]="carrierMenu.isOpen()"
+        aria-hidden="true"
+      ></svg>
+    </button>
+
+    @if (carrierMenu.isOpen()) {
+      <div class="filter-options" role="menu">
+        <button
+          type="button"
+          class="filter-option selected"
+          role="menuitem"
+          (click)="onCarrierChange(null); carrierMenu.close()"
+        >
+          {{ 'fleet.vehicles.filters.allCarriers' | translate }}
+        </button>
+      </div>
+    }
+  </div>
+  <app-search-field
+    [placeholder]="'fleet.vehicles.filters.search' | translate"
+    [value]="searchTerm()"
+    (valueChange)="onSearchChange($event)"
+  />
+</section>
