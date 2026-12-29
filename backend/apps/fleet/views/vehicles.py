@@ -1,4 +1,5 @@
 from django_filters.rest_framework import DjangoFilterBackend
+from drf_spectacular.utils import extend_schema
 from rest_framework import mixins, status
 from rest_framework.decorators import action
 from rest_framework.response import Response
@@ -38,7 +39,10 @@ from apps.fleet.serializers.availabilities import (
 )
 from apps.fleet.serializers.carriers import CarrierSummarySerializer
 from apps.fleet.serializers.operations import DowntimeSerializer
-from apps.fleet.serializers.vehicles import VehicleManualDowntimeInputSerializer
+from apps.fleet.serializers.vehicles import (
+    ActiveFleetVehicleListResponseSerializer,
+    VehicleManualDowntimeInputSerializer,
+)
 from apps.fleet.services.availabilities import evaluate_vehicle_availability
 from apps.fleet.services.downtimes import create_manual_downtime
 from apps.fleet.services.membership import (
@@ -92,7 +96,9 @@ class VehicleViewSet(
     )
     serializer.instance = vehicle
 
-
+   @extend_schema(
+       responses=ActiveFleetVehicleListResponseSerializer,
+   )
    @action(detail=False, methods=["get"], url_path="in-fleet")
    def in_fleet(self, request):
         queryset = list_active_fleet_vehicles()

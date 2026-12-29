@@ -203,3 +203,29 @@ class VehicleManualDowntimeInputSerializer(
         required=False,
         allow_null=True,
     )
+
+
+class ActiveFleetVehicleListFiltersSerializer(serializers.Serializer):
+    carriers = CarrierSummarySerializer(
+        many=True,
+        read_only=True,
+    )
+
+
+class ActiveFleetVehicleListResponseSerializer(serializers.Serializer):
+    count = serializers.IntegerField()
+    next = serializers.URLField(
+        allow_null=True,
+        required=False,
+    )
+    previous = serializers.URLField(
+        allow_null=True,
+        required=False,
+    )
+    results = VehicleSerializer(
+        many=True,
+        read_only=True,
+    )
+    filters = ActiveFleetVehicleListFiltersSerializer(
+        read_only=True,
+    )
