@@ -1,7 +1,7 @@
 from django.db.models import QuerySet
 from rest_framework.exceptions import ValidationError
 
-from apps.fleet.constants import VehicleMembershipStatus
+from apps.fleet.constants import VehicleMembershipStatus, VehicleStatus
 from apps.fleet.models import (
     Carrier,
     Defect,
@@ -12,10 +12,6 @@ from apps.fleet.models import (
     VehicleAvailabilityEvaluation,
     VehicleMembershipRequest,
 )
-
-from apps.fleet.constants import VehicleMembershipStatus, VehicleStatus
-
-
 
 #====================
 #     VEHICULES
