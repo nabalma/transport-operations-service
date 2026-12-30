@@ -50,7 +50,31 @@ export class VehicleCreate {
     ],
     vehicle_coupling_start_date: ['', Validators.required],
     vehicle_coupling_end_date: [''],
+    tanker_compartments: this.formBuilder.array([
+      this.formBuilder.nonNullable.group({
+        compartment_number: [1, [Validators.required, Validators.min(1)]],
+        capacity_liters: [0, [Validators.required, Validators.min(1)]],
+      }),
+    ]),
   });
+
+  addTankerCompartment(): void {
+    const compartmentNumber = this.vehicleForm.controls.tanker_compartments.length + 1;
+    this.vehicleForm.controls.tanker_compartments.push(
+      this.formBuilder.nonNullable.group({
+        compartment_number: [compartmentNumber, [Validators.required, Validators.min(1)]],
+        capacity_liters: [0, [Validators.required, Validators.min(1)]],
+      }),
+    );
+  }
+
+  removeTankerCompartment(index: number): void {
+    if (this.vehicleForm.controls.tanker_compartments.length <= 1) {
+      return;
+    }
+
+    this.vehicleForm.controls.tanker_compartments.removeAt(index);
+  }
 
   onCarrierChange(carrierId: string): void {
     this.selectedCarrierId.set(carrierId);
@@ -79,6 +103,10 @@ export class VehicleCreate {
       tanker_manufacture_year: formValue.tanker_manufacture_year,
       vehicle_coupling_start_date: formValue.vehicle_coupling_start_date,
       vehicle_coupling_end_date: formValue.vehicle_coupling_end_date || null,
+      tanker_compartments: formValue.tanker_compartments.map((compartment) => ({
+        compartment_number: compartment.compartment_number,
+        capacity_liters: compartment.capacity_liters,
+      })),
     };
 
     this.vehicleCreateService.create(payload).subscribe({
