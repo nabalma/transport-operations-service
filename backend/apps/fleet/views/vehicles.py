@@ -26,9 +26,9 @@ from apps.fleet.permissions import (
 from apps.fleet.selectors import (
     list_active_fleet_carriers,
     list_active_fleet_vehicles,
-    list_vehicles_awaiting_fleet_entry,
     list_vehicle_membership_requests,
     list_vehicles,
+    list_vehicles_awaiting_fleet_entry,
 )
 from apps.fleet.serializers import (
     TankerCompartmentSerializer,
