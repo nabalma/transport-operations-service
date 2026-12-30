@@ -282,7 +282,9 @@
           "tractorManufactureYearInvalid": "Please enter a valid tractor manufacture year.",
           "tankerRegistrationRequired": "The tanker registration is required.",
           "tankerManufactureYearInvalid": "Please enter a valid tanker manufacture year.",
-          "couplingStartDateRequired": "The coupling start date is required."
+          "couplingStartDateRequired": "The coupling start date is required.",
+          "compartmentNumberInvalid": "must be greater than 0.",
+          "compartmentCapacityInvalid": "must be greater than 0."
         },
         "compartments": {
           "title": "Tanker compartments",
