@@ -126,3 +126,10 @@
     </table>
   </section>
 }
+
+<app-pagination
+  [currentPage]="currentPage()"
+  [totalItems]="totalCount()"
+  [pageSize]="pageSize"
+  (pageChange)="onPageChange($event)"
+/>
