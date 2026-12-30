@@ -1,0 +1,119 @@
+<app-back-link labelKey="fleet.carriers.detail.back" />
+<section class="page-header">
+  <div>
+    <h1>{{ 'fleet.vehicles.createPage.title' | translate }}</h1>
+    <p>{{ 'fleet.vehicles.createPage.description' | translate }}</p>
+  </div>
+</section>
+
+<form class="vehicle-form" [formGroup]="vehicleForm" (ngSubmit)="onSubmit()">
+  <div class="form-field form-field--full">
+    <label for="carrier">
+      {{ 'fleet.vehicles.createPage.fields.carrier' | translate }}
+    </label>
+
+    <div appDropdown #carrierMenu="dropdown" class="carrier-dropdown">
+      <button
+        #carrierTrigger
+        type="button"
+        class="filter-trigger"
+        aria-haspopup="menu"
+        [attr.aria-expanded]="carrierMenu.isOpen()"
+        (click)="carrierMenu.toggle(carrierTrigger)"
+      >
+        <span>
+          @if (selectedCarrier(); as carrier) {
+            {{ carrier.name }}
+          } @else {
+            {{ 'fleet.vehicles.createPage.fields.carrierPlaceholder' | translate }}
+          }
+        </span>
+
+        <svg
+          lucideChevronDown
+          class="filter-chevron"
+          [class.open]="carrierMenu.isOpen()"
+          aria-hidden="true"
+        ></svg>
+      </button>
+
+      @if (carrierMenu.isOpen()) {
+        <div class="filter-options" role="menu">
+          @for (carrier of carriers(); track carrier.id) {
+            <button
+              type="button"
+              class="filter-option"
+              role="menuitem"
+              [class.selected]="selectedCarrierId() === carrier.id"
+              (click)="onCarrierChange(carrier.id); carrierMenu.close()"
+            >
+              {{ carrier.name }}
+            </button>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="form-field">
+    <label for="tractor-registration">
+      {{ 'fleet.vehicles.createPage.fields.tractorRegistration' | translate }}
+    </label>
+    <input id="tractor-registration" type="text" formControlName="tractor_registration" />
+  </div>
+
+  <div class="form-field">
+    <label for="tractor-year">
+      {{ 'fleet.vehicles.createPage.fields.tractorManufactureYear' | translate }}
+    </label>
+    <input id="tractor-year" type="number" formControlName="tractor_manufacture_year" />
+  </div>
+
+  <div class="form-field">
+    <label for="tanker-registration">
+      {{ 'fleet.vehicles.createPage.fields.tankerRegistration' | translate }}
+    </label>
+    <input id="tanker-registration" type="text" formControlName="tanker_registration" />
+  </div>
+
+  <div class="form-field">
+    <label for="tanker-year">
+      {{ 'fleet.vehicles.createPage.fields.tankerManufactureYear' | translate }}
+    </label>
+    <input id="tanker-year" type="number" formControlName="tanker_manufacture_year" />
+  </div>
+
+  <div class="form-field">
+    <label for="coupling-start-date">
+      {{ 'fleet.vehicles.createPage.fields.couplingStartDate' | translate }}
+    </label>
+    <input id="coupling-start-date" type="date" formControlName="vehicle_coupling_start_date" />
+  </div>
+
+  <div class="form-field">
+    <label for="coupling-end-date">
+      {{ 'fleet.vehicles.createPage.fields.couplingEndDate' | translate }}
+    </label>
+    <input id="coupling-end-date" type="date" formControlName="vehicle_coupling_end_date" />
+  </div>
+  @if (createError()) {
+    <p class="form-error" role="alert">
+      {{ createError() | translate }}
+    </p>
+  }
+
+  <div class="form-actions">
+    <button type="button" class="secondary-button" (click)="onCancel()">
+      {{ 'fleet.vehicles.createPage.cancel' | translate }}
+    </button>
+
+    <button
+      type="submit"
+      class="primary-action"
+      [disabled]="isLoading()"
+      [attr.aria-busy]="isLoading()"
+    >
+      {{ 'fleet.vehicles.createPage.submit' | translate }}
+    </button>
+  </div>
+</form>
