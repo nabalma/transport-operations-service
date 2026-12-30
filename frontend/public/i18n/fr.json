@@ -275,7 +275,21 @@
         "submit": "Créer le véhicule",
         "cancel": "Annuler",
         "errors": {
-          "create": "Impossible de créer le véhicule."
+          "create": "Impossible de créer le véhicule.",
+          "carrierRequired": "Veuillez sélectionner un transporteur.",
+          "tractorRegistrationRequired": "L'immatriculation du tracteur est obligatoire.",
+          "tractorManufactureYearInvalid": "Veuillez saisir une année valide pour le tracteur.",
+          "tankerRegistrationRequired": "L'immatriculation de la citerne est obligatoire.",
+          "tankerManufactureYearInvalid": "Veuillez saisir une année valide pour la citerne.",
+          "couplingStartDateRequired": "La date de début du couplage est obligatoire."
+        },
+        "compartments": {
+          "title": "Compartiments de la citerne",
+          "description": "Ajoutez les compartiments et indiquez leur capacité.",
+          "add": "Ajouter un compartiment",
+          "number": "Numéro",
+          "capacity": "Capacité (litres)",
+          "remove": "Supprimer"
         }
       }
     },

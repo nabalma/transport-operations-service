@@ -276,7 +276,21 @@
         "submit": "Create vehicle",
         "cancel": "Cancel",
         "errors": {
-          "create": "Unable to create the vehicle."
+          "create": "Unable to create the vehicle.",
+          "carrierRequired": "Please select a carrier.",
+          "tractorRegistrationRequired": "The tractor registration is required.",
+          "tractorManufactureYearInvalid": "Please enter a valid tractor manufacture year.",
+          "tankerRegistrationRequired": "The tanker registration is required.",
+          "tankerManufactureYearInvalid": "Please enter a valid tanker manufacture year.",
+          "couplingStartDateRequired": "The coupling start date is required."
+        },
+        "compartments": {
+          "title": "Tanker compartments",
+          "description": "Add the compartments and specify their capacity.",
+          "add": "Add compartment",
+          "number": "Number",
+          "capacity": "Capacity (liters)",
+          "remove": "Remove"
         }
       }
     },

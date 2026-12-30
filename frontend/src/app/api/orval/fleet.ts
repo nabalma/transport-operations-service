@@ -77,8 +77,8 @@ import type {
   VehicleAvailabilityEvaluation,
   VehicleAvailabilityEvaluationReason,
   VehicleAvailabilityValidationInput,
+  VehicleCreate,
   VehicleDocument,
-  VehicleManualDowntimeInput,
   VehicleMembership,
   VehicleMembershipRequest,
 } from './models';
@@ -6544,37 +6544,37 @@ export class FleetService {
       params: filteredParams,
     });
   }
-  fleetVehiclesCreate<TData = Vehicle>(
-    vehicle: NonReadonly<Vehicle>,
+  fleetVehiclesCreate<TData = VehicleCreate>(
+    vehicleCreate: NonReadonly<VehicleCreate>,
     options?: HttpClientBodyOptions,
   ): Observable<TData>;
-  fleetVehiclesCreate<TData = Vehicle>(
-    vehicle: NonReadonly<Vehicle>,
+  fleetVehiclesCreate<TData = VehicleCreate>(
+    vehicleCreate: NonReadonly<VehicleCreate>,
     options?: HttpClientEventOptions,
   ): Observable<HttpEvent<TData>>;
-  fleetVehiclesCreate<TData = Vehicle>(
-    vehicle: NonReadonly<Vehicle>,
+  fleetVehiclesCreate<TData = VehicleCreate>(
+    vehicleCreate: NonReadonly<VehicleCreate>,
     options?: HttpClientResponseOptions,
   ): Observable<AngularHttpResponse<TData>>;
-  fleetVehiclesCreate<TData = Vehicle>(
-    vehicle: NonReadonly<Vehicle>,
+  fleetVehiclesCreate<TData = VehicleCreate>(
+    vehicleCreate: NonReadonly<VehicleCreate>,
     options?: HttpClientObserveOptions,
   ): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
     if (options?.observe === 'events') {
-      return this.http.post<TData>(`/api/fleet/vehicles/`, vehicle, {
+      return this.http.post<TData>(`/api/fleet/vehicles/`, vehicleCreate, {
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'events',
       });
     }
 
     if (options?.observe === 'response') {
-      return this.http.post<TData>(`/api/fleet/vehicles/`, vehicle, {
+      return this.http.post<TData>(`/api/fleet/vehicles/`, vehicleCreate, {
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'response',
       });
     }
 
-    return this.http.post<TData>(`/api/fleet/vehicles/`, vehicle, {
+    return this.http.post<TData>(`/api/fleet/vehicles/`, vehicleCreate, {
       ...(options as Omit<NonNullable<typeof options>, 'observe'>),
       observe: 'body',
     });
@@ -6652,92 +6652,84 @@ export class FleetService {
   /**
    * Crée une immobilisation manuelle pour ce véhicule.
    */
-  fleetVehiclesDowntimesManualCreate<TData = VehicleManualDowntimeInput>(
+  fleetVehiclesDowntimesManualCreate<TData = Vehicle>(
     id: string,
-    vehicleManualDowntimeInput: VehicleManualDowntimeInput,
+    vehicle: NonReadonly<Vehicle>,
     options?: HttpClientBodyOptions,
   ): Observable<TData>;
-  fleetVehiclesDowntimesManualCreate<TData = VehicleManualDowntimeInput>(
+  fleetVehiclesDowntimesManualCreate<TData = Vehicle>(
     id: string,
-    vehicleManualDowntimeInput: VehicleManualDowntimeInput,
+    vehicle: NonReadonly<Vehicle>,
     options?: HttpClientEventOptions,
   ): Observable<HttpEvent<TData>>;
-  fleetVehiclesDowntimesManualCreate<TData = VehicleManualDowntimeInput>(
+  fleetVehiclesDowntimesManualCreate<TData = Vehicle>(
     id: string,
-    vehicleManualDowntimeInput: VehicleManualDowntimeInput,
+    vehicle: NonReadonly<Vehicle>,
     options?: HttpClientResponseOptions,
   ): Observable<AngularHttpResponse<TData>>;
-  fleetVehiclesDowntimesManualCreate<TData = VehicleManualDowntimeInput>(
+  fleetVehiclesDowntimesManualCreate<TData = Vehicle>(
     id: string,
-    vehicleManualDowntimeInput: VehicleManualDowntimeInput,
+    vehicle: NonReadonly<Vehicle>,
     options?: HttpClientObserveOptions,
   ): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
     if (options?.observe === 'events') {
-      return this.http.post<TData>(
-        `/api/fleet/vehicles/${id}/downtimes/manual/`,
-        vehicleManualDowntimeInput,
-        {
-          ...(options as Omit<NonNullable<typeof options>, 'observe'>),
-          observe: 'events',
-        },
-      );
-    }
-
-    if (options?.observe === 'response') {
-      return this.http.post<TData>(
-        `/api/fleet/vehicles/${id}/downtimes/manual/`,
-        vehicleManualDowntimeInput,
-        {
-          ...(options as Omit<NonNullable<typeof options>, 'observe'>),
-          observe: 'response',
-        },
-      );
-    }
-
-    return this.http.post<TData>(
-      `/api/fleet/vehicles/${id}/downtimes/manual/`,
-      vehicleManualDowntimeInput,
-      {
-        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
-        observe: 'body',
-      },
-    );
-  }
-  /**
-   * Calcule et enregistre une nouvelle évaluation
-   * de disponibilité pour ce véhicule.
-   */
-  fleetVehiclesEvaluateAvailabilityCreate<TData = void>(
-    id: string,
-    options?: HttpClientBodyOptions,
-  ): Observable<TData>;
-  fleetVehiclesEvaluateAvailabilityCreate<TData = void>(
-    id: string,
-    options?: HttpClientEventOptions,
-  ): Observable<HttpEvent<TData>>;
-  fleetVehiclesEvaluateAvailabilityCreate<TData = void>(
-    id: string,
-    options?: HttpClientResponseOptions,
-  ): Observable<AngularHttpResponse<TData>>;
-  fleetVehiclesEvaluateAvailabilityCreate<TData = void>(
-    id: string,
-    options?: HttpClientObserveOptions,
-  ): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
-    if (options?.observe === 'events') {
-      return this.http.post<TData>(`/api/fleet/vehicles/${id}/evaluate-availability/`, undefined, {
+      return this.http.post<TData>(`/api/fleet/vehicles/${id}/downtimes/manual/`, vehicle, {
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'events',
       });
     }
 
     if (options?.observe === 'response') {
-      return this.http.post<TData>(`/api/fleet/vehicles/${id}/evaluate-availability/`, undefined, {
+      return this.http.post<TData>(`/api/fleet/vehicles/${id}/downtimes/manual/`, vehicle, {
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'response',
       });
     }
 
-    return this.http.post<TData>(`/api/fleet/vehicles/${id}/evaluate-availability/`, undefined, {
+    return this.http.post<TData>(`/api/fleet/vehicles/${id}/downtimes/manual/`, vehicle, {
+      ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+      observe: 'body',
+    });
+  }
+  /**
+   * Calcule et enregistre une nouvelle évaluation
+   * de disponibilité pour ce véhicule.
+   */
+  fleetVehiclesEvaluateAvailabilityCreate<TData = Vehicle>(
+    id: string,
+    vehicle: NonReadonly<Vehicle>,
+    options?: HttpClientBodyOptions,
+  ): Observable<TData>;
+  fleetVehiclesEvaluateAvailabilityCreate<TData = Vehicle>(
+    id: string,
+    vehicle: NonReadonly<Vehicle>,
+    options?: HttpClientEventOptions,
+  ): Observable<HttpEvent<TData>>;
+  fleetVehiclesEvaluateAvailabilityCreate<TData = Vehicle>(
+    id: string,
+    vehicle: NonReadonly<Vehicle>,
+    options?: HttpClientResponseOptions,
+  ): Observable<AngularHttpResponse<TData>>;
+  fleetVehiclesEvaluateAvailabilityCreate<TData = Vehicle>(
+    id: string,
+    vehicle: NonReadonly<Vehicle>,
+    options?: HttpClientObserveOptions,
+  ): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
+    if (options?.observe === 'events') {
+      return this.http.post<TData>(`/api/fleet/vehicles/${id}/evaluate-availability/`, vehicle, {
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'events',
+      });
+    }
+
+    if (options?.observe === 'response') {
+      return this.http.post<TData>(`/api/fleet/vehicles/${id}/evaluate-availability/`, vehicle, {
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'response',
+      });
+    }
+
+    return this.http.post<TData>(`/api/fleet/vehicles/${id}/evaluate-availability/`, vehicle, {
       ...(options as Omit<NonNullable<typeof options>, 'observe'>),
       observe: 'body',
     });
@@ -6992,10 +6984,9 @@ export type FleetVehicleMembershipsUpdateClientResult = NonNullable<VehicleMembe
 export type FleetVehicleMembershipsPartialUpdateClientResult = NonNullable<VehicleMembership>;
 export type FleetVehicleMembershipsDestroyClientResult = NonNullable<void>;
 export type FleetVehiclesListClientResult = NonNullable<PaginatedVehicleList>;
-export type FleetVehiclesCreateClientResult = NonNullable<Vehicle>;
+export type FleetVehiclesCreateClientResult = NonNullable<VehicleCreate>;
 export type FleetVehiclesRetrieveClientResult = NonNullable<Vehicle>;
 export type FleetVehiclesDestroyClientResult = NonNullable<void>;
-export type FleetVehiclesDowntimesManualCreateClientResult =
-  NonNullable<VehicleManualDowntimeInput>;
-export type FleetVehiclesEvaluateAvailabilityCreateClientResult = NonNullable<void>;
+export type FleetVehiclesDowntimesManualCreateClientResult = NonNullable<Vehicle>;
+export type FleetVehiclesEvaluateAvailabilityCreateClientResult = NonNullable<Vehicle>;
 export type FleetVehiclesInFleetRetrieveClientResult = NonNullable<ActiveFleetVehicleListResponse>;

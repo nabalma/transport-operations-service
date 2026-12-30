@@ -7,95 +7,201 @@
 </section>
 
 <form class="vehicle-form" [formGroup]="vehicleForm" (ngSubmit)="onSubmit()">
-  <div class="form-field form-field--full">
-    <label for="carrier">
-      {{ 'fleet.vehicles.createPage.fields.carrier' | translate }}
-    </label>
+  <div class="vehicle-details">
+    <div class="form-field form-field--full">
+      <label for="carrier">
+        {{ 'fleet.vehicles.createPage.fields.carrier' | translate }}
+      </label>
 
-    <div appDropdown #carrierMenu="dropdown" class="carrier-dropdown">
-      <button
-        #carrierTrigger
-        type="button"
-        class="filter-trigger"
-        aria-haspopup="menu"
-        [attr.aria-expanded]="carrierMenu.isOpen()"
-        (click)="carrierMenu.toggle(carrierTrigger)"
-      >
-        <span>
-          @if (selectedCarrier(); as carrier) {
-            {{ carrier.name }}
-          } @else {
-            {{ 'fleet.vehicles.createPage.fields.carrierPlaceholder' | translate }}
-          }
-        </span>
-
-        <svg
-          lucideChevronDown
-          class="filter-chevron"
-          [class.open]="carrierMenu.isOpen()"
-          aria-hidden="true"
-        ></svg>
-      </button>
-
-      @if (carrierMenu.isOpen()) {
-        <div class="filter-options" role="menu">
-          @for (carrier of carriers(); track carrier.id) {
-            <button
-              type="button"
-              class="filter-option"
-              role="menuitem"
-              [class.selected]="selectedCarrierId() === carrier.id"
-              (click)="onCarrierChange(carrier.id); carrierMenu.close()"
-            >
+      <div appDropdown #carrierMenu="dropdown" class="carrier-dropdown">
+        <button
+          #carrierTrigger
+          type="button"
+          class="filter-trigger"
+          aria-haspopup="menu"
+          [attr.aria-expanded]="carrierMenu.isOpen()"
+          (click)="carrierMenu.toggle(carrierTrigger)"
+        >
+          <span>
+            @if (selectedCarrier(); as carrier) {
               {{ carrier.name }}
-            </button>
-          }
+            } @else {
+              {{ 'fleet.vehicles.createPage.fields.carrierPlaceholder' | translate }}
+            }
+          </span>
+
+          <svg
+            lucideChevronDown
+            class="filter-chevron"
+            [class.open]="carrierMenu.isOpen()"
+            aria-hidden="true"
+          ></svg>
+        </button>
+
+        @if (carrierMenu.isOpen()) {
+          <div class="filter-options" role="menu">
+            @for (carrier of carriers(); track carrier.id) {
+              <button
+                type="button"
+                class="filter-option"
+                role="menuitem"
+                [class.selected]="selectedCarrierId() === carrier.id"
+                (click)="onCarrierChange(carrier.id); carrierMenu.close()"
+              >
+                {{ carrier.name }}
+              </button>
+            }
+          </div>
+        }
+      </div>
+      @if (
+        vehicleForm.controls.carrier.hasError('required') && vehicleForm.controls.carrier.touched
+      ) {
+        <small class="form-error">
+          {{ 'fleet.vehicles.createPage.errors.carrierRequired' | translate }}
+        </small>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="tractor-registration">
+        {{ 'fleet.vehicles.createPage.fields.tractorRegistration' | translate }}
+      </label>
+      <input id="tractor-registration" type="text" formControlName="tractor_registration" />
+      @if (
+        vehicleForm.controls.tractor_registration.hasError('required') &&
+        vehicleForm.controls.tractor_registration.touched
+      ) {
+        <small class="form-error">
+          {{ 'fleet.vehicles.createPage.errors.tractorRegistrationRequired' | translate }}
+        </small>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="tractor-year">
+        {{ 'fleet.vehicles.createPage.fields.tractorManufactureYear' | translate }}
+      </label>
+      <input id="tractor-year" type="number" formControlName="tractor_manufacture_year" />
+      @if (
+        vehicleForm.controls.tractor_manufacture_year.invalid &&
+        vehicleForm.controls.tractor_manufacture_year.touched
+      ) {
+        <small class="form-error">
+          {{ 'fleet.vehicles.createPage.errors.tractorManufactureYearInvalid' | translate }}
+        </small>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="tanker-registration">
+        {{ 'fleet.vehicles.createPage.fields.tankerRegistration' | translate }}
+      </label>
+      <input id="tanker-registration" type="text" formControlName="tanker_registration" />
+      @if (
+        vehicleForm.controls.tanker_registration.hasError('required') &&
+        vehicleForm.controls.tanker_registration.touched
+      ) {
+        <small class="form-error">
+          {{ 'fleet.vehicles.createPage.errors.tankerRegistrationRequired' | translate }}
+        </small>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="tanker-year">
+        {{ 'fleet.vehicles.createPage.fields.tankerManufactureYear' | translate }}
+      </label>
+      <input id="tanker-year" type="number" formControlName="tanker_manufacture_year" />
+      @if (
+        vehicleForm.controls.tanker_manufacture_year.invalid &&
+        vehicleForm.controls.tanker_manufacture_year.touched
+      ) {
+        <small class="form-error">
+          {{ 'fleet.vehicles.createPage.errors.tankerManufactureYearInvalid' | translate }}
+        </small>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="coupling-start-date">
+        {{ 'fleet.vehicles.createPage.fields.couplingStartDate' | translate }}
+      </label>
+      <input id="coupling-start-date" type="date" formControlName="vehicle_coupling_start_date" />
+      @if (
+        vehicleForm.controls.vehicle_coupling_start_date.hasError('required') &&
+        vehicleForm.controls.vehicle_coupling_start_date.touched
+      ) {
+        <small class="form-error">
+          {{ 'fleet.vehicles.createPage.errors.couplingStartDateRequired' | translate }}
+        </small>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="coupling-end-date">
+        {{ 'fleet.vehicles.createPage.fields.couplingEndDate' | translate }}
+      </label>
+      <input id="coupling-end-date" type="date" formControlName="vehicle_coupling_end_date" />
+    </div>
+  </div>
+  <section class="compartments-section">
+    <div class="compartments-header">
+      <div>
+        <h2>{{ 'fleet.vehicles.createPage.compartments.title' | translate }}</h2>
+        <p>
+          {{ 'fleet.vehicles.createPage.compartments.description' | translate }}
+        </p>
+      </div>
+
+      <button type="button" class="secondary-button" (click)="addTankerCompartment()">
+        {{ 'fleet.vehicles.createPage.compartments.add' | translate }}
+      </button>
+    </div>
+
+    <div formArrayName="tanker_compartments" class="compartments-list">
+      @for (
+        compartment of vehicleForm.controls.tanker_compartments.controls;
+        track $index;
+        let index = $index
+      ) {
+        <div class="compartment-row" [formGroupName]="index">
+          <div class="form-field">
+            <label [for]="'compartment-number-' + index">
+              {{ 'fleet.vehicles.createPage.compartments.number' | translate }}
+            </label>
+            <input
+              [id]="'compartment-number-' + index"
+              type="number"
+              formControlName="compartment_number"
+              min="1"
+            />
+          </div>
+
+          <div class="form-field">
+            <label [for]="'capacity-liters-' + index">
+              {{ 'fleet.vehicles.createPage.compartments.capacity' | translate }}
+            </label>
+            <input
+              [id]="'capacity-liters-' + index"
+              type="number"
+              formControlName="capacity_liters"
+              min="1"
+            />
+          </div>
+
+          <button
+            type="button"
+            class="remove-compartment-button"
+            [disabled]="vehicleForm.controls.tanker_compartments.length <= 1"
+            (click)="removeTankerCompartment(index)"
+          >
+            {{ 'fleet.vehicles.createPage.compartments.remove' | translate }}
+          </button>
         </div>
       }
     </div>
-  </div>
-
-  <div class="form-field">
-    <label for="tractor-registration">
-      {{ 'fleet.vehicles.createPage.fields.tractorRegistration' | translate }}
-    </label>
-    <input id="tractor-registration" type="text" formControlName="tractor_registration" />
-  </div>
-
-  <div class="form-field">
-    <label for="tractor-year">
-      {{ 'fleet.vehicles.createPage.fields.tractorManufactureYear' | translate }}
-    </label>
-    <input id="tractor-year" type="number" formControlName="tractor_manufacture_year" />
-  </div>
-
-  <div class="form-field">
-    <label for="tanker-registration">
-      {{ 'fleet.vehicles.createPage.fields.tankerRegistration' | translate }}
-    </label>
-    <input id="tanker-registration" type="text" formControlName="tanker_registration" />
-  </div>
-
-  <div class="form-field">
-    <label for="tanker-year">
-      {{ 'fleet.vehicles.createPage.fields.tankerManufactureYear' | translate }}
-    </label>
-    <input id="tanker-year" type="number" formControlName="tanker_manufacture_year" />
-  </div>
-
-  <div class="form-field">
-    <label for="coupling-start-date">
-      {{ 'fleet.vehicles.createPage.fields.couplingStartDate' | translate }}
-    </label>
-    <input id="coupling-start-date" type="date" formControlName="vehicle_coupling_start_date" />
-  </div>
-
-  <div class="form-field">
-    <label for="coupling-end-date">
-      {{ 'fleet.vehicles.createPage.fields.couplingEndDate' | translate }}
-    </label>
-    <input id="coupling-end-date" type="date" formControlName="vehicle_coupling_end_date" />
-  </div>
+  </section>
   @if (createError()) {
     <p class="form-error" role="alert">
       {{ createError() | translate }}
