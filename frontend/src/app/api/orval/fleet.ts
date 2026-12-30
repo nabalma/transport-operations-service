@@ -4,7 +4,13 @@
  * OpenAPI spec version: 0.0.0
  */
 import { HttpClient } from '@angular/common/http';
-import type { HttpContext, HttpEvent, HttpParams } from '@angular/common/http';
+import type {
+  HttpContext,
+  HttpEvent,
+  HttpHeaders,
+  HttpParams,
+  HttpResponse as AngularHttpResponse,
+} from '@angular/common/http';
 
 import { Injectable, inject } from '@angular/core';
 
@@ -85,8 +91,6 @@ import type {
   VehicleMembershipRequest,
 } from './models';
 
-import type { HttpHeaders, HttpResponse as AngularHttpResponse } from '@angular/common/http';
-
 // https://stackoverflow.com/questions/49579094/typescript-conditional-types-filter-out-readonly-properties-pick-only-requir/49579497#49579497
 type IfEquals<X, Y, A = X, B = never> =
   (<T>() => T extends X ? 1 : 2) extends <T>() => T extends Y ? 1 : 2 ? A : B;
@@ -120,11 +124,7 @@ type NonReadonly<T> = T extends string | number | boolean | bigint | symbol | nu
         : T extends object
           ? [T] extends [UnionToIntersection<T>]
             ? {
-                [P in keyof Writable<T>]: T[P] extends Blob
-                  ? T[P]
-                  : T[P] extends object
-                    ? NonReadonly<NonNullable<T[P]>>
-                    : T[P];
+                [P in keyof Writable<T>]: NonReadonly<T[P]>;
               }
             : DistributeReadOnlyOverUnions<T>
           : T;
@@ -135,6 +135,8 @@ interface HttpClientOptions {
   readonly params?:
     HttpParams | Record<string, string | number | boolean | Array<string | number | boolean>>;
   readonly reportProgress?: boolean;
+  readonly reportUploadProgress?: boolean;
+  readonly reportDownloadProgress?: boolean;
   readonly withCredentials?: boolean;
   readonly credentials?: RequestCredentials;
   readonly keepalive?: boolean;
@@ -220,11 +222,11 @@ function filterParams(
       // With a paramsSerializer (preserveRequiredNullables) the literal null
       // is passed through for it to consume; without one, emit an empty
       // string so the required key still reaches the wire as `?key=`
-      // instead of being silently dropped. See #3712.
+      // instead of being silently dropped.
       filteredParams[key] = preserveRequiredNullables ? null : '';
     } else if (value instanceof Date && !Number.isNaN(value.getTime())) {
       // useDates produces Date query params; serialize to ISO so they reach
-      // the wire instead of being dropped by the primitive check below. See #3856.
+      // the wire instead of being dropped by the primitive check below.
       filteredParams[key] = value.toISOString();
     } else if (
       value != null &&
