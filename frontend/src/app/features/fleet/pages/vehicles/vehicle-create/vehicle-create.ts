@@ -3,12 +3,19 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { VehicleCreateService, type VehicleCreatePayload } from './services/vehicle-create.service';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Router } from '@angular/router';
-import { LucideChevronDown } from '@lucide/angular';
+import { LucideChevronDown, LucidePlus } from '@lucide/angular';
 import { DropdownDirective } from '@app/shared/directives/dropdown/dropdown.directive';
 import { BackLink } from '@app/shared/components/back-link/back-link';
 
 @Component({
-  imports: [ReactiveFormsModule, TranslatePipe, DropdownDirective, LucideChevronDown, BackLink],
+  imports: [
+    ReactiveFormsModule,
+    TranslatePipe,
+    DropdownDirective,
+    LucideChevronDown,
+    LucidePlus,
+    BackLink,
+  ],
   selector: 'app-vehicle-create',
   styleUrl: './vehicle-create.scss',
   templateUrl: './vehicle-create.html',
