@@ -7,6 +7,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 
 import { BackLink } from '@app/shared/components/back-link/back-link';
 import { Pagination } from '@app/shared/components/pagination/pagination';
+import type { Vehicle } from '@app/api/orval/models';
 
 @Component({
   imports: [StatusBadge, TranslatePipe, BackLink, Pagination],
@@ -32,6 +33,13 @@ export class CarrierVehicles {
     if (carrierId) {
       this.carrierVehiclesService.loadByCarrier(carrierId, page);
     }
+  }
+
+  getTotalCapacity(vehicle: Vehicle): number {
+    return vehicle.tanker_compartments.reduce(
+      (total, compartment) => total + compartment.capacity_liters,
+      0,
+    );
   }
 
   constructor() {
