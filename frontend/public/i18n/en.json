@@ -258,6 +258,26 @@
         "next": "Next",
         "page": "Page",
         "of": "of"
+      },
+      "createPage": {
+        "label": "Add vehicle",
+        "title": "Add vehicle",
+        "description": "Register a new vehicle in the system.",
+        "fields": {
+          "carrier": "Carrier",
+          "carrierPlaceholder": "Select a carrier",
+          "tractorRegistration": "Tractor registration",
+          "tractorManufactureYear": "Tractor manufacture year",
+          "tankerRegistration": "Tanker registration",
+          "tankerManufactureYear": "Tanker manufacture year",
+          "couplingStartDate": "Coupling start date",
+          "couplingEndDate": "Coupling end date"
+        },
+        "submit": "Create vehicle",
+        "cancel": "Cancel",
+        "errors": {
+          "create": "Unable to create the vehicle."
+        }
       }
     },
     "vehicleDocuments": {
