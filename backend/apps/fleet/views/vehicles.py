@@ -28,6 +28,7 @@ from apps.fleet.selectors import (
     list_active_fleet_vehicles,
     list_vehicle_membership_requests,
     list_vehicles,
+    list_vehicles_awaiting_fleet_entry,
 )
 from apps.fleet.serializers import (
     TankerCompartmentSerializer,
@@ -47,6 +48,7 @@ from apps.fleet.serializers.vehicles import (
     ActiveFleetVehicleListResponseSerializer,
     VehicleCreateSerializer,
     VehicleManualDowntimeInputSerializer,
+    VehicleMembershipEligibleSummarySerializer,
 )
 from apps.fleet.services.availabilities import evaluate_vehicle_availability
 from apps.fleet.services.downtimes import create_manual_downtime
@@ -95,18 +97,59 @@ class VehicleViewSet(
 
 
    def perform_create(self, serializer):
-    vehicle = create_vehicle(
-        carrier=serializer.validated_data["carrier"],
-        tractor_registration=serializer.validated_data["tractor_registration"],
-        tractor_manufacture_year=serializer.validated_data["tractor_manufacture_year"],
-        tanker_registration=serializer.validated_data["tanker_registration"],
-        tanker_manufacture_year=serializer.validated_data["tanker_manufacture_year"],
-        vehicle_coupling_start_date=serializer.validated_data["vehicle_coupling_start_date"],
-        vehicle_coupling_end_date=serializer.validated_data.get("vehicle_coupling_end_date"),
-        tanker_compartments=serializer.validated_data["tanker_compartments"],
-        user=self.request.user,
-    )
-    serializer.instance = vehicle
+        vehicle = create_vehicle(
+            carrier=serializer.validated_data["carrier"],
+            tractor_registration=serializer.validated_data["tractor_registration"],
+            tractor_manufacture_year=serializer.validated_data["tractor_manufacture_year"],
+            tanker_registration=serializer.validated_data["tanker_registration"],
+            tanker_manufacture_year=serializer.validated_data["tanker_manufacture_year"],
+            vehicle_coupling_start_date=serializer.validated_data["vehicle_coupling_start_date"],
+            vehicle_coupling_end_date=serializer.validated_data.get("vehicle_coupling_end_date"),
+            tanker_compartments=serializer.validated_data["tanker_compartments"],
+            user=self.request.user,
+        )
+        serializer.instance = vehicle
+
+
+   @extend_schema(
+       operation_id="fleet_vehicles_awaiting_fleet_entry",
+       responses=VehicleMembershipEligibleSummarySerializer(many=True),
+       parameters=[
+           OpenApiParameter(
+               name="page",
+               type=OpenApiTypes.INT,
+               location=OpenApiParameter.QUERY,
+               required=False,
+           ),
+           OpenApiParameter(
+               name="page_size",
+               type=OpenApiTypes.INT,
+               location=OpenApiParameter.QUERY,
+               required=False,
+           ),
+       ],
+   )
+   @action(
+       detail=False,
+       methods=["get"],
+       url_path="awaiting-fleet-entry",
+   )
+   def awaiting_fleet_entry(self, request):
+       vehicles = list_vehicles_awaiting_fleet_entry()
+       page = self.paginate_queryset(vehicles)
+
+       serializer = VehicleMembershipEligibleSummarySerializer(
+           page if page is not None else vehicles,
+           many=True,
+           context={"request": request},
+       )
+
+       if page is not None:
+           return self.get_paginated_response(serializer.data)
+
+       return Response(serializer.data)
+
+   
 
    @extend_schema(
         parameters=[

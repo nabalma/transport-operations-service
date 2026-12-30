@@ -1,7 +1,7 @@
 from django.db.models import QuerySet
 from rest_framework.exceptions import ValidationError
 
-from apps.fleet.constants import VehicleMembershipStatus
+from apps.fleet.constants import VehicleMembershipStatus, VehicleStatus
 from apps.fleet.models import (
     Carrier,
     Defect,
@@ -96,6 +96,26 @@ def list_active_fleet_carriers() -> QuerySet[Carrier]:
         .distinct()
         .order_by("name", "id")
     )
+
+
+
+def list_vehicles_awaiting_fleet_entry() -> QuerySet[Vehicle]:
+    return (
+        Vehicle.objects
+        .filter(
+            is_deleted=False,
+            status=VehicleStatus.AWAITING_FLEET_ENTRY,
+        )
+        .exclude(
+            vehicle_memberships__status=VehicleMembershipStatus.ACTIVE,
+            vehicle_memberships__exit_date__isnull=True,
+            vehicle_memberships__is_deleted=False,
+        )
+        .select_related("carrier")
+        .prefetch_related("tanker_compartments")
+        .order_by("display_registration", "id")
+    )
+
 
 #====================
 #     INSPECTIONS
