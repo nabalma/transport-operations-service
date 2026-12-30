@@ -1,15 +1,17 @@
 from django.core.exceptions import ValidationError as DjangoValidationError
+from django.db import transaction
 from django.utils import timezone
 from rest_framework.exceptions import ValidationError
 
 from apps.fleet.constants import CarrierStatus, VehicleStatus
-from apps.fleet.models import Vehicle, VehicleAgePolicyConfiguration
+from apps.fleet.models import TankerCompartment, Vehicle, VehicleAgePolicyConfiguration
 
 
 # -------------------------------------------------------------------
 # Crée un véhicule avec le statut initial AWAITING_FLEET_ENTRY.
 # Valide ses données et renseigne automatiquement les champs d’audit.
 # -------------------------------------------------------------------
+@transaction.atomic
 def create_vehicle(
     *,
     carrier,
@@ -19,6 +21,7 @@ def create_vehicle(
     tanker_manufacture_year: int,
     vehicle_coupling_start_date,
     user,
+    tanker_compartments: list[dict],
     vehicle_coupling_end_date=None,
 ) -> Vehicle:
     """
@@ -44,6 +47,15 @@ def create_vehicle(
         raise ValidationError(exc.message_dict) from exc
 
     vehicle.save()
+
+    for compartment in tanker_compartments:
+        TankerCompartment.objects.create(
+            vehicle=vehicle,
+            compartment_number=compartment["compartment_number"],
+            capacity_liters=compartment["capacity_liters"],
+            created_by=user,
+            updated_by=user,
+        )
 
     return vehicle
 

@@ -13,6 +13,14 @@ export const fleetRoutes: Routes = [
     canActivate: [moduleGuard('fleet')],
     children: [
       {
+        path: 'vehicles/new',
+        loadComponent: () =>
+          import('@app/features/fleet/pages/vehicles/vehicle-create/vehicle-create').then(
+            (component) => component.VehicleCreate,
+          ),
+        canActivate: [permissionGuard('fleet', 'fleet.vehicles', 'create')],
+      },
+      {
         path: 'vehicles/list',
         loadComponent: () =>
           import('@app/features/fleet/pages/vehicles/vehicle-list/vehicle-list').then(

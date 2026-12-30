@@ -257,6 +257,26 @@
         "next": "Suivant",
         "page": "Page",
         "of": "sur"
+      },
+      "createPage": {
+        "label": "Ajouter un véhicule",
+        "title": "Ajouter un véhicule",
+        "description": "Enregistrez un nouveau véhicule dans le système.",
+        "fields": {
+          "carrier": "Transporteur",
+          "carrierPlaceholder": "Sélectionner un transporteur",
+          "tractorRegistration": "Immatriculation du tracteur",
+          "tractorManufactureYear": "Année de fabrication du tracteur",
+          "tankerRegistration": "Immatriculation de la citerne",
+          "tankerManufactureYear": "Année de fabrication de la citerne",
+          "couplingStartDate": "Date de début du couplage",
+          "couplingEndDate": "Date de fin du couplage"
+        },
+        "submit": "Créer le véhicule",
+        "cancel": "Annuler",
+        "errors": {
+          "create": "Impossible de créer le véhicule."
+        }
       }
     },
     "vehicleDocuments": {

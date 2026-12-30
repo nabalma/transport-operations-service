@@ -108,6 +108,23 @@ class TankerCompartmentSerializer(serializers.ModelSerializer):
             "deleted_by",
         ]
 
+# -- Compartiements (Input)
+class TankerCompartmentInputSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = TankerCompartment
+        fields = [
+            "compartment_number",
+            "capacity_liters",
+        ]
+
+# -- Vehicle create
+class VehicleCreateSerializer(VehicleSerializer):
+    tanker_compartments = TankerCompartmentInputSerializer(
+        many=True,
+        allow_empty=False,
+        write_only=True,
+    )
+
 
 # -- FleetMembership
 class VehicleMembershipSerializer(serializers.ModelSerializer):
