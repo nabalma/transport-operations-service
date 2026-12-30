@@ -115,7 +115,9 @@
     <tbody>
       @for (carrier of carriers(); track carrier.id) {
         <tr>
-          <td>{{ carrier.name }}</td>
+          <td>
+            <strong>{{ carrier.name }}</strong>
+          </td>
           <td>{{ carrier.contact_phone || '—' }}</td>
           <td>{{ carrier.contact_email || '—' }}</td>
           <td>
