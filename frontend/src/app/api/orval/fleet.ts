@@ -26,6 +26,7 @@ import type {
   DowntimeCreateInput,
   EvidenceUpload,
   FleetCarriersListParams,
+  FleetVehiclesInFleetRetrieveParams,
   FleetVehiclesListParams,
   Inspection,
   InspectionChapter,
@@ -6742,21 +6743,31 @@ export class FleetService {
     });
   }
   fleetVehiclesInFleetRetrieve<TData = ActiveFleetVehicleListResponse>(
+    params?: FleetVehiclesInFleetRetrieveParams,
     options?: HttpClientBodyOptions,
   ): Observable<TData>;
   fleetVehiclesInFleetRetrieve<TData = ActiveFleetVehicleListResponse>(
+    params?: FleetVehiclesInFleetRetrieveParams,
     options?: HttpClientEventOptions,
   ): Observable<HttpEvent<TData>>;
   fleetVehiclesInFleetRetrieve<TData = ActiveFleetVehicleListResponse>(
+    params?: FleetVehiclesInFleetRetrieveParams,
     options?: HttpClientResponseOptions,
   ): Observable<AngularHttpResponse<TData>>;
   fleetVehiclesInFleetRetrieve<TData = ActiveFleetVehicleListResponse>(
+    params?: FleetVehiclesInFleetRetrieveParams,
     options?: HttpClientObserveOptions,
   ): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
+    const filteredParams = filterParams(
+      { ...params, ...paramsToObject(options?.params) },
+      new Set<string>([]),
+    );
+
     if (options?.observe === 'events') {
       return this.http.get<TData>(`/api/fleet/vehicles/in-fleet/`, {
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'events',
+        params: filteredParams,
       });
     }
 
@@ -6764,12 +6775,14 @@ export class FleetService {
       return this.http.get<TData>(`/api/fleet/vehicles/in-fleet/`, {
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'response',
+        params: filteredParams,
       });
     }
 
     return this.http.get<TData>(`/api/fleet/vehicles/in-fleet/`, {
       ...(options as Omit<NonNullable<typeof options>, 'observe'>),
       observe: 'body',
+      params: filteredParams,
     });
   }
 }

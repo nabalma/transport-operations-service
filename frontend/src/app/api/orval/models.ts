@@ -2046,3 +2046,10 @@ export type FleetVehiclesListParams = {
   /** Number of results to return per page. */
   page_size?: number;
 };
+
+export type FleetVehiclesInFleetRetrieveParams = {
+  carrier?: string;
+  display_registration__icontains?: string;
+  page?: number;
+  page_size?: number;
+};
