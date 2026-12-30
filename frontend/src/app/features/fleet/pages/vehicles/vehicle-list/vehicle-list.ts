@@ -1,7 +1,6 @@
 import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { DropdownDirective } from '@app/shared/directives/dropdown/dropdown.directive';
-import { LucideChevronDown } from '@lucide/angular';
 import { SearchField } from '@app/shared/components/search-field/search-field';
 import { VehicleListService } from './services/vehicle-list.service';
 import { DatePipe } from '@angular/common';
@@ -9,13 +8,18 @@ import { StatusBadge } from '@app/shared/components/status-badge/status-badge';
 import { Pagination } from '@app/shared/components/pagination/pagination';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { debounceTime, distinctUntilChanged, Subject } from 'rxjs';
+import { RouterLink } from '@angular/router';
+import { AuthService } from '@app/core/auth/auth.service';
+import { LucideChevronDown, LucidePlus } from '@lucide/angular';
 
 @Component({
   imports: [
     DatePipe,
     DropdownDirective,
     LucideChevronDown,
+    LucidePlus,
     Pagination,
+    RouterLink,
     SearchField,
     StatusBadge,
     TranslatePipe,
@@ -26,6 +30,8 @@ import { debounceTime, distinctUntilChanged, Subject } from 'rxjs';
 })
 export class VehicleList {
   private readonly vehicleListService = inject(VehicleListService);
+  private readonly authService = inject(AuthService);
+
   readonly searchTerm = signal('');
   readonly selectedCarrierId = signal<string | null>(null);
   readonly vehicles = this.vehicleListService.vehicles;
@@ -37,6 +43,10 @@ export class VehicleList {
   readonly pageSize = this.vehicleListService.pageSize;
   private readonly destroyRef = inject(DestroyRef);
   private readonly searchInput$ = new Subject<string>();
+
+  readonly canCreateVehicle = computed(() =>
+    this.authService.hasPermission('fleet', 'fleet.vehicles', 'create'),
+  );
 
   onPageChange(page: number): void {
     this.vehicleListService.loadPage(page);

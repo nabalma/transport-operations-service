@@ -10,6 +10,12 @@
       {{ 'fleet.vehicles.description' | translate }}
     </p>
   </div>
+  @if (canCreateVehicle()) {
+    <button type="button" class="primary-action" [routerLink]="['/fleet/vehicles/new']">
+      <svg lucidePlus aria-hidden="true"></svg>
+      {{ 'fleet.vehicles.create' | translate }}
+    </button>
+  }
 </section>
 
 <section class="filters" aria-label="Filtres des véhicules">
