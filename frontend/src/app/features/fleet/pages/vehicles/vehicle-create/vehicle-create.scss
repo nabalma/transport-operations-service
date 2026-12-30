@@ -214,12 +214,15 @@ select:focus {
 .compartment-row {
   display: grid;
   grid-template-columns: 0.8fr 1.2fr auto;
-  align-items: end;
+  align-items: start;
   gap: 0.75rem;
   padding: 0.5rem;
   border: 1px solid var(--border-color);
   border-radius: 0.5rem;
   background-color: var(--bg-surface);
+}
+.compartment-row .form-field {
+  align-content: start;
 }
 
 .compartment-row input {
@@ -228,17 +231,25 @@ select:focus {
 }
 
 .remove-compartment-button {
-  min-height: 44px;
-  padding: 0.7rem 1rem;
-  border: 1px solid var(--border-color);
+  align-self: start;
+  margin-top: 1.3rem;
+  min-height: 40px;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--text-error);
   border-radius: 0.5rem;
   background-color: transparent;
-  color: var(--text-primary);
+  color: var(--text-error);
   font: inherit;
   cursor: pointer;
 
   &:hover:not(:disabled) {
-    background-color: var(--bg-hover);
+    background-color: var(--text-error);
+    color: var(--color-on-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--text-error);
+    outline-offset: 2px;
   }
 
   &:disabled {
@@ -306,8 +317,15 @@ app-back-link {
 }
 
 .compartments-header .secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   align-self: flex-start;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0.5rem 0.8rem;
   border: 1px solid var(--color-primary);
+  border-radius: 0.5rem;
   background-color: transparent;
   color: var(--color-primary);
   font-weight: 600;
@@ -319,6 +337,12 @@ app-back-link {
   &:focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
+  }
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+    pointer-events: none;
   }
 }
 

@@ -281,7 +281,9 @@
           "tractorManufactureYearInvalid": "Veuillez saisir une année valide pour le tracteur.",
           "tankerRegistrationRequired": "L'immatriculation de la citerne est obligatoire.",
           "tankerManufactureYearInvalid": "Veuillez saisir une année valide pour la citerne.",
-          "couplingStartDateRequired": "La date de début du couplage est obligatoire."
+          "couplingStartDateRequired": "La date de début du couplage est obligatoire.",
+          "compartmentNumberInvalid": "doit être supérieur à 0.",
+          "compartmentCapacityInvalid": "doit être supérieure à 0."
         },
         "compartments": {
           "title": "Compartiments de la citerne",

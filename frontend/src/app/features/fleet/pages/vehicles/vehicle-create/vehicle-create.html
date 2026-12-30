@@ -155,6 +155,7 @@
       </div>
 
       <button type="button" class="secondary-button" (click)="addTankerCompartment()">
+        <svg lucidePlus aria-hidden="true"></svg>
         {{ 'fleet.vehicles.createPage.compartments.add' | translate }}
       </button>
     </div>
@@ -176,6 +177,14 @@
               formControlName="compartment_number"
               min="1"
             />
+            @if (
+              compartment.controls.compartment_number.invalid &&
+              compartment.controls.compartment_number.touched
+            ) {
+              <small class="form-error">
+                {{ 'fleet.vehicles.createPage.errors.compartmentNumberInvalid' | translate }}
+              </small>
+            }
           </div>
 
           <div class="form-field">
@@ -188,6 +197,14 @@
               formControlName="capacity_liters"
               min="1"
             />
+            @if (
+              compartment.controls.capacity_liters.invalid &&
+              compartment.controls.capacity_liters.touched
+            ) {
+              <small class="form-error">
+                {{ 'fleet.vehicles.createPage.errors.compartmentCapacityInvalid' | translate }}
+              </small>
+            }
           </div>
 
           <button
