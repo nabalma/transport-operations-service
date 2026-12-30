@@ -1810,6 +1810,19 @@ export interface TankerCompartment {
   vehicle: string;
 }
 
+export interface TankerCompartmentInput {
+  /**
+   * @minimum 0
+   * @maximum 32767
+   */
+  compartment_number: number;
+  /**
+   * @minimum 0
+   * @maximum 2147483647
+   */
+  capacity_liters: number;
+}
+
 export interface VehicleAgePolicyConfiguration {
   readonly id: number;
   readonly created_at: string;
@@ -1915,6 +1928,46 @@ export interface VehicleAvailabilityValidationInput {
   validation_comment?: string | null;
 }
 
+export interface VehicleCreate {
+  readonly id: string;
+  tanker_compartments: TankerCompartmentInput[];
+  readonly vehicle_memberships: readonly VehicleMembershipSummary[];
+  readonly documents: readonly VehicleDocumentSummary[];
+  readonly created_at: string;
+  readonly updated_at: string;
+  readonly is_deleted: boolean;
+  /** @nullable */
+  readonly deleted_at: string | null;
+  /** @nullable */
+  readonly deleted_reason: string | null;
+  /** @maxLength 50 */
+  tractor_registration: string;
+  /**
+   * @minimum 0
+   * @maximum 32767
+   */
+  tractor_manufacture_year: number;
+  /** @maxLength 50 */
+  tanker_registration: string;
+  /**
+   * @minimum 0
+   * @maximum 32767
+   */
+  tanker_manufacture_year: number;
+  readonly display_registration: string;
+  vehicle_coupling_start_date: string;
+  /** @nullable */
+  vehicle_coupling_end_date?: string | null;
+  readonly status: VehicleStatusEnum;
+  /** @nullable */
+  readonly created_by: number | null;
+  /** @nullable */
+  readonly updated_by: number | null;
+  /** @nullable */
+  readonly deleted_by: number | null;
+  carrier: string;
+}
+
 export interface VehicleDocument {
   readonly id: string;
   readonly created_at: string;
@@ -1949,16 +2002,6 @@ export interface VehicleDocument {
   /** @nullable */
   readonly deleted_by: number | null;
   vehicle: string;
-}
-
-/**
- * Valide les données nécessaires à l’immobilisation
- * manuelle d’un véhicule donné.
- */
-export interface VehicleManualDowntimeInput {
-  reason: string;
-  /** @nullable */
-  start_date?: string | null;
 }
 
 export interface VehicleMembership {
