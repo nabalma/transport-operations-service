@@ -43,6 +43,26 @@ class VehicleMembershipSummarySerializer(serializers.ModelSerializer):
         ]
 
 
+class VehicleMembershipEligibleSummarySerializer(serializers.ModelSerializer):
+    carrier = CarrierSummarySerializer(read_only=True)
+    tanker_compartments = TankerCompartmentSummarySerializer(
+        many=True,
+        read_only=True,
+    )
+
+    class Meta:
+        model = Vehicle
+        fields = [
+            "id",
+            "display_registration",
+            "carrier",
+            "status",
+            "tanker_compartments",
+        ]
+  
+
+
+
 # -- VehicleDocumentSummary
 class VehicleDocumentSummarySerializer(serializers.ModelSerializer):
     class Meta:
@@ -124,6 +144,7 @@ class VehicleCreateSerializer(VehicleSerializer):
         allow_empty=False,
         write_only=True,
     )
+
 
 
 # -- FleetMembership
