@@ -3,6 +3,7 @@ import { finalize } from 'rxjs';
 
 import { FleetService } from '@app/api/orval/fleet';
 import type {
+  CarrierSummary,
   FleetVehiclesAwaitingFleetEntryParams,
   VehicleMembershipEligibleSummary,
 } from '@app/api/orval/models';
@@ -13,6 +14,7 @@ export class MembershipsService {
   private currentParams: FleetVehiclesAwaitingFleetEntryParams = {};
 
   readonly vehicles = signal<readonly VehicleMembershipEligibleSummary[]>([]);
+  readonly carriers = signal<readonly CarrierSummary[]>([]);
   readonly totalCount = signal(0);
   readonly loading = signal(false);
   readonly error = signal(false);
@@ -37,6 +39,7 @@ export class MembershipsService {
       .subscribe({
         next: (response) => {
           this.vehicles.set(response.results);
+          this.carriers.set(response.filters.carriers);
           this.totalCount.set(response.count);
         },
         error: () => {
