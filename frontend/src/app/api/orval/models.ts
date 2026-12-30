@@ -208,6 +208,28 @@ export interface ActiveFleetVehicleListResponse {
   readonly filters: ActiveFleetVehicleListFilters;
 }
 
+export interface AwaitingFleetEntryVehicleListFilters {
+  readonly carriers: readonly CarrierSummary[];
+}
+
+export interface VehicleMembershipEligibleSummary {
+  readonly id: string;
+  readonly display_registration: string;
+  readonly carrier: CarrierSummary;
+  status?: VehicleStatusEnum;
+  readonly tanker_compartments: readonly TankerCompartmentSummary[];
+}
+
+export interface AwaitingFleetEntryVehicleListResponse {
+  count: number;
+  /** @nullable */
+  next?: string | null;
+  /** @nullable */
+  previous?: string | null;
+  readonly results: readonly VehicleMembershipEligibleSummary[];
+  readonly filters: AwaitingFleetEntryVehicleListFilters;
+}
+
 export type BlankEnum = (typeof BlankEnum)[keyof typeof BlankEnum];
 
 export const BlankEnum = {
@@ -1114,23 +1136,6 @@ export interface PaginatedVehicleList {
   /** @nullable */
   previous?: string | null;
   results: Vehicle[];
-}
-
-export interface VehicleMembershipEligibleSummary {
-  readonly id: string;
-  readonly display_registration: string;
-  readonly carrier: CarrierSummary;
-  status?: VehicleStatusEnum;
-  readonly tanker_compartments: readonly TankerCompartmentSummary[];
-}
-
-export interface PaginatedVehicleMembershipEligibleSummaryList {
-  count: number;
-  /** @nullable */
-  next?: string | null;
-  /** @nullable */
-  previous?: string | null;
-  results: VehicleMembershipEligibleSummary[];
 }
 
 export interface PatchedCarrier {
@@ -2108,12 +2113,6 @@ export type FleetVehiclesListParams = {
 };
 
 export type FleetVehiclesAwaitingFleetEntryParams = {
-  carrier?: string;
-  display_registration?: string;
-  display_registration__icontains?: string;
-  id?: string;
-  /** Multiple values may be separated by commas. */
-  id__in?: string[];
   page?: number;
   page_size?: number;
 };

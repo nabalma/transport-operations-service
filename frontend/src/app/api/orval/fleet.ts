@@ -12,6 +12,7 @@ import type { Observable } from 'rxjs';
 
 import type {
   ActiveFleetVehicleListResponse,
+  AwaitingFleetEntryVehicleListResponse,
   Carrier,
   CarrierCreateInput,
   CreateInspection,
@@ -48,7 +49,6 @@ import type {
   MaintenanceWorkOrderItemCreateInput,
   PaginatedCarrierList,
   PaginatedVehicleList,
-  PaginatedVehicleMembershipEligibleSummaryList,
   PatchedCarrier,
   PatchedDefect,
   PatchedDowntime,
@@ -6736,19 +6736,19 @@ export class FleetService {
       observe: 'body',
     });
   }
-  fleetVehiclesAwaitingFleetEntry<TData = PaginatedVehicleMembershipEligibleSummaryList>(
+  fleetVehiclesAwaitingFleetEntry<TData = AwaitingFleetEntryVehicleListResponse>(
     params?: FleetVehiclesAwaitingFleetEntryParams,
     options?: HttpClientBodyOptions,
   ): Observable<TData>;
-  fleetVehiclesAwaitingFleetEntry<TData = PaginatedVehicleMembershipEligibleSummaryList>(
+  fleetVehiclesAwaitingFleetEntry<TData = AwaitingFleetEntryVehicleListResponse>(
     params?: FleetVehiclesAwaitingFleetEntryParams,
     options?: HttpClientEventOptions,
   ): Observable<HttpEvent<TData>>;
-  fleetVehiclesAwaitingFleetEntry<TData = PaginatedVehicleMembershipEligibleSummaryList>(
+  fleetVehiclesAwaitingFleetEntry<TData = AwaitingFleetEntryVehicleListResponse>(
     params?: FleetVehiclesAwaitingFleetEntryParams,
     options?: HttpClientResponseOptions,
   ): Observable<AngularHttpResponse<TData>>;
-  fleetVehiclesAwaitingFleetEntry<TData = PaginatedVehicleMembershipEligibleSummaryList>(
+  fleetVehiclesAwaitingFleetEntry<TData = AwaitingFleetEntryVehicleListResponse>(
     params?: FleetVehiclesAwaitingFleetEntryParams,
     options?: HttpClientObserveOptions,
   ): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
@@ -7035,5 +7035,5 @@ export type FleetVehiclesDestroyClientResult = NonNullable<void>;
 export type FleetVehiclesDowntimesManualCreateClientResult = NonNullable<Vehicle>;
 export type FleetVehiclesEvaluateAvailabilityCreateClientResult = NonNullable<Vehicle>;
 export type FleetVehiclesAwaitingFleetEntryClientResult =
-  NonNullable<PaginatedVehicleMembershipEligibleSummaryList>;
+  NonNullable<AwaitingFleetEntryVehicleListResponse>;
 export type FleetVehiclesInFleetRetrieveClientResult = NonNullable<ActiveFleetVehicleListResponse>;
