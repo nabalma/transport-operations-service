@@ -268,3 +268,29 @@ class ActiveFleetVehicleListResponseSerializer(serializers.Serializer):
     filters = ActiveFleetVehicleListFiltersSerializer(
         read_only=True,
     )
+
+
+class AwaitingFleetEntryVehicleListFiltersSerializer(serializers.Serializer):
+    carriers = CarrierSummarySerializer(
+        many=True,
+        read_only=True,
+    )
+
+
+class AwaitingFleetEntryVehicleListResponseSerializer(serializers.Serializer):
+    count = serializers.IntegerField()
+    next = serializers.URLField(
+        allow_null=True,
+        required=False,
+    )
+    previous = serializers.URLField(
+        allow_null=True,
+        required=False,
+    )
+    results = VehicleMembershipEligibleSummarySerializer(
+        many=True,
+        read_only=True,
+    )
+    filters = AwaitingFleetEntryVehicleListFiltersSerializer(
+        read_only=True,
+    )

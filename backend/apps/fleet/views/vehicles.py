@@ -26,6 +26,7 @@ from apps.fleet.permissions import (
 from apps.fleet.selectors import (
     list_active_fleet_carriers,
     list_active_fleet_vehicles,
+    list_awaiting_fleet_entry_carriers,
     list_vehicle_membership_requests,
     list_vehicles,
     list_vehicles_awaiting_fleet_entry,
@@ -46,6 +47,7 @@ from apps.fleet.serializers.carriers import CarrierSummarySerializer
 from apps.fleet.serializers.operations import DowntimeSerializer
 from apps.fleet.serializers.vehicles import (
     ActiveFleetVehicleListResponseSerializer,
+    AwaitingFleetEntryVehicleListResponseSerializer,
     VehicleCreateSerializer,
     VehicleManualDowntimeInputSerializer,
     VehicleMembershipEligibleSummarySerializer,
@@ -113,7 +115,7 @@ class VehicleViewSet(
 
    @extend_schema(
        operation_id="fleet_vehicles_awaiting_fleet_entry",
-       responses=VehicleMembershipEligibleSummarySerializer(many=True),
+      responses=AwaitingFleetEntryVehicleListResponseSerializer,
        parameters=[
            OpenApiParameter(
                name="page",
@@ -138,16 +140,44 @@ class VehicleViewSet(
        vehicles = list_vehicles_awaiting_fleet_entry()
        page = self.paginate_queryset(vehicles)
 
+       if page is not None:
+           serializer = VehicleMembershipEligibleSummarySerializer(
+               page,
+               many=True,
+               context={"request": request},
+           )
+
+           response = self.get_paginated_response(serializer.data)
+
+           response.data["filters"] = {
+               "carriers": CarrierSummarySerializer(
+                   list_awaiting_fleet_entry_carriers(),
+                   many=True,
+               ).data,
+           }
+
+           return response
+
        serializer = VehicleMembershipEligibleSummarySerializer(
-           page if page is not None else vehicles,
+           vehicles,
            many=True,
            context={"request": request},
        )
 
-       if page is not None:
-           return self.get_paginated_response(serializer.data)
+       return Response(
+           {
+               "results": serializer.data,
+               "filters": {
+                   "carriers": CarrierSummarySerializer(
+                       list_awaiting_fleet_entry_carriers(),
+                       many=True,
+                   ).data,
+               },
+           },
+           status=status.HTTP_200_OK,
+       )
 
-       return Response(serializer.data)
+       
 
    
 

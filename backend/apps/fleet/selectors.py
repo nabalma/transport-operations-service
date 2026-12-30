@@ -116,6 +116,17 @@ def list_vehicles_awaiting_fleet_entry() -> QuerySet[Vehicle]:
         .order_by("display_registration", "id")
     )
 
+def list_awaiting_fleet_entry_carriers() -> QuerySet[Carrier]:
+    return (
+        Carrier.objects
+        .filter(
+            is_deleted=False,
+            vehicles__in=list_vehicles_awaiting_fleet_entry(),
+        )
+        .distinct()
+        .order_by("name", "id")
+    )
+
 
 #====================
 #     INSPECTIONS
