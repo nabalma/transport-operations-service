@@ -1,0 +1,54 @@
+import { Service, inject, signal } from '@angular/core';
+import { finalize } from 'rxjs';
+
+import { FleetService } from '@app/api/orval/fleet';
+import type {
+  FleetVehiclesAwaitingFleetEntryParams,
+  VehicleMembershipEligibleSummary,
+} from '@app/api/orval/models';
+
+@Service()
+export class MembershipsService {
+  private readonly fleetApi = inject(FleetService);
+  private currentParams: FleetVehiclesAwaitingFleetEntryParams = {};
+
+  readonly vehicles = signal<readonly VehicleMembershipEligibleSummary[]>([]);
+  readonly totalCount = signal(0);
+  readonly loading = signal(false);
+  readonly error = signal(false);
+  readonly currentPage = signal(1);
+
+  readonly pageSize = 20;
+
+  load(params?: FleetVehiclesAwaitingFleetEntryParams): void {
+    const requestParams: FleetVehiclesAwaitingFleetEntryParams = {
+      ...params,
+      page_size: this.pageSize,
+    };
+
+    this.currentParams = requestParams;
+    this.currentPage.set(requestParams.page ?? 1);
+    this.loading.set(true);
+    this.error.set(false);
+
+    this.fleetApi
+      .fleetVehiclesAwaitingFleetEntry(requestParams)
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
+        next: (response) => {
+          this.vehicles.set(response.results);
+          this.totalCount.set(response.count);
+        },
+        error: () => {
+          this.error.set(true);
+        },
+      });
+  }
+
+  loadPage(page: number): void {
+    this.load({
+      ...this.currentParams,
+      page,
+    });
+  }
+}
