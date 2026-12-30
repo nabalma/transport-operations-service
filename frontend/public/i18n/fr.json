@@ -301,7 +301,10 @@
     },
     "memberships": {
       "title": "Adhésions",
-      "placeholder": "La page des adhésions sera développée ici."
+      "description": "Gérez les demandes d’entrée des véhicules dans la flotte.",
+      "filters": {
+        "allCarriers": "Tous les transporteurs"
+      }
     },
     "inspections": {
       "title": "Inspections",

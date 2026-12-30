@@ -4,7 +4,13 @@
  * OpenAPI spec version: 0.0.0
  */
 import { HttpClient } from '@angular/common/http';
-import type { HttpContext, HttpEvent, HttpParams } from '@angular/common/http';
+import type {
+  HttpContext,
+  HttpEvent,
+  HttpHeaders,
+  HttpParams,
+  HttpResponse as AngularHttpResponse,
+} from '@angular/common/http';
 
 import { Injectable, inject } from '@angular/core';
 
@@ -12,14 +18,14 @@ import type { Observable } from 'rxjs';
 
 import type { CurrentUser, Login } from './models';
 
-import type { HttpHeaders, HttpResponse as AngularHttpResponse } from '@angular/common/http';
-
 interface HttpClientOptions {
   readonly headers?: HttpHeaders | Record<string, string | string[]>;
   readonly context?: HttpContext;
   readonly params?:
     HttpParams | Record<string, string | number | boolean | Array<string | number | boolean>>;
   readonly reportProgress?: boolean;
+  readonly reportUploadProgress?: boolean;
+  readonly reportDownloadProgress?: boolean;
   readonly withCredentials?: boolean;
   readonly credentials?: RequestCredentials;
   readonly keepalive?: boolean;
