@@ -22,6 +22,7 @@
               <th>{{ 'fleet.carriers.vehicles.registration' | translate }}</th>
               <th>{{ 'fleet.carriers.vehicles.tractor' | translate }}</th>
               <th>{{ 'fleet.carriers.vehicles.tanker' | translate }}</th>
+              <th>{{ 'fleet.vehicles.table.capacity' | translate }}</th>
               <th>{{ 'fleet.carriers.vehicles.status' | translate }}</th>
             </tr>
           </thead>
@@ -32,6 +33,7 @@
                 <td>{{ vehicle.display_registration }}</td>
                 <td>{{ vehicle.tractor_registration }}</td>
                 <td>{{ vehicle.tanker_registration }}</td>
+                <td>{{ getTotalCapacity(vehicle) }} L</td>
                 <td>
                   <app-status-badge [status]="vehicle.status" />
                 </td>

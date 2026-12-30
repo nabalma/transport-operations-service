@@ -4,6 +4,7 @@ import { finalize } from 'rxjs';
 import { FleetService } from '@app/api/orval/fleet';
 import type {
   ActiveFleetVehicleListResponse,
+  FleetVehiclesInFleetRetrieveParams,
   CarrierSummary,
   Vehicle,
 } from '@app/api/orval/models';
@@ -11,6 +12,7 @@ import type {
 @Service()
 export class VehicleListService {
   private readonly fleetApi = inject(FleetService);
+  private currentParams: FleetVehiclesInFleetRetrieveParams = {};
 
   readonly vehicles = signal<readonly Vehicle[]>([]);
   readonly carriers = signal<readonly CarrierSummary[]>([]);
@@ -18,12 +20,22 @@ export class VehicleListService {
   readonly loading = signal(false);
   readonly error = signal(false);
 
-  load(): void {
+  readonly pageSize = 20;
+  readonly currentPage = signal(1);
+
+  load(params?: FleetVehiclesInFleetRetrieveParams): void {
+    const requestParams: FleetVehiclesInFleetRetrieveParams = {
+      ...params,
+      page_size: this.pageSize,
+    };
+
+    this.currentParams = requestParams;
+    this.currentPage.set(requestParams.page ?? 1);
     this.loading.set(true);
     this.error.set(false);
 
     this.fleetApi
-      .fleetVehiclesInFleetRetrieve<ActiveFleetVehicleListResponse>()
+      .fleetVehiclesInFleetRetrieve<ActiveFleetVehicleListResponse>(requestParams)
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
         next: (response) => {
@@ -35,5 +47,12 @@ export class VehicleListService {
           this.error.set(true);
         },
       });
+  }
+
+  loadPage(page: number): void {
+    this.load({
+      ...this.currentParams,
+      page,
+    });
   }
 }
