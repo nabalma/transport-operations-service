@@ -1,5 +1,9 @@
 from django_filters.rest_framework import DjangoFilterBackend
-from drf_spectacular.utils import extend_schema
+from drf_spectacular.utils import (
+    OpenApiParameter,
+    OpenApiTypes,
+    extend_schema,
+)
 from rest_framework import mixins, status
 from rest_framework.decorators import action
 from rest_framework.response import Response
@@ -97,7 +101,33 @@ class VehicleViewSet(
     serializer.instance = vehicle
 
    @extend_schema(
-       responses=ActiveFleetVehicleListResponseSerializer,
+        parameters=[
+            OpenApiParameter(
+                name="page",
+                type=OpenApiTypes.INT,
+                location=OpenApiParameter.QUERY,
+                required=False,
+            ),
+            OpenApiParameter(
+                name="page_size",
+                type=OpenApiTypes.INT,
+                location=OpenApiParameter.QUERY,
+                required=False,
+            ),
+             OpenApiParameter(
+            name="carrier",
+            type=OpenApiTypes.UUID,
+            location=OpenApiParameter.QUERY,
+            required=False,
+            ),
+            OpenApiParameter(
+                name="display_registration__icontains",
+                type=OpenApiTypes.STR,
+                location=OpenApiParameter.QUERY,
+                required=False,
+            ),
+        ],
+        responses=ActiveFleetVehicleListResponseSerializer,
    )
    @action(detail=False, methods=["get"], url_path="in-fleet")
    def in_fleet(self, request):
