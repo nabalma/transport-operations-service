@@ -23,6 +23,6 @@ describe('Memberships', () => {
   it('should display the memberships title', () => {
     const element: HTMLElement = fixture.nativeElement;
 
-    element.querySelector('h1')?.textContent;
+    expect(element.querySelector('h1')?.textContent).toContain('fleet.memberships.title');
   });
 });
