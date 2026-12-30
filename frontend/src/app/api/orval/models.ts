@@ -1116,6 +1116,23 @@ export interface PaginatedVehicleList {
   results: Vehicle[];
 }
 
+export interface VehicleMembershipEligibleSummary {
+  readonly id: string;
+  readonly display_registration: string;
+  readonly carrier: CarrierSummary;
+  status?: VehicleStatusEnum;
+  readonly tanker_compartments: readonly TankerCompartmentSummary[];
+}
+
+export interface PaginatedVehicleMembershipEligibleSummaryList {
+  count: number;
+  /** @nullable */
+  next?: string | null;
+  /** @nullable */
+  previous?: string | null;
+  results: VehicleMembershipEligibleSummary[];
+}
+
 export interface PatchedCarrier {
   readonly id?: string;
   /** @maxLength 255 */
@@ -2087,6 +2104,17 @@ export type FleetVehiclesListParams = {
   /** A page number within the paginated result set. */
   page?: number;
   /** Number of results to return per page. */
+  page_size?: number;
+};
+
+export type FleetVehiclesAwaitingFleetEntryParams = {
+  carrier?: string;
+  display_registration?: string;
+  display_registration__icontains?: string;
+  id?: string;
+  /** Multiple values may be separated by commas. */
+  id__in?: string[];
+  page?: number;
   page_size?: number;
 };
 

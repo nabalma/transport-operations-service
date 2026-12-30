@@ -26,6 +26,7 @@ import type {
   DowntimeCreateInput,
   EvidenceUpload,
   FleetCarriersListParams,
+  FleetVehiclesAwaitingFleetEntryParams,
   FleetVehiclesInFleetRetrieveParams,
   FleetVehiclesListParams,
   Inspection,
@@ -47,6 +48,7 @@ import type {
   MaintenanceWorkOrderItemCreateInput,
   PaginatedCarrierList,
   PaginatedVehicleList,
+  PaginatedVehicleMembershipEligibleSummaryList,
   PatchedCarrier,
   PatchedDefect,
   PatchedDowntime,
@@ -6734,6 +6736,49 @@ export class FleetService {
       observe: 'body',
     });
   }
+  fleetVehiclesAwaitingFleetEntry<TData = PaginatedVehicleMembershipEligibleSummaryList>(
+    params?: FleetVehiclesAwaitingFleetEntryParams,
+    options?: HttpClientBodyOptions,
+  ): Observable<TData>;
+  fleetVehiclesAwaitingFleetEntry<TData = PaginatedVehicleMembershipEligibleSummaryList>(
+    params?: FleetVehiclesAwaitingFleetEntryParams,
+    options?: HttpClientEventOptions,
+  ): Observable<HttpEvent<TData>>;
+  fleetVehiclesAwaitingFleetEntry<TData = PaginatedVehicleMembershipEligibleSummaryList>(
+    params?: FleetVehiclesAwaitingFleetEntryParams,
+    options?: HttpClientResponseOptions,
+  ): Observable<AngularHttpResponse<TData>>;
+  fleetVehiclesAwaitingFleetEntry<TData = PaginatedVehicleMembershipEligibleSummaryList>(
+    params?: FleetVehiclesAwaitingFleetEntryParams,
+    options?: HttpClientObserveOptions,
+  ): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
+    const filteredParams = filterParams(
+      { ...params, ...paramsToObject(options?.params) },
+      new Set<string>([]),
+    );
+
+    if (options?.observe === 'events') {
+      return this.http.get<TData>(`/api/fleet/vehicles/awaiting-fleet-entry/`, {
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'events',
+        params: filteredParams,
+      });
+    }
+
+    if (options?.observe === 'response') {
+      return this.http.get<TData>(`/api/fleet/vehicles/awaiting-fleet-entry/`, {
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'response',
+        params: filteredParams,
+      });
+    }
+
+    return this.http.get<TData>(`/api/fleet/vehicles/awaiting-fleet-entry/`, {
+      ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+      observe: 'body',
+      params: filteredParams,
+    });
+  }
   fleetVehiclesInFleetRetrieve<TData = ActiveFleetVehicleListResponse>(
     params?: FleetVehiclesInFleetRetrieveParams,
     options?: HttpClientBodyOptions,
@@ -6989,4 +7034,6 @@ export type FleetVehiclesRetrieveClientResult = NonNullable<Vehicle>;
 export type FleetVehiclesDestroyClientResult = NonNullable<void>;
 export type FleetVehiclesDowntimesManualCreateClientResult = NonNullable<Vehicle>;
 export type FleetVehiclesEvaluateAvailabilityCreateClientResult = NonNullable<Vehicle>;
+export type FleetVehiclesAwaitingFleetEntryClientResult =
+  NonNullable<PaginatedVehicleMembershipEligibleSummaryList>;
 export type FleetVehiclesInFleetRetrieveClientResult = NonNullable<ActiveFleetVehicleListResponse>;
