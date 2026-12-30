@@ -135,6 +135,12 @@ class VehicleViewSet(
                 location=OpenApiParameter.QUERY,
                 required=False,
             ),
+            OpenApiParameter(
+                name="display_registration__icontains",
+                type=OpenApiTypes.STR,
+                location=OpenApiParameter.QUERY,
+                required=False,
+            ),
        ],
    )
    @action(
