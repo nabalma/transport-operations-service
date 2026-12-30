@@ -45,6 +45,7 @@ from apps.fleet.serializers.carriers import CarrierSummarySerializer
 from apps.fleet.serializers.operations import DowntimeSerializer
 from apps.fleet.serializers.vehicles import (
     ActiveFleetVehicleListResponseSerializer,
+    VehicleCreateSerializer,
     VehicleManualDowntimeInputSerializer,
 )
 from apps.fleet.services.availabilities import evaluate_vehicle_availability
@@ -86,6 +87,12 @@ class VehicleViewSet(
    filter_backends = [DjangoFilterBackend]
    filterset_class = VehicleFilter
 
+   def get_serializer_class(self):
+       if self.action == "create":
+           return VehicleCreateSerializer
+
+       return VehicleSerializer
+
 
    def perform_create(self, serializer):
     vehicle = create_vehicle(
@@ -96,6 +103,7 @@ class VehicleViewSet(
         tanker_manufacture_year=serializer.validated_data["tanker_manufacture_year"],
         vehicle_coupling_start_date=serializer.validated_data["vehicle_coupling_start_date"],
         vehicle_coupling_end_date=serializer.validated_data.get("vehicle_coupling_end_date"),
+        tanker_compartments=serializer.validated_data["tanker_compartments"],
         user=self.request.user,
     )
     serializer.instance = vehicle
