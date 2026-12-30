@@ -2113,6 +2113,7 @@ export type FleetVehiclesListParams = {
 };
 
 export type FleetVehiclesAwaitingFleetEntryParams = {
+  carrier?: string;
   page?: number;
   page_size?: number;
 };
