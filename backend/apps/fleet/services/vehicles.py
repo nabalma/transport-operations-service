@@ -7,7 +7,6 @@ from apps.fleet.constants import CarrierStatus, VehicleStatus
 from apps.fleet.models import TankerCompartment, Vehicle, VehicleAgePolicyConfiguration
 
 
-
 # -------------------------------------------------------------------
 # Crée un véhicule avec le statut initial AWAITING_FLEET_ENTRY.
 # Valide ses données et renseigne automatiquement les champs d’audit.
