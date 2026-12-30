@@ -129,6 +129,12 @@ class VehicleViewSet(
                location=OpenApiParameter.QUERY,
                required=False,
            ),
+           OpenApiParameter(
+                name="carrier",
+                type=OpenApiTypes.UUID,
+                location=OpenApiParameter.QUERY,
+                required=False,
+            ),
        ],
    )
    @action(
@@ -138,6 +144,7 @@ class VehicleViewSet(
    )
    def awaiting_fleet_entry(self, request):
        vehicles = list_vehicles_awaiting_fleet_entry()
+       vehicles = self.filter_queryset(vehicles)
        page = self.paginate_queryset(vehicles)
 
        if page is not None:
