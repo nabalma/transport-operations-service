@@ -304,6 +304,10 @@
       "description": "Gérez les demandes d’entrée des véhicules dans la flotte.",
       "filters": {
         "allCarriers": "Tous les transporteurs"
+      },
+      "actions": {
+        "title": "Actions",
+        "requestEntry": "Demander l’entrée en flotte"
       }
     },
     "inspections": {
