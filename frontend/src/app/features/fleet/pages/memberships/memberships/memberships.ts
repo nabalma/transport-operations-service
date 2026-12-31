@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, DestroyRef } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LucideChevronDown } from '@lucide/angular';
 
@@ -8,8 +8,20 @@ import { MembershipsService } from './services/memberships.service';
 import type { VehicleMembershipEligibleSummary, CarrierSummary } from '@app/api/orval/models';
 import { StatusBadge } from '@app/shared/components/status-badge/status-badge';
 
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { debounceTime, distinctUntilChanged, Subject } from 'rxjs';
+
+import { SearchField } from '@app/shared/components/search-field/search-field';
+
 @Component({
-  imports: [TranslatePipe, DropdownDirective, LucideChevronDown, Pagination, StatusBadge],
+  imports: [
+    TranslatePipe,
+    DropdownDirective,
+    LucideChevronDown,
+    Pagination,
+    SearchField,
+    StatusBadge,
+  ],
   selector: 'app-memberships',
   styleUrl: './memberships.scss',
   templateUrl: './memberships.html',
@@ -28,6 +40,11 @@ export class Memberships {
   readonly currentPage = this.membershipsService.currentPage;
   readonly totalCount = this.membershipsService.totalCount;
   readonly pageSize = this.membershipsService.pageSize;
+
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly searchInput$ = new Subject<string>();
+
+  readonly searchTerm = signal('');
 
   readonly selectedCarrier = computed(() => {
     const carrierId = this.selectedCarrierId();
@@ -58,15 +75,29 @@ export class Memberships {
     this.membershipsService.loadPage(page);
   }
 
+  onSearchChange(searchTerm: string): void {
+    this.searchTerm.set(searchTerm);
+    this.searchInput$.next(searchTerm);
+  }
+
   onCarrierChange(carrierId: string | null): void {
     this.selectedCarrierId.set(carrierId);
 
     this.membershipsService.load({
       carrier: carrierId ?? undefined,
+      display_registration__icontains: this.searchTerm() || undefined,
     });
   }
 
   constructor() {
+    this.searchInput$
+      .pipe(debounceTime(300), distinctUntilChanged(), takeUntilDestroyed(this.destroyRef))
+      .subscribe((searchTerm) => {
+        this.membershipsService.load({
+          carrier: this.selectedCarrierId() ?? undefined,
+          display_registration__icontains: searchTerm || undefined,
+        });
+      });
     this.membershipsService.load();
   }
 }

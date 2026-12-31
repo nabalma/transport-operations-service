@@ -2114,6 +2114,7 @@ export type FleetVehiclesListParams = {
 
 export type FleetVehiclesAwaitingFleetEntryParams = {
   carrier?: string;
+  display_registration__icontains?: string;
   page?: number;
   page_size?: number;
 };
