@@ -305,6 +305,10 @@
       "description": "Manage vehicle fleet entry requests.",
       "filters": {
         "allCarriers": "All carriers"
+      },
+      "actions": {
+        "title": "Actions",
+        "requestEntry": "Request fleet entry"
       }
     },
     "inspections": {
