@@ -23,6 +23,7 @@ export class Memberships {
   readonly error = this.membershipsService.error;
 
   readonly selectedCarrierId = signal<string | null>(null);
+  readonly selectedVehicle = signal<VehicleMembershipEligibleSummary | null>(null);
 
   readonly currentPage = this.membershipsService.currentPage;
   readonly totalCount = this.membershipsService.totalCount;
@@ -47,6 +48,10 @@ export class Memberships {
       (total, compartment) => total + compartment.capacity_liters,
       0,
     );
+  }
+
+  onRequestEntry(vehicle: VehicleMembershipEligibleSummary): void {
+    this.selectedVehicle.set(vehicle);
   }
 
   onPageChange(page: number): void {

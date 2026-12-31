@@ -80,6 +80,7 @@
           <th>{{ 'fleet.vehicles.table.carrier' | translate }}</th>
           <th>{{ 'fleet.vehicles.table.capacity' | translate }}</th>
           <th>{{ 'fleet.vehicles.table.status' | translate }}</th>
+          <th>{{ 'fleet.memberships.actions.title' | translate }}</th>
         </tr>
       </thead>
 
@@ -96,6 +97,11 @@
 
             <td>
               <app-status-badge [status]="vehicle.status ?? 'UNKNOWN'" />
+            </td>
+            <td class="actions-cell">
+              <button type="button" class="request-entry-action" (click)="onRequestEntry(vehicle)">
+                {{ 'fleet.memberships.actions.requestEntry' | translate }}
+              </button>
             </td>
           </tr>
         }
