@@ -6,6 +6,7 @@ from drf_spectacular.utils import (
 )
 from rest_framework import mixins, status
 from rest_framework.decorators import action
+from rest_framework.parsers import FormParser, MultiPartParser
 from rest_framework.response import Response
 from rest_framework.viewsets import GenericViewSet, ModelViewSet
 
@@ -36,6 +37,7 @@ from apps.fleet.serializers import (
     VehicleAgePolicyConfigurationSerializer,
     VehicleDocumentSerializer,
     VehicleMembershipRequestSerializer,
+    VehicleMembershipRequestWithDocumentsInputSerializer,
     VehicleMembershipSerializer,
     VehicleSerializer,
 )
@@ -337,6 +339,22 @@ class VehicleMembershipRequestViewSet(AuditUserMixin,SoftDeleteMixin,ModelViewSe
     queryset = list_vehicle_membership_requests()
     serializer_class = VehicleMembershipRequestSerializer
     permission_classes =[VehicleMembershipRequestPermission]
+    parser_classes = [MultiPartParser, FormParser]
+
+
+    def get_serializer_class(self):
+        if self.action == "create":
+            return VehicleMembershipRequestWithDocumentsInputSerializer
+
+        return VehicleMembershipRequestSerializer
+
+
+    @extend_schema(
+        request=VehicleMembershipRequestWithDocumentsInputSerializer,
+        responses=VehicleMembershipRequestSerializer,
+    )
+    def create(self, request, *args, **kwargs):
+        return super().create(request, *args, **kwargs)
 
 
     # action pour la creation de la request
@@ -345,6 +363,9 @@ class VehicleMembershipRequestViewSet(AuditUserMixin,SoftDeleteMixin,ModelViewSe
             vehicle_id=serializer.validated_data["vehicle"].id,
             requested_entry_date=serializer.validated_data["requested_entry_date"],
             membership_type=serializer.validated_data["membership_type"],
+            documents=serializer.validated_data.get("documents", []),
+            document_types=serializer.validated_data.get("document_types", []),
+            document_scopes=serializer.validated_data.get("document_scopes", []),
             created_by=self.request.user,
         )
 

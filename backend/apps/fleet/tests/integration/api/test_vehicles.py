@@ -2,6 +2,7 @@ from datetime import date
 
 import pytest
 from django.contrib.auth.models import Group
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.urls import reverse
 from rest_framework.test import APIClient
 
@@ -20,6 +21,22 @@ def fleet_manager_client(api_client, django_user_model):
 
     group, _ = Group.objects.get_or_create(
         name=UserGroup.FLEET_MANAGER,
+    )
+    user.groups.add(group)
+
+    api_client.force_authenticate(user=user)
+
+    return api_client
+
+@pytest.fixture
+def supervisor_client(api_client, django_user_model):
+    user = django_user_model.objects.create_user(
+        username="supervisor",
+        password="test-password",
+    )
+
+    group, _ = Group.objects.get_or_create(
+        name=UserGroup.SUPERVISOR,
     )
     user.groups.add(group)
 
@@ -107,3 +124,106 @@ def test_in_fleet_returns_only_carriers_with_active_fleet_vehicles(
         carrier["name"]
         for carrier in response.data["filters"]["carriers"]
     ]
+
+
+def test_membership_request_creates_vehicle_document(
+    supervisor_client,
+    vehicles,
+):
+    vehicle = vehicles[0]
+    document = SimpleUploadedFile(
+        "registration.pdf",
+        b"test document content",
+        content_type="application/pdf",
+    )
+
+    response = supervisor_client.post(
+        reverse("vehicle-membership-request-list"),
+        {
+            "vehicle": str(vehicle.id),
+            "requested_entry_date": "2026-12-31",
+            "membership_type": "SPOT",
+            "documents": [document],
+            "document_types": ["REGISTRATION_CERTIFICATE"],
+            "document_scopes": ["VEHICLE"],
+        },
+        format="multipart",
+    )
+
+    assert response.status_code == 201
+    assert str(response.data["vehicle"]) == str(vehicle.id)
+    assert response.data["membership_type"] == "SPOT"
+    assert models.VehicleMembershipRequest.objects.filter(
+        vehicle=vehicle,
+    ).exists()
+    assert models.VehicleDocument.objects.filter(
+        vehicle=vehicle,
+        document_type="REGISTRATION_CERTIFICATE",
+        scope="VEHICLE",
+        original_filename="registration.pdf",
+    ).exists()
+
+
+def test_membership_request_rejects_document_without_metadata(
+    supervisor_client,
+    vehicles,
+):
+    vehicle = vehicles[0]
+    document = SimpleUploadedFile(
+        "registration.pdf",
+        b"test document content",
+        content_type="application/pdf",
+    )
+
+    response = supervisor_client.post(
+        reverse("vehicle-membership-request-list"),
+        {
+            "vehicle": str(vehicle.id),
+            "requested_entry_date": "2026-12-31",
+            "membership_type": "SPOT",
+            "documents": [document],
+        },
+        format="multipart",
+    )
+
+    assert response.status_code == 400
+
+
+def test_membership_request_rolls_back_when_document_creation_fails(
+    supervisor_client,
+    vehicles,
+    monkeypatch,
+):
+    vehicle = vehicles[0]
+    document = SimpleUploadedFile(
+        "registration.pdf",
+        b"test document content",
+        content_type="application/pdf",
+    )
+
+    def fail_document_creation(*args, **kwargs):
+        raise RuntimeError("Document creation failed")
+
+    monkeypatch.setattr(
+        models.VehicleDocument.objects,
+        "create",
+        fail_document_creation,
+    )
+
+    with pytest.raises(RuntimeError):
+        supervisor_client.post(
+            reverse("vehicle-membership-request-list"),
+            {
+                "vehicle": str(vehicle.id),
+                "requested_entry_date": "2026-12-31",
+                "membership_type": "SPOT",
+                "documents": [document],
+                "document_types": ["REGISTRATION_CERTIFICATE"],
+                "document_scopes": ["VEHICLE"],
+            },
+            format="multipart",
+        )
+
+    assert not models.VehicleMembershipRequest.objects.filter(
+        vehicle=vehicle,
+    ).exists()
