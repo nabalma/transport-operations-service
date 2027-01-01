@@ -57,6 +57,7 @@
       </div>
     }
   </div>
+
   <app-search-field
     [placeholder]="'fleet.vehicles.filters.search' | translate"
     [value]="searchTerm()"
@@ -103,12 +104,285 @@
             <td>
               <app-status-badge [status]="vehicle.status ?? 'UNKNOWN'" />
             </td>
+
             <td class="actions-cell">
               <button type="button" class="request-entry-action" (click)="onRequestEntry(vehicle)">
                 {{ 'fleet.memberships.actions.requestEntry' | translate }}
               </button>
             </td>
           </tr>
+
+          @if (selectedVehicle()?.id === vehicle.id) {
+            <tr class="expanded-row">
+              <td colspan="5">
+                <section class="request-panel">
+                  <h2>{{ 'fleet.memberships.request.title' | translate }}</h2>
+
+                  <form [formGroup]="requestForm" class="request-form">
+                    <div class="request-fields">
+                      <div class="request-panel-details">
+                        <p>
+                          <strong>{{ 'fleet.vehicles.table.carrier' | translate }} :</strong>
+                          {{ getCarrierName(vehicle.carrier) }}
+                        </p>
+
+                        <p>
+                          <strong>{{ 'fleet.vehicles.table.vehicle' | translate }} :</strong>
+                          {{ vehicle.display_registration }}
+                        </p>
+                      </div>
+                      <div class="form-field">
+                        <label for="requested-entry-date">
+                          {{ 'fleet.memberships.request.requestedEntryDate' | translate }}
+                        </label>
+
+                        <input
+                          id="requested-entry-date"
+                          type="date"
+                          formControlName="requestedEntryDate"
+                        />
+
+                        @if (
+                          requestForm.controls.requestedEntryDate.touched &&
+                          requestForm.controls.requestedEntryDate.hasError('required')
+                        ) {
+                          <small class="field-error">
+                            {{
+                              'fleet.memberships.request.validation.requestedEntryDateRequired'
+                                | translate
+                            }}
+                          </small>
+                        }
+                      </div>
+
+                      <div class="form-field">
+                        <label for="membership-type">
+                          {{ 'fleet.memberships.request.membershipType' | translate }}
+                        </label>
+
+                        <div
+                          appDropdown
+                          #membershipTypeMenu="dropdown"
+                          class="membership-type-dropdown"
+                        >
+                          <button
+                            #membershipTypeTrigger
+                            type="button"
+                            class="membership-type-trigger"
+                            [attr.aria-expanded]="membershipTypeMenu.isOpen()"
+                            aria-haspopup="menu"
+                            (click)="membershipTypeMenu.toggle(membershipTypeTrigger)"
+                          >
+                            @if (requestForm.controls.membershipType.value === 'CONTRACTUAL') {
+                              {{ 'fleet.memberships.request.contractual' | translate }}
+                            } @else {
+                              {{ 'fleet.memberships.request.spot' | translate }}
+                            }
+
+                            <svg
+                              lucideChevronDown
+                              class="filter-chevron"
+                              [class.open]="membershipTypeMenu.isOpen()"
+                              aria-hidden="true"
+                            ></svg>
+                          </button>
+
+                          @if (membershipTypeMenu.isOpen()) {
+                            <div class="filter-options" role="menu">
+                              <button
+                                type="button"
+                                class="filter-option"
+                                role="menuitem"
+                                (click)="
+                                  requestForm.controls.membershipType.setValue('SPOT');
+                                  membershipTypeMenu.close()
+                                "
+                              >
+                                {{ 'fleet.memberships.request.spot' | translate }}
+                              </button>
+
+                              <button
+                                type="button"
+                                class="filter-option"
+                                role="menuitem"
+                                (click)="
+                                  requestForm.controls.membershipType.setValue('CONTRACTUAL');
+                                  membershipTypeMenu.close()
+                                "
+                              >
+                                {{ 'fleet.memberships.request.contractual' | translate }}
+                              </button>
+                            </div>
+                          }
+                        </div>
+
+                        @if (
+                          requestForm.controls.membershipType.touched &&
+                          requestForm.controls.membershipType.hasError('required')
+                        ) {
+                          <small class="field-error">
+                            {{
+                              'fleet.memberships.request.validation.membershipTypeRequired'
+                                | translate
+                            }}
+                          </small>
+                        }
+                      </div>
+                    </div>
+
+                    <div class="form-field documents-field">
+                      <div class="documents-upload-header">
+                        <label class="file-picker" for="membership-documents">
+                          {{ 'fleet.memberships.request.chooseDocuments' | translate }}
+                        </label>
+
+                        <input
+                          id="membership-documents"
+                          class="visually-hidden"
+                          type="file"
+                          multiple
+                          accept=".pdf,.jpg,.jpeg,.png"
+                          (change)="onDocumentsSelected($event)"
+                        />
+
+                        <div class="documents-upload-status">
+                          <small>
+                            {{ 'fleet.memberships.request.documentsHint' | translate }}
+                          </small>
+
+                          @if (selectedDocuments().length === 0) {
+                            <p class="no-documents">
+                              {{ 'fleet.memberships.request.noDocumentsSelected' | translate }}
+                            </p>
+                          }
+                        </div>
+                      </div>
+
+                      @if (selectedDocuments().length > 0) {
+                        <ul class="selected-documents">
+                          @for (
+                            document of selectedDocuments();
+                            let index = $index;
+                            track document.file.name
+                          ) {
+                            <li class="selected-document">
+                              <span class="document-name">{{ document.file.name }}</span>
+
+                              <div
+                                appDropdown
+                                #documentScopeMenu="dropdown"
+                                class="document-scope-dropdown"
+                              >
+                                <button
+                                  #documentScopeTrigger
+                                  type="button"
+                                  class="document-scope-trigger"
+                                  [attr.aria-expanded]="documentScopeMenu.isOpen()"
+                                  aria-haspopup="menu"
+                                  (click)="documentScopeMenu.toggle(documentScopeTrigger)"
+                                >
+                                  {{
+                                    'fleet.memberships.request.documentScopes.' + document.scope
+                                      | translate
+                                  }}
+
+                                  <svg
+                                    lucideChevronDown
+                                    class="filter-chevron"
+                                    [class.open]="documentScopeMenu.isOpen()"
+                                    aria-hidden="true"
+                                  ></svg>
+                                </button>
+
+                                @if (documentScopeMenu.isOpen()) {
+                                  <div class="filter-options" role="menu">
+                                    @for (scope of documentScopes; track scope) {
+                                      <button
+                                        type="button"
+                                        class="filter-option"
+                                        role="menuitem"
+                                        (click)="
+                                          onDocumentScopeChange(index, scope);
+                                          documentScopeMenu.close()
+                                        "
+                                      >
+                                        {{
+                                          'fleet.memberships.request.documentScopes.' + scope
+                                            | translate
+                                        }}
+                                      </button>
+                                    }
+                                  </div>
+                                }
+                              </div>
+
+                              <div
+                                appDropdown
+                                #documentTypeMenu="dropdown"
+                                class="document-type-dropdown"
+                              >
+                                <button
+                                  #documentTypeTrigger
+                                  type="button"
+                                  class="document-type-trigger"
+                                  [attr.aria-expanded]="documentTypeMenu.isOpen()"
+                                  aria-haspopup="menu"
+                                  (click)="documentTypeMenu.toggle(documentTypeTrigger)"
+                                >
+                                  {{
+                                    'fleet.memberships.request.documentTypes.' +
+                                      document.documentType | translate
+                                  }}
+
+                                  <svg
+                                    lucideChevronDown
+                                    class="filter-chevron"
+                                    [class.open]="documentTypeMenu.isOpen()"
+                                    aria-hidden="true"
+                                  ></svg>
+                                </button>
+
+                                @if (documentTypeMenu.isOpen()) {
+                                  <div class="filter-options" role="menu">
+                                    @for (documentType of documentTypes; track documentType) {
+                                      <button
+                                        type="button"
+                                        class="filter-option"
+                                        role="menuitem"
+                                        (click)="
+                                          onDocumentTypeChange(index, documentType);
+                                          documentTypeMenu.close()
+                                        "
+                                      >
+                                        {{
+                                          'fleet.memberships.request.documentTypes.' + documentType
+                                            | translate
+                                        }}
+                                      </button>
+                                    }
+                                  </div>
+                                }
+                              </div>
+                            </li>
+                          }
+                        </ul>
+                      }
+                    </div>
+
+                    <div class="form-actions">
+                      <button type="button" class="secondary-button" (click)="onCancelRequest()">
+                        {{ 'fleet.memberships.request.cancel' | translate }}
+                      </button>
+
+                      <button type="submit" class="primary-action" (click)="onSubmitRequest()">
+                        {{ 'fleet.memberships.request.submit' | translate }}
+                      </button>
+                    </div>
+                  </form>
+                </section>
+              </td>
+            </tr>
+          }
         }
       </tbody>
     </table>
