@@ -1,3 +1,5 @@
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 from rest_framework.reverse import reverse
 
@@ -170,6 +172,10 @@ class VehicleMembershipSerializer(serializers.ModelSerializer):
             "deleted_by",
         ]
 
+@extend_schema_field(OpenApiTypes.BINARY)
+class MembershipDocumentFileField(serializers.FileField):
+    pass
+
 # -- VehicleMembershipRequestWithDocumentsInputSerializer
 class VehicleMembershipRequestWithDocumentsInputSerializer(serializers.Serializer):
     vehicle = serializers.PrimaryKeyRelatedField(
@@ -183,7 +189,7 @@ class VehicleMembershipRequestWithDocumentsInputSerializer(serializers.Serialize
         choices=VehicleMembershipType.choices,
     )
     documents = serializers.ListField(
-        child=serializers.FileField(),
+        child=MembershipDocumentFileField(),
         required=False,
         allow_empty=True,
     )
