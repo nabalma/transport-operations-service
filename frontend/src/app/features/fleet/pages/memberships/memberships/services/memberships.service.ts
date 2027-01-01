@@ -20,7 +20,7 @@ export class MembershipsService {
   readonly error = signal(false);
   readonly currentPage = signal(1);
 
-  readonly pageSize = 20;
+  readonly pageSize = 5;
 
   load(params?: FleetVehiclesAwaitingFleetEntryParams): void {
     const requestParams: FleetVehiclesAwaitingFleetEntryParams = {
