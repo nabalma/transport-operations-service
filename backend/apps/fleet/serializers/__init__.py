@@ -60,6 +60,8 @@ from .operations import (
 from .vehicles import (
     TankerCompartmentSerializer,
     VehicleAgePolicyConfigurationSerializer,
+    VehicleApprovalDetailsSerializer,
+    VehicleApprovalVehicleSerializer,
     VehicleDocumentSerializer,
     VehicleManualDowntimeInputSerializer,
     VehicleMembershipRequestSerializer,
@@ -120,6 +122,8 @@ __all__ = [
     "TankerCompartmentSerializer",
     "TankerCompartmentSummarySerializer",
     "VehicleAgePolicyConfigurationSerializer",
+    "VehicleApprovalDetailsSerializer",
+    "VehicleApprovalVehicleSerializer",
     "VehicleAvailabilityEvaluationReasonSerializer",
     "VehicleAvailabilityEvaluationReasonSummarySerializer",
     "VehicleAvailabilityEvaluationSerializer",
