@@ -308,6 +308,37 @@
       "actions": {
         "title": "Actions",
         "requestEntry": "Demander l’entrée en flotte"
+      },
+      "request": {
+        "title": "Demande d’entrée en flotte",
+        "requestedEntryDate": "Date d’entrée souhaitée",
+        "membershipType": "Type d’adhésion",
+        "spot": "Ponctuelle",
+        "contractual": "Contractuelle",
+        "cancel": "Annuler",
+        "submit": "Soumettre la demande",
+        "documents": "Documents justificatifs",
+        "documentsHint": "Vous pouvez sélectionner un ou plusieurs documents",
+        "chooseDocuments": "Choisir les documents",
+        "noDocumentsSelected": "Aucun document sélectionné",
+        "validation": {
+          "requestedEntryDateRequired": "La date d’entrée souhaitée est obligatoire.",
+          "membershipTypeRequired": "Le type d’adhésion est obligatoire."
+        },
+        "documentTypes": {
+          "PRODUCT_INSURANCE": "Assurance produit",
+          "CIVIL_INSURANCE": "Assurance responsabilité civile",
+          "TECHNICAL_INSPECTION": "Visite technique",
+          "TANK_CERTIFICATE": "Certificat citerne",
+          "APPROVAL_CERTIFICATE": "Certificat d’agrément",
+          "REGISTRATION_CERTIFICATE": "Carte grise",
+          "OTHER": "Autre"
+        },
+        "documentScopes": {
+          "VEHICLE": "Véhicule",
+          "TRACTOR": "Tracteur",
+          "TANKER": "Citerne"
+        }
       }
     },
     "inspections": {
