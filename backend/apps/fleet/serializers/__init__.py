@@ -63,6 +63,7 @@ from .vehicles import (
     VehicleDocumentSerializer,
     VehicleManualDowntimeInputSerializer,
     VehicleMembershipRequestSerializer,
+    VehicleMembershipRequestWithDocumentsInputSerializer,
     VehicleMembershipSerializer,
     VehicleSerializer,
 )
@@ -126,6 +127,7 @@ __all__ = [
     "VehicleDocumentSerializer",
     "VehicleDocumentSummarySerializer",
     "VehicleMembershipRequestSerializer",
+    "VehicleMembershipRequestWithDocumentsInputSerializer",
     "VehicleMembershipSerializer",
     "VehicleMembershipSummarySerializer",
     "VehicleSerializer",

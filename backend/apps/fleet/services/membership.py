@@ -8,7 +8,12 @@ from apps.fleet.constants import (
     VehicleMembershipStatus,
     VehicleStatus,
 )
-from apps.fleet.models import Vehicle, VehicleMembership, VehicleMembershipRequest
+from apps.fleet.models import (
+    Vehicle,
+    VehicleDocument,
+    VehicleMembership,
+    VehicleMembershipRequest,
+)
 from apps.fleet.selectors import _get_vehicle_or_error
 from apps.fleet.services.vehicles import (
     _ensure_vehicle_age_is_allowed,
@@ -75,20 +80,50 @@ def _ensure_vehicle_has_no_open_request(*, vehicle):
 # 4. Vérifier que son transporteur est valide.
 # 5. Créer et retourner la demande.
 # -------------------------------------------------------------------
-def create_vehicle_membership_request(*,vehicle_id,requested_entry_date,membership_type,created_by,):
+@transaction.atomic
+def create_vehicle_membership_request(
+    *,
+    vehicle_id,
+    requested_entry_date,
+    membership_type,
+    created_by,
+    documents=None,
+    document_types=None,
+    document_scopes=None,
+):
 
     vehicle = _get_vehicle_or_error(vehicle_id=vehicle_id)
     _ensure_vehicle_has_no_active_membership(vehicle=vehicle)
     _ensure_vehicle_has_no_open_request(vehicle=vehicle)
     _get_valid_carrier_or_error(vehicle=vehicle)
+    documents = documents or []
+    document_types = document_types or []
+    document_scopes = document_scopes or []
 
-    return VehicleMembershipRequest.objects.create(
+    membership_request = VehicleMembershipRequest.objects.create(
         vehicle=vehicle,
         requested_entry_date=requested_entry_date,
         membership_type=membership_type,
         created_by=created_by,
         updated_by=created_by,
     )
+
+    for document, document_type, document_scope in zip(
+        documents,
+        document_types,
+        document_scopes,
+    ):
+        VehicleDocument.objects.create(
+            vehicle=vehicle,
+            scope=document_scope,
+            document_type=document_type,
+            file=document,
+            original_filename=document.name,
+            created_by=created_by,
+            updated_by=created_by,
+        )
+
+    return membership_request
 
 
 

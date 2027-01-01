@@ -1,6 +1,12 @@
 from rest_framework import serializers
 from rest_framework.reverse import reverse
 
+from apps.fleet.constants import (
+    VehicleDocumentType,
+    VehicleMembershipType,
+    VehicleScope,
+    VehicleStatus,
+)
 from apps.fleet.models import (
     TankerCompartment,
     Vehicle,
@@ -164,10 +170,66 @@ class VehicleMembershipSerializer(serializers.ModelSerializer):
             "deleted_by",
         ]
 
-# -- VehicleMembershipRequest
+# -- VehicleMembershipRequestWithDocumentsInputSerializer
+class VehicleMembershipRequestWithDocumentsInputSerializer(serializers.Serializer):
+    vehicle = serializers.PrimaryKeyRelatedField(
+        queryset=Vehicle.objects.filter(
+            is_deleted=False,
+            status=VehicleStatus.AWAITING_FLEET_ENTRY,
+        )
+    )
+    requested_entry_date = serializers.DateField()
+    membership_type = serializers.ChoiceField(
+        choices=VehicleMembershipType.choices,
+    )
+    documents = serializers.ListField(
+        child=serializers.FileField(),
+        required=False,
+        allow_empty=True,
+    )
+    document_types = serializers.ListField(
+        child=serializers.ChoiceField(
+            choices=VehicleDocumentType.choices,
+        ),
+        required=False,
+        allow_empty=True,
+    )
+    document_scopes = serializers.ListField(
+        child=serializers.ChoiceField(
+            choices=VehicleScope.choices,
+        ),
+        required=False,
+        allow_empty=True,
+    )
+
+    def validate(self, attrs):
+        documents = attrs.get("documents", [])
+        document_types = attrs.get("document_types", [])
+        document_scopes = attrs.get("document_scopes", [])
+
+        if not documents and (document_types or document_scopes):
+            raise serializers.ValidationError(
+                "Document metadata cannot be provided without documents."
+            )
+
+        if not (
+            len(documents)
+            == len(document_types)
+            == len(document_scopes)
+        ):
+            raise serializers.ValidationError(
+                "Each document must have one type and one scope."
+            )
+
+        return attrs
+
+#VehicleMembershipRequestSerializer
 class VehicleMembershipRequestSerializer(serializers.ModelSerializer):
-    carrier = CarrierSummarySerializer(source="vehicle.carrier",read_only=True,)
- #   vehicle = VehicleSummarySerializer(read_only=True,)
+    carrier = CarrierSummarySerializer(
+        source="vehicle.carrier",
+        read_only=True,
+    )
+
     class Meta:
         model = VehicleMembershipRequest
         fields = "__all__"
@@ -182,6 +244,7 @@ class VehicleMembershipRequestSerializer(serializers.ModelSerializer):
             "deleted_at",
             "deleted_by",
         ]
+
     def to_representation(self, instance):
         representation = super().to_representation(instance)
 
@@ -190,6 +253,7 @@ class VehicleMembershipRequestSerializer(serializers.ModelSerializer):
         ).data
 
         return representation
+
 
 
 # -- VehicleDocument
