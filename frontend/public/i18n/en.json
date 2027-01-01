@@ -309,6 +309,37 @@
       "actions": {
         "title": "Actions",
         "requestEntry": "Request fleet entry"
+      },
+      "request": {
+        "title": "Fleet entry request",
+        "requestedEntryDate": "Requested entry date",
+        "membershipType": "Membership type",
+        "spot": "Spot",
+        "contractual": "Contractual",
+        "cancel": "Cancel",
+        "submit": "Submit request",
+        "documents": "Supporting documents",
+        "documentsHint": "You can select one or more documents",
+        "chooseDocuments": "Choose documents",
+        "noDocumentsSelected": "No documents selected",
+        "validation": {
+          "requestedEntryDateRequired": "The requested entry date is required.",
+          "membershipTypeRequired": "The membership type is required."
+        },
+        "documentTypes": {
+          "PRODUCT_INSURANCE": "Product insurance",
+          "CIVIL_INSURANCE": "Civil liability insurance",
+          "TECHNICAL_INSPECTION": "Technical inspection",
+          "TANK_CERTIFICATE": "Tanker certificate",
+          "APPROVAL_CERTIFICATE": "Approval certificate",
+          "REGISTRATION_CERTIFICATE": "Registration certificate",
+          "OTHER": "Other"
+        },
+        "documentScopes": {
+          "VEHICLE": "Vehicle",
+          "TRACTOR": "Tractor",
+          "TANKER": "Tanker"
+        }
       }
     },
     "inspections": {
