@@ -1,7 +1,11 @@
 from django.db.models import Prefetch, QuerySet
 from rest_framework.exceptions import ValidationError
 
-from apps.fleet.constants import VehicleMembershipRequestStatus, VehicleMembershipStatus, VehicleStatus
+from apps.fleet.constants import (
+    VehicleMembershipRequestStatus,
+    VehicleMembershipStatus,
+    VehicleStatus,
+)
 from apps.fleet.models import (
     Carrier,
     Defect,
