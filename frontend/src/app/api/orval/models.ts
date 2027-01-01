@@ -123,9 +123,9 @@ export interface VehicleMembershipSummary {
  * * `REGISTRATION_CERTIFICATE` - Carte grise
  * * `OTHER` - Autre
  */
-export type DocumentTypeEnum = (typeof DocumentTypeEnum)[keyof typeof DocumentTypeEnum];
+export type DocumentTypesEnum = (typeof DocumentTypesEnum)[keyof typeof DocumentTypesEnum];
 
-export const DocumentTypeEnum = {
+export const DocumentTypesEnum = {
   PRODUCT_INSURANCE: 'PRODUCT_INSURANCE',
   CIVIL_INSURANCE: 'CIVIL_INSURANCE',
   TECHNICAL_INSPECTION: 'TECHNICAL_INSPECTION',
@@ -136,7 +136,7 @@ export const DocumentTypeEnum = {
 } as const;
 
 export interface VehicleDocumentSummary {
-  document_type: DocumentTypeEnum;
+  document_type: DocumentTypesEnum;
   /** @nullable */
   expires_at?: string | null;
 }
@@ -212,12 +212,38 @@ export interface AwaitingFleetEntryVehicleListFilters {
   readonly carriers: readonly CarrierSummary[];
 }
 
+/**
+ * * `DRAFT` - Draft
+ * * `PENDING` - Pending
+ * * `APPROVED` - Approved
+ * * `REJECTED` - Rejected
+ * * `CANCELLED` - Cancelled
+ */
+export type VehicleMembershipRequestStatusEnum =
+  (typeof VehicleMembershipRequestStatusEnum)[keyof typeof VehicleMembershipRequestStatusEnum];
+
+export const VehicleMembershipRequestStatusEnum = {
+  DRAFT: 'DRAFT',
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  CANCELLED: 'CANCELLED',
+} as const;
+
+export interface VehicleMembershipRequestSummary {
+  readonly id: string;
+  requested_entry_date: string;
+  membership_type?: MembershipTypeEnum;
+  status?: VehicleMembershipRequestStatusEnum;
+}
+
 export interface VehicleMembershipEligibleSummary {
   readonly id: string;
   readonly display_registration: string;
   readonly carrier: CarrierSummary;
   status?: VehicleStatusEnum;
   readonly tanker_compartments: readonly TankerCompartmentSummary[];
+  readonly open_membership_request: VehicleMembershipRequestSummary | null;
 }
 
 export interface AwaitingFleetEntryVehicleListResponse {
@@ -537,6 +563,19 @@ export interface DefectSummary {
   status?: DefectStatusEnum;
   detected_at?: string;
 }
+
+/**
+ * * `VEHICLE` - Vehicle
+ * * `TRACTOR` - Tractor
+ * * `TANKER` - Tanker
+ */
+export type DocumentScopesEnum = (typeof DocumentScopesEnum)[keyof typeof DocumentScopesEnum];
+
+export const DocumentScopesEnum = {
+  VEHICLE: 'VEHICLE',
+  TRACTOR: 'TRACTOR',
+  TANKER: 'TANKER',
+} as const;
 
 /**
  * * `OPEN` - Open
@@ -861,26 +900,13 @@ export interface Login {
   password: string;
 }
 
-/**
- * * `VEHICLE` - Vehicle
- * * `TRACTOR` - Tractor
- * * `TANKER` - Tanker
- */
-export type ScopeEnum = (typeof ScopeEnum)[keyof typeof ScopeEnum];
-
-export const ScopeEnum = {
-  VEHICLE: 'VEHICLE',
-  TRACTOR: 'TRACTOR',
-  TANKER: 'TANKER',
-} as const;
-
 export interface MaintenanceComponent {
   readonly id: string;
   /** @maxLength 50 */
   code: string;
   /** @maxLength 150 */
   name: string;
-  scope: ScopeEnum;
+  scope: DocumentScopesEnum;
   description?: string;
   is_active?: boolean;
   readonly created_at: string;
@@ -1363,7 +1389,7 @@ export interface PatchedMaintenanceComponent {
   code?: string;
   /** @maxLength 150 */
   name?: string;
-  scope?: ScopeEnum;
+  scope?: DocumentScopesEnum;
   description?: string;
   is_active?: boolean;
   readonly created_at?: string;
@@ -1604,8 +1630,8 @@ export interface PatchedVehicleDocument {
   readonly deleted_at?: string | null;
   /** @nullable */
   deleted_reason?: string | null;
-  scope?: ScopeEnum;
-  document_type?: DocumentTypeEnum;
+  scope?: DocumentScopesEnum;
+  document_type?: DocumentTypesEnum;
   /**
    * @maxLength 100
    * @nullable
@@ -1654,24 +1680,6 @@ export interface PatchedVehicleMembership {
   vehicle?: string;
   carrier?: string;
 }
-
-/**
- * * `DRAFT` - Draft
- * * `PENDING` - Pending
- * * `APPROVED` - Approved
- * * `REJECTED` - Rejected
- * * `CANCELLED` - Cancelled
- */
-export type VehicleMembershipRequestStatusEnum =
-  (typeof VehicleMembershipRequestStatusEnum)[keyof typeof VehicleMembershipRequestStatusEnum];
-
-export const VehicleMembershipRequestStatusEnum = {
-  DRAFT: 'DRAFT',
-  PENDING: 'PENDING',
-  APPROVED: 'APPROVED',
-  REJECTED: 'REJECTED',
-  CANCELLED: 'CANCELLED',
-} as const;
 
 export interface PatchedVehicleMembershipRequest {
   readonly id?: string;
@@ -1999,8 +2007,8 @@ export interface VehicleDocument {
   readonly deleted_at: string | null;
   /** @nullable */
   deleted_reason?: string | null;
-  scope: ScopeEnum;
-  document_type: DocumentTypeEnum;
+  scope: DocumentScopesEnum;
+  document_type: DocumentTypesEnum;
   /**
    * @maxLength 100
    * @nullable
@@ -2076,6 +2084,15 @@ export interface VehicleMembershipRequest {
   vehicle: string;
   /** @nullable */
   decided_by?: number | null;
+}
+
+export interface VehicleMembershipRequestWithDocumentsInput {
+  vehicle: string;
+  requested_entry_date: string;
+  membership_type: MembershipTypeEnum;
+  documents?: (Blob | File)[];
+  document_types?: DocumentTypesEnum[];
+  document_scopes?: DocumentScopesEnum[];
 }
 
 export type FleetCarriersListParams = {

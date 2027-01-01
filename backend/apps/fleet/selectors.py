@@ -1,7 +1,11 @@
-from django.db.models import QuerySet
+from django.db.models import Prefetch, QuerySet
 from rest_framework.exceptions import ValidationError
 
-from apps.fleet.constants import VehicleMembershipStatus, VehicleStatus
+from apps.fleet.constants import (
+    VehicleMembershipRequestStatus,
+    VehicleMembershipStatus,
+    VehicleStatus,
+)
 from apps.fleet.models import (
     Carrier,
     Defect,
@@ -112,7 +116,16 @@ def list_vehicles_awaiting_fleet_entry() -> QuerySet[Vehicle]:
             vehicle_memberships__is_deleted=False,
         )
         .select_related("carrier")
-        .prefetch_related("tanker_compartments")
+       .prefetch_related(
+           "tanker_compartments",
+           Prefetch(
+               "membership_requests",
+                queryset=VehicleMembershipRequest.objects.filter(
+                    status=VehicleMembershipRequestStatus.PENDING,
+                    is_deleted=False,
+                ),
+            ),
+        )
         .order_by("display_registration", "id")
     )
 

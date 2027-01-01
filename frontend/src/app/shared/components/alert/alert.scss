@@ -25,8 +25,19 @@
   border-color: var(--border-info);
 }
 
+.alert-success {
+  background-color: var(--bg-hover);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
 .alert-error {
   background-color: var(--bg-error);
   color: var(--text-error);
   border-color: var(--border-error);
+}
+
+.alert-full-width {
+  width: 100%;
+  box-sizing: border-box;
 }

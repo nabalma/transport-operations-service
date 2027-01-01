@@ -1,8 +1,11 @@
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 from rest_framework.reverse import reverse
 
 from apps.fleet.constants import (
     VehicleDocumentType,
+    VehicleMembershipRequestStatus,
     VehicleMembershipType,
     VehicleScope,
     VehicleStatus,
@@ -49,12 +52,46 @@ class VehicleMembershipSummarySerializer(serializers.ModelSerializer):
         ]
 
 
+class VehicleMembershipRequestSummarySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = VehicleMembershipRequest
+        fields = [
+            "id",
+            "requested_entry_date",
+            "membership_type",
+            "status",
+        ]
+
+
+
+
 class VehicleMembershipEligibleSummarySerializer(serializers.ModelSerializer):
     carrier = CarrierSummarySerializer(read_only=True)
     tanker_compartments = TankerCompartmentSummarySerializer(
         many=True,
         read_only=True,
     )
+    open_membership_request = serializers.SerializerMethodField()
+
+    @extend_schema_field(
+    VehicleMembershipRequestSummarySerializer(allow_null=True),
+    )
+    def get_open_membership_request(self, vehicle):
+        membership_request = (
+            vehicle.membership_requests
+            .filter(
+                status=VehicleMembershipRequestStatus.PENDING,
+                is_deleted=False,
+            )
+            .first()
+        )
+
+        if membership_request is None:
+            return None
+
+        return VehicleMembershipRequestSummarySerializer(
+            membership_request,
+        ).data
 
     class Meta:
         model = Vehicle
@@ -64,6 +101,7 @@ class VehicleMembershipEligibleSummarySerializer(serializers.ModelSerializer):
             "carrier",
             "status",
             "tanker_compartments",
+            "open_membership_request",
         ]
   
 
@@ -170,6 +208,10 @@ class VehicleMembershipSerializer(serializers.ModelSerializer):
             "deleted_by",
         ]
 
+@extend_schema_field(OpenApiTypes.BINARY)
+class MembershipDocumentFileField(serializers.FileField):
+    pass
+
 # -- VehicleMembershipRequestWithDocumentsInputSerializer
 class VehicleMembershipRequestWithDocumentsInputSerializer(serializers.Serializer):
     vehicle = serializers.PrimaryKeyRelatedField(
@@ -183,7 +225,7 @@ class VehicleMembershipRequestWithDocumentsInputSerializer(serializers.Serialize
         choices=VehicleMembershipType.choices,
     )
     documents = serializers.ListField(
-        child=serializers.FileField(),
+        child=MembershipDocumentFileField(),
         required=False,
         allow_empty=True,
     )

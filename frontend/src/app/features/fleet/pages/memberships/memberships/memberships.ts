@@ -1,16 +1,19 @@
 import { Component, computed, inject, signal, DestroyRef } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
-import { LucideChevronDown } from '@lucide/angular';
+import { LucideChevronDown, LucideTrash } from '@lucide/angular';
 
 import { DropdownDirective } from '@app/shared/directives/dropdown/dropdown.directive';
 import { Pagination } from '@app/shared/components/pagination/pagination';
+import { Alert } from '@app/shared/components/alert/alert';
 import { MembershipsService } from './services/memberships.service';
-import { DocumentTypeEnum, ScopeEnum } from '@app/api/orval/models';
+import { DocumentScopesEnum, DocumentTypesEnum } from '@app/api/orval/models';
 import type {
   CarrierSummary,
   MembershipTypeEnum,
   VehicleMembershipEligibleSummary,
+  VehicleMembershipRequestSummary,
+  VehicleMembershipRequestWithDocumentsInput,
 } from '@app/api/orval/models';
 import { StatusBadge } from '@app/shared/components/status-badge/status-badge';
 
@@ -21,12 +24,13 @@ import { SearchField } from '@app/shared/components/search-field/search-field';
 
 interface SelectedDocument {
   file: File;
-  documentType: DocumentTypeEnum;
-  scope: ScopeEnum;
+  documentType: DocumentTypesEnum;
+  scope: DocumentScopesEnum;
 }
 
 @Component({
   imports: [
+    Alert,
     ReactiveFormsModule,
     TranslatePipe,
     DropdownDirective,
@@ -34,6 +38,7 @@ interface SelectedDocument {
     Pagination,
     SearchField,
     StatusBadge,
+    LucideTrash,
   ],
   selector: 'app-memberships',
   styleUrl: './memberships.scss',
@@ -46,9 +51,16 @@ export class Memberships {
   readonly carriers = this.membershipsService.carriers;
   readonly loading = this.membershipsService.loading;
   readonly error = this.membershipsService.error;
+  readonly submissionMessage = signal<{
+    type: 'success' | 'error';
+    text: string;
+  } | null>(null);
+
+  readonly requestSubmitted = signal(false);
 
   readonly selectedCarrierId = signal<string | null>(null);
   readonly selectedVehicle = signal<VehicleMembershipEligibleSummary | null>(null);
+  readonly selectedMembershipRequest = signal<VehicleMembershipRequestSummary | null>(null);
 
   readonly currentPage = this.membershipsService.currentPage;
   readonly totalCount = this.membershipsService.totalCount;
@@ -61,8 +73,8 @@ export class Memberships {
 
   readonly selectedDocuments = signal<readonly SelectedDocument[]>([]);
 
-  readonly documentTypes = Object.values(DocumentTypeEnum);
-  readonly documentScopes = Object.values(ScopeEnum);
+  readonly documentTypes = Object.values(DocumentTypesEnum);
+  readonly documentScopes = Object.values(DocumentScopesEnum);
 
   readonly requestForm = new FormGroup({
     requestedEntryDate: new FormControl('', {
@@ -97,7 +109,20 @@ export class Memberships {
   }
 
   onRequestEntry(vehicle: VehicleMembershipEligibleSummary): void {
+    this.submissionMessage.set(null);
     this.selectedVehicle.set(vehicle);
+    this.selectedMembershipRequest.set(null);
+    this.selectedDocuments.set([]);
+    this.requestForm.reset({
+      requestedEntryDate: '',
+      membershipType: 'SPOT',
+    });
+  }
+
+  onRequestedEntry(vehicle: VehicleMembershipEligibleSummary): void {
+    this.submissionMessage.set(null);
+    this.selectedVehicle.set(vehicle);
+    this.selectedMembershipRequest.set(vehicle.open_membership_request);
   }
 
   onDocumentsSelected(event: Event): void {
@@ -106,8 +131,8 @@ export class Memberships {
 
     const newDocuments: SelectedDocument[] = files.map((file) => ({
       file,
-      documentType: DocumentTypeEnum.OTHER,
-      scope: ScopeEnum.VEHICLE,
+      documentType: DocumentTypesEnum.OTHER,
+      scope: DocumentScopesEnum.VEHICLE,
     }));
 
     const existingDocuments = this.selectedDocuments();
@@ -126,7 +151,7 @@ export class Memberships {
     input.value = '';
   }
 
-  onDocumentTypeChange(index: number, documentType: DocumentTypeEnum): void {
+  onDocumentTypeChange(index: number, documentType: DocumentTypesEnum): void {
     const documents = [...this.selectedDocuments()];
 
     documents[index] = {
@@ -137,7 +162,7 @@ export class Memberships {
     this.selectedDocuments.set(documents);
   }
 
-  onDocumentScopeChange(index: number, scope: ScopeEnum): void {
+  onDocumentScopeChange(index: number, scope: DocumentScopesEnum): void {
     const documents = [...this.selectedDocuments()];
 
     documents[index] = {
@@ -150,6 +175,10 @@ export class Memberships {
 
   onCancelRequest(): void {
     this.selectedVehicle.set(null);
+    this.requestSubmitted.set(false);
+    this.selectedMembershipRequest.set(null);
+    this.selectedDocuments.set([]);
+
     this.requestForm.reset({
       requestedEntryDate: '',
       membershipType: 'SPOT',
@@ -161,6 +190,44 @@ export class Memberships {
       this.requestForm.markAllAsTouched();
       return;
     }
+
+    const vehicle = this.selectedVehicle();
+
+    if (!vehicle) {
+      return;
+    }
+
+    const payload: VehicleMembershipRequestWithDocumentsInput = {
+      vehicle: vehicle.id,
+      requested_entry_date: this.requestForm.controls.requestedEntryDate.value,
+      membership_type: this.requestForm.controls.membershipType.value,
+      documents: this.selectedDocuments().map((document) => document.file),
+      document_types: this.selectedDocuments().map((document) => document.documentType),
+      document_scopes: this.selectedDocuments().map((document) => document.scope),
+    };
+
+    this.membershipsService.submitMembershipRequest(payload).subscribe({
+      next: () => {
+        this.submissionMessage.set({
+          type: 'success',
+          text: 'fleet.memberships.request.submissionSuccess',
+        });
+
+        this.requestSubmitted.set(true);
+        this.selectedDocuments.set([]);
+        this.requestForm.reset({
+          requestedEntryDate: '',
+          membershipType: 'SPOT',
+        });
+        this.membershipsService.load();
+      },
+      error: () => {
+        this.submissionMessage.set({
+          type: 'error',
+          text: 'fleet.memberships.request.submissionError',
+        });
+      },
+    });
   }
 
   onPageChange(page: number): void {
@@ -179,6 +246,11 @@ export class Memberships {
       carrier: carrierId ?? undefined,
       display_registration__icontains: this.searchTerm() || undefined,
     });
+  }
+  onRemoveDocument(index: number): void {
+    const documents = [...this.selectedDocuments()];
+    documents.splice(index, 1);
+    this.selectedDocuments.set(documents);
   }
 
   constructor() {

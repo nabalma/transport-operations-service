@@ -6,6 +6,7 @@ import type {
   CarrierSummary,
   FleetVehiclesAwaitingFleetEntryParams,
   VehicleMembershipEligibleSummary,
+  VehicleMembershipRequestWithDocumentsInput,
 } from '@app/api/orval/models';
 
 @Service()
@@ -53,5 +54,9 @@ export class MembershipsService {
       ...this.currentParams,
       page,
     });
+  }
+
+  submitMembershipRequest(payload: VehicleMembershipRequestWithDocumentsInput) {
+    return this.fleetApi.fleetVehicleMembershipRequestsCreate(payload);
   }
 }

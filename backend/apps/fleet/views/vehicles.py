@@ -354,7 +354,22 @@ class VehicleMembershipRequestViewSet(AuditUserMixin,SoftDeleteMixin,ModelViewSe
         responses=VehicleMembershipRequestSerializer,
     )
     def create(self, request, *args, **kwargs):
-        return super().create(request, *args, **kwargs)
+        input_serializer = self.get_serializer(data=request.data)
+        input_serializer.is_valid(raise_exception=True)
+
+        self.perform_create(input_serializer)
+
+        response_serializer = VehicleMembershipRequestSerializer(
+            input_serializer.instance,
+        )
+
+        headers = self.get_success_headers(response_serializer.data)
+
+        return Response(
+            response_serializer.data,
+            status=status.HTTP_201_CREATED,
+            headers=headers,
+        )
 
 
     # action pour la creation de la request

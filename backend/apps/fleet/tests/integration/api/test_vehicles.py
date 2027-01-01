@@ -151,7 +151,8 @@ def test_membership_request_creates_vehicle_document(
     )
 
     assert response.status_code == 201
-    assert str(response.data["vehicle"]) == str(vehicle.id)
+    assert response.data["vehicle"]["id"] == str(vehicle.id)
+    assert response.data["status"] == "PENDING"
     assert response.data["membership_type"] == "SPOT"
     assert models.VehicleMembershipRequest.objects.filter(
         vehicle=vehicle,

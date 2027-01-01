@@ -102,6 +102,7 @@ def create_vehicle_membership_request(
 
     membership_request = VehicleMembershipRequest.objects.create(
         vehicle=vehicle,
+        status=VehicleMembershipRequestStatus.PENDING,
         requested_entry_date=requested_entry_date,
         membership_type=membership_type,
         created_by=created_by,

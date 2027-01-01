@@ -89,6 +89,7 @@ import type {
   VehicleDocument,
   VehicleMembership,
   VehicleMembershipRequest,
+  VehicleMembershipRequestWithDocumentsInput,
 } from './models';
 
 // https://stackoverflow.com/questions/49579094/typescript-conditional-types-filter-out-readonly-properties-pick-only-requir/49579497#49579497
@@ -5857,51 +5858,62 @@ export class FleetService {
     });
   }
   fleetVehicleMembershipRequestsCreate<TData = VehicleMembershipRequest>(
-    vehicleMembershipRequest: NonReadonly<VehicleMembershipRequest>,
+    vehicleMembershipRequestWithDocumentsInput: VehicleMembershipRequestWithDocumentsInput,
     options?: HttpClientBodyOptions,
   ): Observable<TData>;
   fleetVehicleMembershipRequestsCreate<TData = VehicleMembershipRequest>(
-    vehicleMembershipRequest: NonReadonly<VehicleMembershipRequest>,
+    vehicleMembershipRequestWithDocumentsInput: VehicleMembershipRequestWithDocumentsInput,
     options?: HttpClientEventOptions,
   ): Observable<HttpEvent<TData>>;
   fleetVehicleMembershipRequestsCreate<TData = VehicleMembershipRequest>(
-    vehicleMembershipRequest: NonReadonly<VehicleMembershipRequest>,
+    vehicleMembershipRequestWithDocumentsInput: VehicleMembershipRequestWithDocumentsInput,
     options?: HttpClientResponseOptions,
   ): Observable<AngularHttpResponse<TData>>;
   fleetVehicleMembershipRequestsCreate<TData = VehicleMembershipRequest>(
-    vehicleMembershipRequest: NonReadonly<VehicleMembershipRequest>,
+    vehicleMembershipRequestWithDocumentsInput: VehicleMembershipRequestWithDocumentsInput,
     options?: HttpClientObserveOptions,
   ): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
-    if (options?.observe === 'events') {
-      return this.http.post<TData>(
-        `/api/fleet/vehicle-membership-requests/`,
-        vehicleMembershipRequest,
-        {
-          ...(options as Omit<NonNullable<typeof options>, 'observe'>),
-          observe: 'events',
-        },
+    const formData = new FormData();
+    formData.append(`vehicle`, vehicleMembershipRequestWithDocumentsInput.vehicle);
+    formData.append(
+      `requested_entry_date`,
+      vehicleMembershipRequestWithDocumentsInput.requested_entry_date,
+    );
+    formData.append(`membership_type`, vehicleMembershipRequestWithDocumentsInput.membership_type);
+    if (vehicleMembershipRequestWithDocumentsInput.documents !== undefined) {
+      vehicleMembershipRequestWithDocumentsInput.documents.forEach((value) =>
+        formData.append(`documents`, value),
       );
+    }
+    if (vehicleMembershipRequestWithDocumentsInput.document_types !== undefined) {
+      vehicleMembershipRequestWithDocumentsInput.document_types.forEach((value) =>
+        formData.append(`document_types`, value),
+      );
+    }
+    if (vehicleMembershipRequestWithDocumentsInput.document_scopes !== undefined) {
+      vehicleMembershipRequestWithDocumentsInput.document_scopes.forEach((value) =>
+        formData.append(`document_scopes`, value),
+      );
+    }
+
+    if (options?.observe === 'events') {
+      return this.http.post<TData>(`/api/fleet/vehicle-membership-requests/`, formData, {
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'events',
+      });
     }
 
     if (options?.observe === 'response') {
-      return this.http.post<TData>(
-        `/api/fleet/vehicle-membership-requests/`,
-        vehicleMembershipRequest,
-        {
-          ...(options as Omit<NonNullable<typeof options>, 'observe'>),
-          observe: 'response',
-        },
-      );
+      return this.http.post<TData>(`/api/fleet/vehicle-membership-requests/`, formData, {
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'response',
+      });
     }
 
-    return this.http.post<TData>(
-      `/api/fleet/vehicle-membership-requests/`,
-      vehicleMembershipRequest,
-      {
-        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
-        observe: 'body',
-      },
-    );
+    return this.http.post<TData>(`/api/fleet/vehicle-membership-requests/`, formData, {
+      ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+      observe: 'body',
+    });
   }
   fleetVehicleMembershipRequestsRetrieve<TData = VehicleMembershipRequest>(
     id: string,
@@ -5958,36 +5970,58 @@ export class FleetService {
     vehicleMembershipRequest: NonReadonly<VehicleMembershipRequest>,
     options?: HttpClientObserveOptions,
   ): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
+    const formData = new FormData();
+    if (
+      vehicleMembershipRequest.deleted_reason !== undefined &&
+      vehicleMembershipRequest.deleted_reason !== null
+    ) {
+      formData.append(`deleted_reason`, vehicleMembershipRequest.deleted_reason);
+    }
+    formData.append(`requested_entry_date`, vehicleMembershipRequest.requested_entry_date);
+    if (vehicleMembershipRequest.membership_type !== undefined) {
+      formData.append(`membership_type`, vehicleMembershipRequest.membership_type);
+    }
+    if (vehicleMembershipRequest.status !== undefined) {
+      formData.append(`status`, vehicleMembershipRequest.status);
+    }
+    if (
+      vehicleMembershipRequest.decided_at !== undefined &&
+      vehicleMembershipRequest.decided_at !== null
+    ) {
+      formData.append(`decided_at`, vehicleMembershipRequest.decided_at);
+    }
+    if (
+      vehicleMembershipRequest.decision_comment !== undefined &&
+      vehicleMembershipRequest.decision_comment !== null
+    ) {
+      formData.append(`decision_comment`, vehicleMembershipRequest.decision_comment);
+    }
+    formData.append(`vehicle`, vehicleMembershipRequest.vehicle);
+    if (
+      vehicleMembershipRequest.decided_by !== undefined &&
+      vehicleMembershipRequest.decided_by !== null
+    ) {
+      formData.append(`decided_by`, vehicleMembershipRequest.decided_by.toString());
+    }
+
     if (options?.observe === 'events') {
-      return this.http.put<TData>(
-        `/api/fleet/vehicle-membership-requests/${id}/`,
-        vehicleMembershipRequest,
-        {
-          ...(options as Omit<NonNullable<typeof options>, 'observe'>),
-          observe: 'events',
-        },
-      );
+      return this.http.put<TData>(`/api/fleet/vehicle-membership-requests/${id}/`, formData, {
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'events',
+      });
     }
 
     if (options?.observe === 'response') {
-      return this.http.put<TData>(
-        `/api/fleet/vehicle-membership-requests/${id}/`,
-        vehicleMembershipRequest,
-        {
-          ...(options as Omit<NonNullable<typeof options>, 'observe'>),
-          observe: 'response',
-        },
-      );
+      return this.http.put<TData>(`/api/fleet/vehicle-membership-requests/${id}/`, formData, {
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'response',
+      });
     }
 
-    return this.http.put<TData>(
-      `/api/fleet/vehicle-membership-requests/${id}/`,
-      vehicleMembershipRequest,
-      {
-        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
-        observe: 'body',
-      },
-    );
+    return this.http.put<TData>(`/api/fleet/vehicle-membership-requests/${id}/`, formData, {
+      ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+      observe: 'body',
+    });
   }
   fleetVehicleMembershipRequestsPartialUpdate<TData = VehicleMembershipRequest>(
     id: string,
@@ -6009,36 +6043,71 @@ export class FleetService {
     patchedVehicleMembershipRequest?: NonReadonly<PatchedVehicleMembershipRequest>,
     options?: HttpClientObserveOptions,
   ): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
+    const formData =
+      patchedVehicleMembershipRequest === undefined
+        ? undefined
+        : (() => {
+            const formData = new FormData();
+            if (
+              patchedVehicleMembershipRequest?.deleted_reason !== undefined &&
+              patchedVehicleMembershipRequest.deleted_reason !== null
+            ) {
+              formData.append(`deleted_reason`, patchedVehicleMembershipRequest.deleted_reason);
+            }
+            if (patchedVehicleMembershipRequest?.requested_entry_date !== undefined) {
+              formData.append(
+                `requested_entry_date`,
+                patchedVehicleMembershipRequest.requested_entry_date,
+              );
+            }
+            if (patchedVehicleMembershipRequest?.membership_type !== undefined) {
+              formData.append(`membership_type`, patchedVehicleMembershipRequest.membership_type);
+            }
+            if (patchedVehicleMembershipRequest?.status !== undefined) {
+              formData.append(`status`, patchedVehicleMembershipRequest.status);
+            }
+            if (
+              patchedVehicleMembershipRequest?.decided_at !== undefined &&
+              patchedVehicleMembershipRequest.decided_at !== null
+            ) {
+              formData.append(`decided_at`, patchedVehicleMembershipRequest.decided_at);
+            }
+            if (
+              patchedVehicleMembershipRequest?.decision_comment !== undefined &&
+              patchedVehicleMembershipRequest.decision_comment !== null
+            ) {
+              formData.append(`decision_comment`, patchedVehicleMembershipRequest.decision_comment);
+            }
+            if (patchedVehicleMembershipRequest?.vehicle !== undefined) {
+              formData.append(`vehicle`, patchedVehicleMembershipRequest.vehicle);
+            }
+            if (
+              patchedVehicleMembershipRequest?.decided_by !== undefined &&
+              patchedVehicleMembershipRequest.decided_by !== null
+            ) {
+              formData.append(`decided_by`, patchedVehicleMembershipRequest.decided_by.toString());
+            }
+            return formData;
+          })();
+
     if (options?.observe === 'events') {
-      return this.http.patch<TData>(
-        `/api/fleet/vehicle-membership-requests/${id}/`,
-        patchedVehicleMembershipRequest,
-        {
-          ...(options as Omit<NonNullable<typeof options>, 'observe'>),
-          observe: 'events',
-        },
-      );
+      return this.http.patch<TData>(`/api/fleet/vehicle-membership-requests/${id}/`, formData, {
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'events',
+      });
     }
 
     if (options?.observe === 'response') {
-      return this.http.patch<TData>(
-        `/api/fleet/vehicle-membership-requests/${id}/`,
-        patchedVehicleMembershipRequest,
-        {
-          ...(options as Omit<NonNullable<typeof options>, 'observe'>),
-          observe: 'response',
-        },
-      );
+      return this.http.patch<TData>(`/api/fleet/vehicle-membership-requests/${id}/`, formData, {
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'response',
+      });
     }
 
-    return this.http.patch<TData>(
-      `/api/fleet/vehicle-membership-requests/${id}/`,
-      patchedVehicleMembershipRequest,
-      {
-        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
-        observe: 'body',
-      },
-    );
+    return this.http.patch<TData>(`/api/fleet/vehicle-membership-requests/${id}/`, formData, {
+      ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+      observe: 'body',
+    });
   }
   fleetVehicleMembershipRequestsDestroy<TData = void>(
     id: string,
@@ -6095,10 +6164,44 @@ export class FleetService {
     vehicleMembershipRequest: NonReadonly<VehicleMembershipRequest>,
     options?: HttpClientObserveOptions,
   ): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
+    const formData = new FormData();
+    if (
+      vehicleMembershipRequest.deleted_reason !== undefined &&
+      vehicleMembershipRequest.deleted_reason !== null
+    ) {
+      formData.append(`deleted_reason`, vehicleMembershipRequest.deleted_reason);
+    }
+    formData.append(`requested_entry_date`, vehicleMembershipRequest.requested_entry_date);
+    if (vehicleMembershipRequest.membership_type !== undefined) {
+      formData.append(`membership_type`, vehicleMembershipRequest.membership_type);
+    }
+    if (vehicleMembershipRequest.status !== undefined) {
+      formData.append(`status`, vehicleMembershipRequest.status);
+    }
+    if (
+      vehicleMembershipRequest.decided_at !== undefined &&
+      vehicleMembershipRequest.decided_at !== null
+    ) {
+      formData.append(`decided_at`, vehicleMembershipRequest.decided_at);
+    }
+    if (
+      vehicleMembershipRequest.decision_comment !== undefined &&
+      vehicleMembershipRequest.decision_comment !== null
+    ) {
+      formData.append(`decision_comment`, vehicleMembershipRequest.decision_comment);
+    }
+    formData.append(`vehicle`, vehicleMembershipRequest.vehicle);
+    if (
+      vehicleMembershipRequest.decided_by !== undefined &&
+      vehicleMembershipRequest.decided_by !== null
+    ) {
+      formData.append(`decided_by`, vehicleMembershipRequest.decided_by.toString());
+    }
+
     if (options?.observe === 'events') {
       return this.http.post<TData>(
         `/api/fleet/vehicle-membership-requests/${id}/approve/`,
-        vehicleMembershipRequest,
+        formData,
         {
           ...(options as Omit<NonNullable<typeof options>, 'observe'>),
           observe: 'events',
@@ -6109,7 +6212,7 @@ export class FleetService {
     if (options?.observe === 'response') {
       return this.http.post<TData>(
         `/api/fleet/vehicle-membership-requests/${id}/approve/`,
-        vehicleMembershipRequest,
+        formData,
         {
           ...(options as Omit<NonNullable<typeof options>, 'observe'>),
           observe: 'response',
@@ -6119,7 +6222,7 @@ export class FleetService {
 
     return this.http.post<TData>(
       `/api/fleet/vehicle-membership-requests/${id}/approve/`,
-      vehicleMembershipRequest,
+      formData,
       {
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'body',
@@ -6146,10 +6249,44 @@ export class FleetService {
     vehicleMembershipRequest: NonReadonly<VehicleMembershipRequest>,
     options?: HttpClientObserveOptions,
   ): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
+    const formData = new FormData();
+    if (
+      vehicleMembershipRequest.deleted_reason !== undefined &&
+      vehicleMembershipRequest.deleted_reason !== null
+    ) {
+      formData.append(`deleted_reason`, vehicleMembershipRequest.deleted_reason);
+    }
+    formData.append(`requested_entry_date`, vehicleMembershipRequest.requested_entry_date);
+    if (vehicleMembershipRequest.membership_type !== undefined) {
+      formData.append(`membership_type`, vehicleMembershipRequest.membership_type);
+    }
+    if (vehicleMembershipRequest.status !== undefined) {
+      formData.append(`status`, vehicleMembershipRequest.status);
+    }
+    if (
+      vehicleMembershipRequest.decided_at !== undefined &&
+      vehicleMembershipRequest.decided_at !== null
+    ) {
+      formData.append(`decided_at`, vehicleMembershipRequest.decided_at);
+    }
+    if (
+      vehicleMembershipRequest.decision_comment !== undefined &&
+      vehicleMembershipRequest.decision_comment !== null
+    ) {
+      formData.append(`decision_comment`, vehicleMembershipRequest.decision_comment);
+    }
+    formData.append(`vehicle`, vehicleMembershipRequest.vehicle);
+    if (
+      vehicleMembershipRequest.decided_by !== undefined &&
+      vehicleMembershipRequest.decided_by !== null
+    ) {
+      formData.append(`decided_by`, vehicleMembershipRequest.decided_by.toString());
+    }
+
     if (options?.observe === 'events') {
       return this.http.post<TData>(
         `/api/fleet/vehicle-membership-requests/${id}/cancel/`,
-        vehicleMembershipRequest,
+        formData,
         {
           ...(options as Omit<NonNullable<typeof options>, 'observe'>),
           observe: 'events',
@@ -6160,7 +6297,7 @@ export class FleetService {
     if (options?.observe === 'response') {
       return this.http.post<TData>(
         `/api/fleet/vehicle-membership-requests/${id}/cancel/`,
-        vehicleMembershipRequest,
+        formData,
         {
           ...(options as Omit<NonNullable<typeof options>, 'observe'>),
           observe: 'response',
@@ -6168,14 +6305,10 @@ export class FleetService {
       );
     }
 
-    return this.http.post<TData>(
-      `/api/fleet/vehicle-membership-requests/${id}/cancel/`,
-      vehicleMembershipRequest,
-      {
-        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
-        observe: 'body',
-      },
-    );
+    return this.http.post<TData>(`/api/fleet/vehicle-membership-requests/${id}/cancel/`, formData, {
+      ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+      observe: 'body',
+    });
   }
   fleetVehicleMembershipRequestsRejectCreate<TData = VehicleMembershipRequest>(
     id: string,
@@ -6197,10 +6330,44 @@ export class FleetService {
     vehicleMembershipRequest: NonReadonly<VehicleMembershipRequest>,
     options?: HttpClientObserveOptions,
   ): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
+    const formData = new FormData();
+    if (
+      vehicleMembershipRequest.deleted_reason !== undefined &&
+      vehicleMembershipRequest.deleted_reason !== null
+    ) {
+      formData.append(`deleted_reason`, vehicleMembershipRequest.deleted_reason);
+    }
+    formData.append(`requested_entry_date`, vehicleMembershipRequest.requested_entry_date);
+    if (vehicleMembershipRequest.membership_type !== undefined) {
+      formData.append(`membership_type`, vehicleMembershipRequest.membership_type);
+    }
+    if (vehicleMembershipRequest.status !== undefined) {
+      formData.append(`status`, vehicleMembershipRequest.status);
+    }
+    if (
+      vehicleMembershipRequest.decided_at !== undefined &&
+      vehicleMembershipRequest.decided_at !== null
+    ) {
+      formData.append(`decided_at`, vehicleMembershipRequest.decided_at);
+    }
+    if (
+      vehicleMembershipRequest.decision_comment !== undefined &&
+      vehicleMembershipRequest.decision_comment !== null
+    ) {
+      formData.append(`decision_comment`, vehicleMembershipRequest.decision_comment);
+    }
+    formData.append(`vehicle`, vehicleMembershipRequest.vehicle);
+    if (
+      vehicleMembershipRequest.decided_by !== undefined &&
+      vehicleMembershipRequest.decided_by !== null
+    ) {
+      formData.append(`decided_by`, vehicleMembershipRequest.decided_by.toString());
+    }
+
     if (options?.observe === 'events') {
       return this.http.post<TData>(
         `/api/fleet/vehicle-membership-requests/${id}/reject/`,
-        vehicleMembershipRequest,
+        formData,
         {
           ...(options as Omit<NonNullable<typeof options>, 'observe'>),
           observe: 'events',
@@ -6211,7 +6378,7 @@ export class FleetService {
     if (options?.observe === 'response') {
       return this.http.post<TData>(
         `/api/fleet/vehicle-membership-requests/${id}/reject/`,
-        vehicleMembershipRequest,
+        formData,
         {
           ...(options as Omit<NonNullable<typeof options>, 'observe'>),
           observe: 'response',
@@ -6219,14 +6386,10 @@ export class FleetService {
       );
     }
 
-    return this.http.post<TData>(
-      `/api/fleet/vehicle-membership-requests/${id}/reject/`,
-      vehicleMembershipRequest,
-      {
-        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
-        observe: 'body',
-      },
-    );
+    return this.http.post<TData>(`/api/fleet/vehicle-membership-requests/${id}/reject/`, formData, {
+      ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+      observe: 'body',
+    });
   }
   fleetVehicleMembershipRequestsSubmitCreate<TData = VehicleMembershipRequest>(
     id: string,
@@ -6248,10 +6411,44 @@ export class FleetService {
     vehicleMembershipRequest: NonReadonly<VehicleMembershipRequest>,
     options?: HttpClientObserveOptions,
   ): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
+    const formData = new FormData();
+    if (
+      vehicleMembershipRequest.deleted_reason !== undefined &&
+      vehicleMembershipRequest.deleted_reason !== null
+    ) {
+      formData.append(`deleted_reason`, vehicleMembershipRequest.deleted_reason);
+    }
+    formData.append(`requested_entry_date`, vehicleMembershipRequest.requested_entry_date);
+    if (vehicleMembershipRequest.membership_type !== undefined) {
+      formData.append(`membership_type`, vehicleMembershipRequest.membership_type);
+    }
+    if (vehicleMembershipRequest.status !== undefined) {
+      formData.append(`status`, vehicleMembershipRequest.status);
+    }
+    if (
+      vehicleMembershipRequest.decided_at !== undefined &&
+      vehicleMembershipRequest.decided_at !== null
+    ) {
+      formData.append(`decided_at`, vehicleMembershipRequest.decided_at);
+    }
+    if (
+      vehicleMembershipRequest.decision_comment !== undefined &&
+      vehicleMembershipRequest.decision_comment !== null
+    ) {
+      formData.append(`decision_comment`, vehicleMembershipRequest.decision_comment);
+    }
+    formData.append(`vehicle`, vehicleMembershipRequest.vehicle);
+    if (
+      vehicleMembershipRequest.decided_by !== undefined &&
+      vehicleMembershipRequest.decided_by !== null
+    ) {
+      formData.append(`decided_by`, vehicleMembershipRequest.decided_by.toString());
+    }
+
     if (options?.observe === 'events') {
       return this.http.post<TData>(
         `/api/fleet/vehicle-membership-requests/${id}/submit/`,
-        vehicleMembershipRequest,
+        formData,
         {
           ...(options as Omit<NonNullable<typeof options>, 'observe'>),
           observe: 'events',
@@ -6262,7 +6459,7 @@ export class FleetService {
     if (options?.observe === 'response') {
       return this.http.post<TData>(
         `/api/fleet/vehicle-membership-requests/${id}/submit/`,
-        vehicleMembershipRequest,
+        formData,
         {
           ...(options as Omit<NonNullable<typeof options>, 'observe'>),
           observe: 'response',
@@ -6270,14 +6467,10 @@ export class FleetService {
       );
     }
 
-    return this.http.post<TData>(
-      `/api/fleet/vehicle-membership-requests/${id}/submit/`,
-      vehicleMembershipRequest,
-      {
-        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
-        observe: 'body',
-      },
-    );
+    return this.http.post<TData>(`/api/fleet/vehicle-membership-requests/${id}/submit/`, formData, {
+      ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+      observe: 'body',
+    });
   }
   fleetVehicleMembershipsList<TData = VehicleMembership[]>(
     options?: HttpClientBodyOptions,

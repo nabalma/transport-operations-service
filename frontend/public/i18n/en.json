@@ -308,7 +308,8 @@
       },
       "actions": {
         "title": "Actions",
-        "requestEntry": "Request fleet entry"
+        "requestEntry": "Request fleet entry",
+        "entryRequested": "Fleet entry requested"
       },
       "request": {
         "title": "Fleet entry request",
@@ -318,6 +319,7 @@
         "contractual": "Contractual",
         "cancel": "Cancel",
         "submit": "Submit request",
+        "close": "Close",
         "documents": "Supporting documents",
         "documentsHint": "You can select one or more documents",
         "chooseDocuments": "Choose documents",
@@ -339,7 +341,15 @@
           "VEHICLE": "Vehicle",
           "TRACTOR": "Tractor",
           "TANKER": "Tanker"
-        }
+        },
+        "detailsTitle": "Membership request details",
+        "status": "Status",
+        "removeDocument": "Remove document",
+        "submissionSuccess": "Fleet entry request submitted successfully.",
+        "submissionError": "The fleet entry request could not be submitted.",
+        "processRequest": "Process request",
+        "approve": "Approve",
+        "reject": "Reject"
       }
     },
     "inspections": {
