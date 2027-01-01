@@ -50,6 +50,7 @@ from apps.fleet.serializers.operations import DowntimeSerializer
 from apps.fleet.serializers.vehicles import (
     ActiveFleetVehicleListResponseSerializer,
     AwaitingFleetEntryVehicleListResponseSerializer,
+    VehicleApprovalDetailsSerializer,
     VehicleCreateSerializer,
     VehicleManualDowntimeInputSerializer,
     VehicleMembershipEligibleSummarySerializer,
@@ -345,6 +346,9 @@ class VehicleMembershipRequestViewSet(AuditUserMixin,SoftDeleteMixin,ModelViewSe
     def get_serializer_class(self):
         if self.action == "create":
             return VehicleMembershipRequestWithDocumentsInputSerializer
+
+        if self.action == "retrieve":
+            return VehicleApprovalDetailsSerializer
 
         return VehicleMembershipRequestSerializer
 
