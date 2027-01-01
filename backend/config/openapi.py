@@ -9,5 +9,6 @@ SPECTACULAR_SETTINGS = {
         "VehicleAvailabilityResultEnum": "apps.fleet.constants.VehicleAvailabilityResult",
         "DocumentTypesEnum": "apps.fleet.constants.VehicleDocumentType",
         "DocumentScopesEnum": "apps.fleet.constants.VehicleScope",
+        "VehicleMembershipRequestStatusEnum": "apps.fleet.constants.VehicleMembershipRequestStatus",
     },
 }
