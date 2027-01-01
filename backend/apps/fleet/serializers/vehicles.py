@@ -329,7 +329,62 @@ class VehicleDocumentSerializer(serializers.ModelSerializer):
         ]
 
 
+# -------------------------------------------------------------------
+# Détails du véhicule affichés à l'approbateur
+# -------------------------------------------------------------------
+class VehicleApprovalVehicleSerializer(serializers.ModelSerializer):
+    carrier = CarrierSummarySerializer(read_only=True)
+    tanker_compartments = TankerCompartmentSummarySerializer(
+        many=True,
+        read_only=True,
+    )
 
+    class Meta:
+        model = Vehicle
+        fields = [
+            "id",
+            "display_registration",
+            "tractor_registration",
+            "tanker_registration",
+            "tractor_manufacture_year",
+            "tanker_manufacture_year",
+            "status",
+            "tanker_compartments",
+            "carrier",
+        ]
+
+
+# -------------------------------------------------------------------
+# Dossier complet d'une demande d'entrée en flotte
+# Utilisé lors de la consultation par l'approbateur.
+# -------------------------------------------------------------------
+class VehicleApprovalDetailsSerializer(serializers.ModelSerializer):
+    carrier = CarrierSummarySerializer(
+        source="vehicle.carrier",
+        read_only=True,
+    )
+    vehicle = VehicleApprovalVehicleSerializer(
+        read_only=True,
+    )
+    documents = VehicleDocumentSerializer(
+        source="vehicle.documents",
+        many=True,
+        read_only=True,
+    )
+
+    class Meta:
+        model = VehicleMembershipRequest
+        fields = [
+            "id",
+            "carrier",
+            "vehicle",
+            "requested_entry_date",
+            "membership_type",
+            "status",
+            "created_at",
+            "documents",
+        ]
+        read_only_fields = fields
 
 class VehicleManualDowntimeInputSerializer(
     serializers.Serializer,
