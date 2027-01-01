@@ -1,11 +1,17 @@
 import { Component, computed, inject, signal, DestroyRef } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LucideChevronDown } from '@lucide/angular';
 
 import { DropdownDirective } from '@app/shared/directives/dropdown/dropdown.directive';
 import { Pagination } from '@app/shared/components/pagination/pagination';
 import { MembershipsService } from './services/memberships.service';
-import type { VehicleMembershipEligibleSummary, CarrierSummary } from '@app/api/orval/models';
+import { DocumentTypeEnum, ScopeEnum } from '@app/api/orval/models';
+import type {
+  CarrierSummary,
+  MembershipTypeEnum,
+  VehicleMembershipEligibleSummary,
+} from '@app/api/orval/models';
 import { StatusBadge } from '@app/shared/components/status-badge/status-badge';
 
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -13,8 +19,15 @@ import { debounceTime, distinctUntilChanged, Subject } from 'rxjs';
 
 import { SearchField } from '@app/shared/components/search-field/search-field';
 
+interface SelectedDocument {
+  file: File;
+  documentType: DocumentTypeEnum;
+  scope: ScopeEnum;
+}
+
 @Component({
   imports: [
+    ReactiveFormsModule,
     TranslatePipe,
     DropdownDirective,
     LucideChevronDown,
@@ -46,6 +59,22 @@ export class Memberships {
 
   readonly searchTerm = signal('');
 
+  readonly selectedDocuments = signal<readonly SelectedDocument[]>([]);
+
+  readonly documentTypes = Object.values(DocumentTypeEnum);
+  readonly documentScopes = Object.values(ScopeEnum);
+
+  readonly requestForm = new FormGroup({
+    requestedEntryDate: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required],
+    }),
+    membershipType: new FormControl<MembershipTypeEnum>('SPOT', {
+      nonNullable: true,
+      validators: [Validators.required],
+    }),
+  });
+
   readonly selectedCarrier = computed(() => {
     const carrierId = this.selectedCarrierId();
 
@@ -69,6 +98,69 @@ export class Memberships {
 
   onRequestEntry(vehicle: VehicleMembershipEligibleSummary): void {
     this.selectedVehicle.set(vehicle);
+  }
+
+  onDocumentsSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const files = input.files ? Array.from(input.files) : [];
+
+    const newDocuments: SelectedDocument[] = files.map((file) => ({
+      file,
+      documentType: DocumentTypeEnum.OTHER,
+      scope: ScopeEnum.VEHICLE,
+    }));
+
+    const existingDocuments = this.selectedDocuments();
+
+    const allDocuments = [...existingDocuments, ...newDocuments].filter(
+      (document, index, documents) =>
+        documents.findIndex(
+          (candidate) =>
+            candidate.file.name === document.file.name &&
+            candidate.file.size === document.file.size &&
+            candidate.file.lastModified === document.file.lastModified,
+        ) === index,
+    );
+
+    this.selectedDocuments.set(allDocuments);
+    input.value = '';
+  }
+
+  onDocumentTypeChange(index: number, documentType: DocumentTypeEnum): void {
+    const documents = [...this.selectedDocuments()];
+
+    documents[index] = {
+      ...documents[index],
+      documentType,
+    };
+
+    this.selectedDocuments.set(documents);
+  }
+
+  onDocumentScopeChange(index: number, scope: ScopeEnum): void {
+    const documents = [...this.selectedDocuments()];
+
+    documents[index] = {
+      ...documents[index],
+      scope,
+    };
+
+    this.selectedDocuments.set(documents);
+  }
+
+  onCancelRequest(): void {
+    this.selectedVehicle.set(null);
+    this.requestForm.reset({
+      requestedEntryDate: '',
+      membershipType: 'SPOT',
+    });
+  }
+
+  onSubmitRequest(): void {
+    if (this.requestForm.invalid) {
+      this.requestForm.markAllAsTouched();
+      return;
+    }
   }
 
   onPageChange(page: number): void {
