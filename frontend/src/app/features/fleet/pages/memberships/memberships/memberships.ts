@@ -12,7 +12,7 @@ import type {
   CarrierSummary,
   MembershipTypeEnum,
   VehicleMembershipEligibleSummary,
-  VehicleMembershipRequestSummary,
+  VehicleApprovalDetails,
   VehicleMembershipRequestWithDocumentsInput,
 } from '@app/api/orval/models';
 import { StatusBadge } from '@app/shared/components/status-badge/status-badge';
@@ -60,7 +60,7 @@ export class Memberships {
 
   readonly selectedCarrierId = signal<string | null>(null);
   readonly selectedVehicle = signal<VehicleMembershipEligibleSummary | null>(null);
-  readonly selectedMembershipRequest = signal<VehicleMembershipRequestSummary | null>(null);
+  readonly selectedMembershipRequest = signal<VehicleApprovalDetails | null>(null);
 
   readonly currentPage = this.membershipsService.currentPage;
   readonly totalCount = this.membershipsService.totalCount;
@@ -118,11 +118,22 @@ export class Memberships {
       membershipType: 'SPOT',
     });
   }
-
   onRequestedEntry(vehicle: VehicleMembershipEligibleSummary): void {
+    const requestId = vehicle.open_membership_request?.id;
+
+    if (!requestId) {
+      return;
+    }
+
     this.submissionMessage.set(null);
     this.selectedVehicle.set(vehicle);
-    this.selectedMembershipRequest.set(vehicle.open_membership_request);
+    this.selectedMembershipRequest.set(null);
+
+    this.membershipsService.loadMembershipRequestDetails(requestId).subscribe({
+      next: (membershipRequest) => {
+        this.selectedMembershipRequest.set(membershipRequest);
+      },
+    });
   }
 
   onDocumentsSelected(event: Event): void {
