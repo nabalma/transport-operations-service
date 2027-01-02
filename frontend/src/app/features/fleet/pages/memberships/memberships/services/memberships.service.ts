@@ -59,4 +59,8 @@ export class MembershipsService {
   submitMembershipRequest(payload: VehicleMembershipRequestWithDocumentsInput) {
     return this.fleetApi.fleetVehicleMembershipRequestsCreate(payload);
   }
+
+  loadMembershipRequestDetails(id: string) {
+    return this.fleetApi.fleetVehicleMembershipRequestsRetrieve(id);
+  }
 }

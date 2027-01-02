@@ -188,17 +188,6 @@
   color: var(--text-error);
 }
 
-.membership-action-trigger {
-  width: 100%;
-}
-
-.membership-actions-menu .filter-options {
-  right: 0;
-  left: auto;
-  min-width: 220px;
-  width: max-content;
-}
-
 .request-form {
   display: grid;
   grid-template-columns: minmax(240px, 360px) minmax(0, 1fr);
@@ -637,6 +626,113 @@ td strong {
   grid-row: 1;
 }
 
+.approval-vehicle-details,
+.approval-compartments {
+  grid-column: 1 / -1;
+}
+
+.approval-vehicle-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem 1.5rem;
+
+  p {
+    margin: 0;
+  }
+
+  .approval-carrier {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .approval-entry-date {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .approval-vehicle-group {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .approval-vehicle-group:first-of-type {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .approval-vehicle-group:last-of-type {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+}
+
+.approval-compartments {
+  margin-top: 0.5rem;
+
+  h4 {
+    margin: 0 0 0.5rem;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    min-width: 0;
+    padding: 0.45rem 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    background-color: var(--bg-primary);
+    font-size: 0.85rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.approval-documents {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-top: 0.75rem;
+
+  h4 {
+    margin: 0 0 0.5rem;
+  }
+
+  ul {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  li > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  a {
+    white-space: nowrap;
+  }
+
+  a {
+    white-space: nowrap;
+  }
+}
 .state-message {
   margin: 1rem 0;
   color: var(--text-secondary);

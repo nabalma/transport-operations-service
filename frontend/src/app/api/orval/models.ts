@@ -1879,6 +1879,75 @@ export interface VehicleAgePolicyConfiguration {
   deleted_by?: number | null;
 }
 
+export interface VehicleApprovalVehicle {
+  readonly id: string;
+  readonly display_registration: string;
+  /** @maxLength 50 */
+  tractor_registration: string;
+  /** @maxLength 50 */
+  tanker_registration: string;
+  /**
+   * @minimum 0
+   * @maximum 32767
+   */
+  tractor_manufacture_year: number;
+  /**
+   * @minimum 0
+   * @maximum 32767
+   */
+  tanker_manufacture_year: number;
+  status?: VehicleStatusEnum;
+  readonly tanker_compartments: readonly TankerCompartmentSummary[];
+  readonly carrier: CarrierSummary;
+}
+
+export interface VehicleDocument {
+  readonly id: string;
+  readonly created_at: string;
+  readonly updated_at: string;
+  readonly is_deleted: boolean;
+  /** @nullable */
+  readonly deleted_at: string | null;
+  /** @nullable */
+  deleted_reason?: string | null;
+  scope: DocumentScopesEnum;
+  document_type: DocumentTypesEnum;
+  /**
+   * @maxLength 100
+   * @nullable
+   */
+  reference_number?: string | null;
+  /** @nullable */
+  issued_date?: string | null;
+  /** @nullable */
+  expires_at?: string | null;
+  /**
+   * @maxLength 255
+   * @nullable
+   */
+  original_filename?: string | null;
+  /** @nullable */
+  file?: string | null;
+  /** @nullable */
+  readonly created_by: number | null;
+  /** @nullable */
+  readonly updated_by: number | null;
+  /** @nullable */
+  readonly deleted_by: number | null;
+  vehicle: string;
+}
+
+export interface VehicleApprovalDetails {
+  readonly id: string;
+  readonly carrier: CarrierSummary;
+  readonly vehicle: VehicleApprovalVehicle;
+  readonly requested_entry_date: string;
+  readonly membership_type: MembershipTypeEnum;
+  readonly status: VehicleMembershipRequestStatusEnum;
+  readonly created_at: string;
+  readonly documents: readonly VehicleDocument[];
+}
+
 export interface VehicleAvailabilityEvaluationReasonSummary {
   reason_type: ReasonTypeEnum;
   message: string;
@@ -1996,42 +2065,6 @@ export interface VehicleCreate {
   /** @nullable */
   readonly deleted_by: number | null;
   carrier: string;
-}
-
-export interface VehicleDocument {
-  readonly id: string;
-  readonly created_at: string;
-  readonly updated_at: string;
-  readonly is_deleted: boolean;
-  /** @nullable */
-  readonly deleted_at: string | null;
-  /** @nullable */
-  deleted_reason?: string | null;
-  scope: DocumentScopesEnum;
-  document_type: DocumentTypesEnum;
-  /**
-   * @maxLength 100
-   * @nullable
-   */
-  reference_number?: string | null;
-  /** @nullable */
-  issued_date?: string | null;
-  /** @nullable */
-  expires_at?: string | null;
-  /**
-   * @maxLength 255
-   * @nullable
-   */
-  original_filename?: string | null;
-  /** @nullable */
-  file?: string | null;
-  /** @nullable */
-  readonly created_by: number | null;
-  /** @nullable */
-  readonly updated_by: number | null;
-  /** @nullable */
-  readonly deleted_by: number | null;
-  vehicle: string;
 }
 
 export interface VehicleMembership {

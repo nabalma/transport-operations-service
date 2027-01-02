@@ -82,6 +82,7 @@ import type {
   TankerCompartment,
   Vehicle,
   VehicleAgePolicyConfiguration,
+  VehicleApprovalDetails,
   VehicleAvailabilityEvaluation,
   VehicleAvailabilityEvaluationReason,
   VehicleAvailabilityValidationInput,
@@ -5915,19 +5916,19 @@ export class FleetService {
       observe: 'body',
     });
   }
-  fleetVehicleMembershipRequestsRetrieve<TData = VehicleMembershipRequest>(
+  fleetVehicleMembershipRequestsRetrieve<TData = VehicleApprovalDetails>(
     id: string,
     options?: HttpClientBodyOptions,
   ): Observable<TData>;
-  fleetVehicleMembershipRequestsRetrieve<TData = VehicleMembershipRequest>(
+  fleetVehicleMembershipRequestsRetrieve<TData = VehicleApprovalDetails>(
     id: string,
     options?: HttpClientEventOptions,
   ): Observable<HttpEvent<TData>>;
-  fleetVehicleMembershipRequestsRetrieve<TData = VehicleMembershipRequest>(
+  fleetVehicleMembershipRequestsRetrieve<TData = VehicleApprovalDetails>(
     id: string,
     options?: HttpClientResponseOptions,
   ): Observable<AngularHttpResponse<TData>>;
-  fleetVehicleMembershipRequestsRetrieve<TData = VehicleMembershipRequest>(
+  fleetVehicleMembershipRequestsRetrieve<TData = VehicleApprovalDetails>(
     id: string,
     options?: HttpClientObserveOptions,
   ): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
@@ -7203,7 +7204,7 @@ export type FleetVehicleMembershipRequestsListClientResult = NonNullable<
 export type FleetVehicleMembershipRequestsCreateClientResult =
   NonNullable<VehicleMembershipRequest>;
 export type FleetVehicleMembershipRequestsRetrieveClientResult =
-  NonNullable<VehicleMembershipRequest>;
+  NonNullable<VehicleApprovalDetails>;
 export type FleetVehicleMembershipRequestsUpdateClientResult =
   NonNullable<VehicleMembershipRequest>;
 export type FleetVehicleMembershipRequestsPartialUpdateClientResult =
