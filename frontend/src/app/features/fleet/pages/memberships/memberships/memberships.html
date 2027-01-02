@@ -468,24 +468,135 @@
                         }
                       </div>
 
-                      <p>
-                        <strong>
-                          {{ 'fleet.memberships.request.requestedEntryDate' | translate }} :
-                        </strong>
-                        {{ selectedMembershipRequest()?.requested_entry_date }}
-                      </p>
+                      <div class="approval-vehicle-details">
+                        <p class="approval-carrier">
+                          <strong>{{ 'fleet.vehicles.table.carrier' | translate }} :</strong>
+                          {{ selectedMembershipRequest()?.carrier?.name }}
+                        </p>
+                        <p class="approval-entry-date">
+                          <strong>
+                            {{ 'fleet.memberships.request.requestedEntryDate' | translate }} :
+                          </strong>
+                          {{ selectedMembershipRequest()?.requested_entry_date }}
+                        </p>
 
-                      <p>
-                        <strong>
-                          {{ 'fleet.memberships.request.membershipType' | translate }} :
-                        </strong>
-                        {{ selectedMembershipRequest()?.membership_type }}
-                      </p>
+                        <div class="approval-vehicle-group">
+                          <p>
+                            <strong>
+                              {{
+                                'fleet.vehicles.createPage.fields.tractorRegistration' | translate
+                              }}
+                              :
+                            </strong>
+                            {{ selectedMembershipRequest()?.vehicle?.tractor_registration }}
+                          </p>
 
-                      <p>
-                        <strong> {{ 'fleet.memberships.request.status' | translate }} : </strong>
-                        {{ selectedMembershipRequest()?.status }}
-                      </p>
+                          <p>
+                            <strong>
+                              {{
+                                'fleet.vehicles.createPage.fields.tractorManufactureYear'
+                                  | translate
+                              }}
+                              :
+                            </strong>
+                            {{ selectedMembershipRequest()?.vehicle?.tractor_manufacture_year }}
+                          </p>
+                          <p>
+                            <strong>
+                              {{ 'fleet.memberships.request.membershipType' | translate }} :
+                            </strong>
+                            {{ selectedMembershipRequest()?.membership_type }}
+                          </p>
+                        </div>
+
+                        <div class="approval-vehicle-group">
+                          <p>
+                            <strong>
+                              {{
+                                'fleet.vehicles.createPage.fields.tankerRegistration' | translate
+                              }}
+                              :
+                            </strong>
+                            {{ selectedMembershipRequest()?.vehicle?.tanker_registration }}
+                          </p>
+
+                          <p>
+                            <strong>
+                              {{
+                                'fleet.vehicles.createPage.fields.tankerManufactureYear' | translate
+                              }}
+                              :
+                            </strong>
+                            {{ selectedMembershipRequest()?.vehicle?.tanker_manufacture_year }}
+                          </p>
+                          <p>
+                            <strong>{{ 'fleet.memberships.request.status' | translate }} :</strong>
+                            {{ selectedMembershipRequest()?.status }}
+                          </p>
+                        </div>
+                      </div>
+                      <div class="approval-compartments">
+                        <h4>
+                          {{ 'fleet.vehicles.createPage.compartments.title' | translate }}
+                        </h4>
+
+                        <ul>
+                          @for (
+                            compartment of selectedMembershipRequest()?.vehicle
+                              ?.tanker_compartments;
+                            track compartment.compartment_number
+                          ) {
+                            <li>
+                              <strong>
+                                {{ 'fleet.vehicles.createPage.compartments.number' | translate }}
+                                {{ compartment.compartment_number }}
+                              </strong>
+
+                              <span>
+                                {{ 'fleet.vehicles.createPage.compartments.capacity' | translate }}
+                                : {{ compartment.capacity_liters }} L
+                              </span>
+                            </li>
+                          }
+                        </ul>
+                      </div>
+                      <div class="approval-documents">
+                        <h4>
+                          {{ 'fleet.memberships.request.documents' | translate }}
+                        </h4>
+
+                        <ul>
+                          @for (
+                            document of selectedMembershipRequest()?.documents;
+                            track document.id
+                          ) {
+                            <li>
+                              <span>
+                                <strong>{{ document.original_filename }}</strong>
+                                <small>
+                                  <small>
+                                    {{
+                                      'fleet.memberships.request.documentTypes.' +
+                                        document.document_type | translate
+                                    }}
+                                    |
+                                    {{
+                                      'fleet.memberships.request.documentScopes.' + document.scope
+                                        | translate
+                                    }}
+                                  </small>
+                                </small>
+                              </span>
+
+                              @if (document.file) {
+                                <a [href]="document.file" target="_blank" rel="noopener noreferrer">
+                                  {{ 'fleet.memberships.request.downloadDocument' | translate }}
+                                </a>
+                              }
+                            </li>
+                          }
+                        </ul>
+                      </div>
                     </div>
                   }
                 </section>
