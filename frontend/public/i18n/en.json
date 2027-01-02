@@ -353,7 +353,12 @@
         "submissionError": "The fleet entry request could not be submitted.",
         "processRequest": "Process request",
         "approve": "Approve",
-        "reject": "Reject"
+        "reject": "Reject",
+        "decisionComment": "Decision comment",
+        "decisionCommentPlaceholder": "Enter a comment about this decision",
+        "confirmApproval": "Confirm approval",
+        "confirmRejection": "Confirm rejection",
+        "cancelDecision": "Cancel"
       }
     },
     "inspections": {

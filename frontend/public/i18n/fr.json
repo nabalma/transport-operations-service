@@ -352,7 +352,12 @@
         "submissionError": "La demande d’entrée en flotte n’a pas pu être soumise.",
         "processRequest": "Traiter la demande",
         "approve": "Approuver",
-        "reject": "Rejeter"
+        "reject": "Rejeter",
+        "decisionComment": "Commentaire de la décision",
+        "decisionCommentPlaceholder": "Saisissez un commentaire sur cette décision",
+        "confirmApproval": "Confirmer l’approbation",
+        "confirmRejection": "Confirmer le rejet",
+        "cancelDecision": "Annuler"
       }
     },
     "inspections": {
