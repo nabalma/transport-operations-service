@@ -61,6 +61,8 @@ export class Memberships {
   readonly selectedCarrierId = signal<string | null>(null);
   readonly selectedVehicle = signal<VehicleMembershipEligibleSummary | null>(null);
   readonly selectedMembershipRequest = signal<VehicleApprovalDetails | null>(null);
+  readonly decisionAction = signal<'approve' | 'reject' | null>(null);
+  readonly decisionComment = signal('');
 
   readonly currentPage = this.membershipsService.currentPage;
   readonly totalCount = this.membershipsService.totalCount;
@@ -134,6 +136,21 @@ export class Memberships {
         this.selectedMembershipRequest.set(membershipRequest);
       },
     });
+  }
+
+  onDecisionActionSelected(action: 'approve' | 'reject'): void {
+    this.decisionAction.set(action);
+    this.decisionComment.set('');
+  }
+
+  onDecisionCancelled(): void {
+    this.decisionAction.set(null);
+    this.decisionComment.set('');
+  }
+
+  onDecisionCommentChanged(event: Event): void {
+    const textarea = event.target as HTMLTextAreaElement;
+    this.decisionComment.set(textarea.value);
   }
 
   onDocumentsSelected(event: Event): void {

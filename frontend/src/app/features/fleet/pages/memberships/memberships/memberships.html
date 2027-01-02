@@ -453,6 +453,7 @@
                               type="button"
                               class="filter-option approve-option"
                               role="menuitem"
+                              (click)="onDecisionActionSelected('approve')"
                             >
                               {{ 'fleet.memberships.request.approve' | translate }}
                             </button>
@@ -461,12 +462,48 @@
                               type="button"
                               class="filter-option reject-option"
                               role="menuitem"
+                              (click)="onDecisionActionSelected('reject')"
                             >
                               {{ 'fleet.memberships.request.reject' | translate }}
                             </button>
                           </div>
                         }
                       </div>
+
+                      @if (decisionAction(); as action) {
+                        <div class="decision-panel">
+                          <label for="decision-comment">
+                            {{ 'fleet.memberships.request.decisionComment' | translate }}
+                          </label>
+
+                          <textarea
+                            id="decision-comment"
+                            rows="4"
+                            [placeholder]="
+                              'fleet.memberships.request.decisionCommentPlaceholder' | translate
+                            "
+                            (input)="onDecisionCommentChanged($event)"
+                          ></textarea>
+
+                          <div class="decision-panel-actions">
+                            <button
+                              type="button"
+                              class="secondary-button"
+                              (click)="onDecisionCancelled()"
+                            >
+                              {{ 'fleet.memberships.request.cancelDecision' | translate }}
+                            </button>
+
+                            <button type="button" class="primary-action">
+                              {{
+                                'fleet.memberships.request.' +
+                                  (action === 'approve' ? 'confirmApproval' : 'confirmRejection')
+                                  | translate
+                              }}
+                            </button>
+                          </div>
+                        </div>
+                      }
 
                       <div class="approval-vehicle-details">
                         <p class="approval-carrier">
@@ -531,7 +568,9 @@
                           </p>
                           <p>
                             <strong>{{ 'fleet.memberships.request.status' | translate }} :</strong>
-                            {{ selectedMembershipRequest()?.status }}
+                            <app-status-badge
+                              [status]="selectedMembershipRequest()?.status ?? 'UNKNOWN'"
+                            />
                           </p>
                         </div>
                       </div>
