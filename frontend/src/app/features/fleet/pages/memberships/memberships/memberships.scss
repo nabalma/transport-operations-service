@@ -188,17 +188,6 @@
   color: var(--text-error);
 }
 
-.membership-action-trigger {
-  width: 100%;
-}
-
-.membership-actions-menu .filter-options {
-  right: 0;
-  left: auto;
-  min-width: 220px;
-  width: max-content;
-}
-
 .request-form {
   display: grid;
   grid-template-columns: minmax(240px, 360px) minmax(0, 1fr);
@@ -674,18 +663,6 @@ td strong {
   .approval-vehicle-group:last-of-type {
     grid-column: 3;
     grid-row: 1 / span 2;
-  }
-}
-
-.approval-request-summary {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.75rem 1.5rem;
-  margin-top: 0.75rem;
-
-  p {
-    margin: 0;
   }
 }
 
